@@ -1,0 +1,2947 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pringle Parts | Advanced Robotics Solutions Company</title>
+
+  <!-- Typography (Fraunces & Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="ecommerce-page">
+
+  <!-- ========================================================================
+       Global Preloader (Applies to all pages & transitions)
+       ======================================================================== -->
+  <div class="app-preloader" id="app-preloader" aria-live="polite" aria-label="Loading page">
+    <div class="preloader-content">
+      <div class="preloader-logo-wrap">
+        <div class="preloader-logo">
+          <img src="assets/pringlepartslogo.png" alt="Pringle Logo" class="restaurant-logo-img">
+        </div>
+        <div class="preloader-ring"></div>
+      </div>
+      <div class="preloader-brand">
+        <div class="preloader-title">Pringle Parts</div>
+        <div class="preloader-tagline">Advanced Robotics Solutions Company</div>
+      </div>
+      <div class="preloader-bar-wrap">
+        <div class="preloader-bar" id="preloader-bar"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Safeguard to ensure preloader always dismisses even if assets take time
+    window.addEventListener('load', function () {
+      setTimeout(function () {
+        var p = document.getElementById('app-preloader');
+        if (p && !p.classList.contains('fade-out')) {
+          p.classList.add('fade-out');
+          setTimeout(function () { p.style.display = 'none'; }, 400);
+        }
+      }, 450);
+    });
+  </script>
+
+  <!-- ========================================================================
+       Restaurant Header Section
+       ======================================================================== -->
+  <header class="restaurant-header">
+    <div class="restaurant-identity">
+      <!-- Restaurant Logo -->
+      <div class="restaurant-logo has-image" aria-label="Pringle Logo">
+        <img src="assets/pringlepartslogo.png" alt="Pringle Logo" class="restaurant-logo-img">
+      </div>
+
+      <!-- Identity Details -->
+      <div class="identity-content">
+        <!-- Title & Status -->
+        <div class="restaurant-title-row">
+          <h1 class="restaurant-title">Pringle Parts</h1>
+        </div>
+
+        <!-- Location & Contact -->
+        <div class="location-row">
+          <div class="info-item">
+            <img src="assets/8e200.svg" alt="" class="chip-icon">
+            <span>6425 US-150, Edwards, IL - 61528</span>
+          </div>
+          <img src="assets/1aadb.svg" alt="" class="dot-separator">
+          <div class="info-item">
+            <img src="assets/e10b1.svg" alt="" class="chip-icon">
+            <span>+1 (309) 642-8900</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fulfillment Widget (Delivery Only) -->
+    <aside class="fulfillment-widget" aria-label="Order Method">
+      <div class="fulfillment-toggle" role="tablist">
+        <button id="toggle-delivery" class="toggle-option active" role="tab" aria-selected="true">
+          <img src="assets/truck.svg" alt="">
+          <span>Delivery</span>
+        </button>
+      </div>
+      <div class="fulfillment-timing-row">
+        <img src="assets/659fd.svg" alt="" class="timing-icon">
+        <div class="timing-details">
+          <span id="timing-title" class="timing-title">Dispatched in 1–2 Business Days</span>
+          <span id="timing-sub" class="timing-sub">Worldwide Express Shipping</span>
+        </div>
+        <button id="timing-change-btn" class="timing-change-btn">Change</button>
+      </div>
+    </aside>
+  </header>
+
+  <!-- ========================================================================
+       Sticky Sub-header / Top Action Bar
+       ======================================================================== -->
+  <nav class="sticky-bar" aria-label="Quick Actions">
+    <div class="bar-left">
+      <div class="menu-summary-label">
+        <span class="menu-summary-title">Catalog</span>
+        <span class="menu-summary-count">7 categories · 31 products</span>
+      </div>
+      <button class="order-method-chip" id="order-method-chip-btn">
+        <div class="method-icon-well">
+          <img src="assets/truck_white.svg" alt="" class="chip-icon">
+        </div>
+        <span class="method-chip-text" id="method-chip-label">Delivery</span>
+        <img src="assets/7d75b.svg" alt="" class="edit-icon">
+      </button>
+    </div>
+
+    <div class="bar-right">
+      <!-- Search Input -->
+      <div class="search-box">
+        <img src="assets/9275c.svg" alt="" class="chip-icon">
+        <input type="text" id="menu-search-input" placeholder="Search robotics parts, motors, sensors..."
+          aria-label="Search the menu">
+        <button type="button" class="search-input-clear-btn" id="search-input-clear-btn"
+          aria-label="Clear search input">&times;</button>
+      </div>
+
+      <!-- Account Profile Button -->
+      <button class="account-btn" aria-label="User Account">
+        <img src="assets/407be.svg" alt="">
+      </button>
+
+      <!-- Cart Button Pill -->
+      <button class="sticky-cart-btn" id="sticky-cart-btn" aria-label="View Cart">
+        <div class="cart-icon-well">
+          <img src="assets/ce27c.svg" alt="">
+          <span class="cart-count-badge" id="sticky-cart-count">0</span>
+        </div>
+        <span class="cart-running-total" id="sticky-cart-total">$0.00</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
+       Main Page Content (3-Column Layout)
+       ======================================================================== -->
+  <main class="page-body">
+
+    <!-- Column 1: Category Sidebar (Sticky) -->
+    <aside class="category-rail" aria-label="Menu Categories">
+      <!-- 4 Requested Filters -->
+      <div class="rail-filters-container">
+        <div class="rail-filters-header">
+          <span class="rail-filters-title">Filter Products</span>
+          <button type="button" class="rail-reset-filters-btn" id="filter-reset-btn"
+            title="Reset all filters">Reset</button>
+        </div>
+
+        <!-- 1. Sort Order Dropdown -->
+        <div class="rail-filter-field">
+          <label for="filter-sort" class="rail-filter-label">Sort Order</label>
+          <div class="rail-select-wrap">
+            <select id="filter-sort" class="rail-filter-select" aria-label="Sort Order">
+              <option value="default">Default</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A to Z</option>
+              <option value="name-desc">Name: Z to A</option>
+            </select>
+            <span class="rail-select-chevron">&#9662;</span>
+          </div>
+        </div>
+
+        <!-- 2. Categories Dropdown -->
+        <div class="rail-filter-field">
+          <label for="filter-category" class="rail-filter-label">Categories</label>
+          <div class="rail-select-wrap">
+            <select id="filter-category" class="rail-filter-select" aria-label="Categories">
+              <option value="all">All Categories</option>
+              <option value="section-consumables">Consumables</option>
+              <option value="section-power-batteries">Power and Batteries</option>
+              <option value="section-controllers-sensors">Controllers and Sensors</option>
+              <option value="section-mechanical">Mechanical</option>
+              <option value="section-accessories">Accessories</option>
+              <option value="section-body-trim">Body &amp; Trim</option>
+              <option value="section-merchandise">Merchandise</option>
+            </select>
+            <span class="rail-select-chevron">&#9662;</span>
+          </div>
+        </div>
+
+
+        <!-- 3. Compatible Dropdown -->
+        <div class="rail-filter-field">
+          <label for="filter-compatible" class="rail-filter-label">Compatible</label>
+          <div class="rail-select-wrap">
+            <select id="filter-compatible" class="rail-filter-select" aria-label="Compatible">
+              <option value="all">All Compatibility</option>
+              <option value="cc1">CC1</option>
+              <option value="cc1-pro">CC1 Pro</option>
+              <option value="cc3">CC3</option>
+              <option value="cc5">CC5</option>
+              <option value="sh1">SH1</option>
+              <option value="mt1">MT1</option>
+              <option value="bg1-series">BG1 Series</option>
+              <option value="mt1-vac">MT1 Vac</option>
+              <option value="bellabot">BellaBoT</option>
+              <option value="bellabot-pro">BellaBoT PRO</option>
+              <option value="kettybot">KettyBoT</option>
+              <option value="holabot">HolaBoT</option>
+              <option value="swiftbot">SwiftBoT</option>
+              <option value="t300">T300</option>
+              <option value="pudubot-2">PUDUBoT 2</option>
+              <option value="flashbot">FlashBoT</option>
+              <option value="puductor-2">Puductor 2</option>
+              <option value="z42p">Z42P</option>
+              <option value="rm21">RM21</option>
+              <option value="rlm01">RLM01</option>
+              <option value="fr4000">FR4000</option>
+              <option value="rcm01">RCM01</option>
+              <option value="frx">FRX</option>
+              <option value="titan">TITAN</option>
+            </select>
+            <span class="rail-select-chevron">&#9662;</span>
+          </div>
+        </div>
+
+        <!-- 4. Stock Status Dropdown -->
+        <div class="rail-filter-field">
+          <label for="filter-stock" class="rail-filter-label">Stock Status</label>
+          <div class="rail-select-wrap">
+            <select id="filter-stock" class="rail-filter-select" aria-label="Stock Status">
+              <option value="all">All Items</option>
+              <option value="in-stock">In Stock</option>
+              <option value="out-of-stock">Out of Stock</option>
+            </select>
+            <span class="rail-select-chevron">&#9662;</span>
+          </div>
+        </div>
+
+        <div class="rail-filter-status" id="rail-filter-status">
+          <span class="filter-count-badge" id="filter-results-count">Showing 31 products</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Column 2: Menu Content Feed -->
+    <div class="menu-content">
+
+      <!-- ====================================================================
+           0. Search Results on Top & Empty State (shown during search)
+           ==================================================================== -->
+      <section class="menu-section search-results-section" id="search-results-section" aria-live="polite">
+        <div class="search-results-header">
+          <div class="search-header-group">
+            <div class="search-pill-badge">
+              <img src="assets/9275c.svg" alt="" class="search-badge-icon">
+              <span>Search results</span>
+            </div>
+            <h2 class="section-title" id="search-results-title">Search results</h2>
+            <span class="search-results-count" id="search-results-count">0 items found</span>
+          </div>
+          <button type="button" class="clear-search-pill-btn" id="clear-search-pill-btn" aria-label="Clear search">
+            <span class="clear-x-icon">&times;</span>
+            <span>Clear search</span>
+          </button>
+        </div>
+
+        <!-- Matched Dishes Container -->
+        <div class="dish-list" id="search-results-list"></div>
+
+        <!-- Empty State -->
+        <div class="search-empty-state" id="search-empty-state">
+          <div class="empty-icon-well">
+            <img src="assets/9275c.svg" alt="Search icon" class="empty-search-icon">
+          </div>
+          <h3 class="empty-state-title">We don't have that item</h3>
+          <p class="empty-state-desc" id="empty-state-desc">
+            We couldn't find any items matching "<strong id="empty-query-text"></strong>".
+          </p>
+          <div class="empty-veg-notice" id="empty-veg-notice">
+            <span>In-stock filter is currently active. Some items may be hidden.</span>
+            <button type="button" class="empty-veg-reset-btn" id="empty-veg-reset-btn">Turn off in-stock filter</button>
+          </div>
+          <div class="empty-state-suggestions">
+            <span class="suggestions-title">Try searching for popular parts:</span>
+            <div class="suggestion-chips-grid">
+              <button type="button" class="suggestion-chip" data-query="Bottom battery">Bottom battery</button>
+              <button type="button" class="suggestion-chip" data-query="Positioning Lidar">Positioning Lidar</button>
+              <button type="button" class="suggestion-chip" data-query="Hub Motor">Hub Motor</button>
+              <button type="button" class="suggestion-chip" data-query="Emulsifier">Emulsifier</button>
+              <button type="button" class="suggestion-chip" data-query="Fixed caster">Fixed caster</button>
+              <button type="button" class="suggestion-chip" data-query="Orbic Speed Hotspot">Orbic Speed
+                Hotspot</button>
+            </div>
+          </div>
+          <button type="button" class="empty-state-full-menu-btn" id="empty-full-menu-btn">
+            Back to full catalog
+          </button>
+        </div>
+      </section>
+      <!-- 1. Section: Consumables (10 Products across 5 Subcategories) -->
+      <section class="menu-section" id="section-consumables">
+        <div class="section-header">
+          <div class="section-header-row">
+            <h2 class="section-title">Consumables</h2>
+            <span class="rail-meta" id="consumables-count-badge">10 products</span>
+          </div>
+          <p class="section-desc">Consumables used by Janitorial and Sanitization BoTs (Ex: Brushes, Filters, Squeegees,
+            etc..)</p>
+
+          <!-- Consumables Subcategory Pills -->
+          <div class="subcategory-pills" id="consumables-subcat-pills">
+            <button type="button" class="subcat-pill active" data-subcat="all">All</button>
+            <button type="button" class="subcat-pill" data-subcat="sub-chemicals">Chemicals</button>
+            <button type="button" class="subcat-pill" data-subcat="sub-filters">Filters</button>
+            <button type="button" class="subcat-pill" data-subcat="sub-brushes">Brushes</button>
+            <button type="button" class="subcat-pill" data-subcat="sub-attachments">Attachments</button>
+            <button type="button" class="subcat-pill" data-subcat="sub-squeegees">Squeegees</button>
+          </div>
+        </div>
+        <div class="dish-list">
+          <!-- Subcategory: Chemicals (Product 1) -->
+          <div class="menu-item-row" data-category="section-consumables" data-subcategory="sub-chemicals"
+            data-compatible="cc1,cc1-pro,cc3,cc5" data-stock="in-stock" data-id="chem-floor-cleaner" data-is-veg="true"
+            data-name="Emulsifier (Single Packet)" data-price="3.03"
+            data-img="assets/ST-727-One-Packs-Auto-Scrub-Floor-Cleaner.webp">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">Emulsifier (Single Packet)</h3>
+                <span class="dish-tag neutral">Chemicals</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-PRN-541A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> CC1 - Original, CC1 - 2025, CC1Pro -
+                  Original, CC3 - Original, CC5 - Original</div>
+              </div>
+              <p class="item-desc"></p>
+              <div class="item-price-row">
+                <span class="item-price">$3.03</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/ST-727-One-Packs-Auto-Scrub-Floor-Cleaner.webp" alt="Emulsifier (Single Packet)">
+              </div>
+              <div class="add-control-wrapper" data-control-id="chem-floor-cleaner"></div>
+            </div>
+          </div>
+
+          <!-- Subcategory: Chemicals (Product 2) -->
+          <div class="menu-item-row" data-category="section-consumables" data-subcategory="sub-chemicals"
+            data-compatible="cc1,cc1-pro,cc3,cc5" data-stock="in-stock" data-id="chem-defoamer" data-is-veg="true"
+            data-name="Emulsifier (36 Pack)" data-price="89.42"
+            data-img="assets/ST-727-One-Packs-Auto-Scrub-Floor-Cleaner.webp">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">Emulsifier (36 Pack)</h3>
+                <span class="dish-tag neutral">Chemicals</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-PRN-542A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> CC1 - Original, CC1 - 2025, CC1Pro -
+                  Original, CC3 - Original, CC5 - Original</div>
+              </div>
+              <p class="item-desc"></p>
+              <div class="item-price-row">
+                <span class="item-price">$89.42</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/ST-727-One-Packs-Auto-Scrub-Floor-Cleaner.webp" alt="Emulsifier (36 Pack)">
+              </div>
+              <div class="add-control-wrapper" data-control-id="chem-defoamer"></div>
+            </div>
+          </div>
+
+          <!-- Subcategory: Filters (Product 3) -->
+          <div class="menu-item-row" data-category="section-consumables" data-subcategory="sub-filters"
+            data-compatible="cc3" data-stock="in-stock" data-id="filter-water-intake" data-is-veg="true"
+            data-name="30 Micron Filter" data-price="29.04" data-img="assets/400351.jpg">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">30 Micron Filter</h3>
+                <span class="dish-tag neutral">Filters</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-IDP-508A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> CC3 - Original</div>
+              </div>
+              <p class="item-desc">1 Unit of Filter Element - 30<br>Recommended Replacement Cycle: 0.5 - 1 months</p>
+              <div class="item-price-row">
+                <span class="item-price">$29.04</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/400351.jpg" alt="30 Micron Filter">
+              </div>
+              <div class="add-control-wrapper" data-control-id="filter-water-intake"></div>
+            </div>
+          </div>
+
+
+
+          <!-- Subcategory: Filters (Product 4) -->
+          <div class="menu-item-row" data-category="section-consumables" data-subcategory="sub-filters"
+            data-compatible="cc1" data-stock="in-stock" data-id="filter-hepa-pack" data-is-veg="true"
+            data-name="Dustbin assembly" data-price="55.66" data-img="assets/400378.jpg">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">Dustbin assembly</h3>
+                <span class="dish-tag neutral">Filters</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-PDU-520A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> CC1 - Original</div>
+              </div>
+              <p class="item-desc">Assembly/Consumables, With 2 pieces of wind filter sponge, 1 piece of sealing cotton
+              </p>
+              <div class="item-price-row">
+                <span class="item-price">$55.66</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/400378.jpg" alt="Dustbin assembly">
+              </div>
+              <div class="add-control-wrapper" data-control-id="filter-hepa-pack"></div>
+            </div>
+          </div>
+
+          <!-- Subcategory: Brushes (Product 5) -->
+          <div class="menu-item-row" data-category="section-consumables" data-subcategory="sub-brushes"
+            data-compatible="cc1" data-stock="in-stock" data-id="brush-roller-heavy" data-is-veg="true"
+            data-name="Scrubbing brush assembly (1 brush)" data-price="99.83" data-img="assets/409547.jpg">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">Scrubbing brush assembly (1 brush)</h3>
+                <span class="dish-tag neutral">Brushes</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-PDU-518A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> CC1 - Original</div>
+              </div>
+              <p class="item-desc">Assembly/Consumables</p>
+              <div class="item-price-row">
+                <span class="item-price">$99.83</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/409547.jpg" alt="Scrubbing brush assembly (1 brush)">
+              </div>
+              <div class="add-control-wrapper" data-control-id="brush-roller-heavy"></div>
+            </div>
+          </div>
+
+          <!-- Subcategory: Brushes (Product 6) -->
+          <div class="menu-item-row" data-category="section-consumables" data-subcategory="sub-brushes"
+            data-compatible="cc1,cc1-pro" data-stock="in-stock" data-id="brush-side-disc" data-is-veg="true"
+            data-name="Scrubbing rolling brush - hard" data-price="79.86" data-img="assets/429978.jpg">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">Scrubbing rolling brush - hard</h3>
+                <span class="dish-tag neutral">Brushes</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-PDU-543A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> CC1 - Original, CC1 - 2025, CC1Pro -
+                  Original</div>
+              </div>
+              <p class="item-desc">High-density cylindrical hard scrubbing brush for commercial deep floor cleaning.</p>
+              <div class="item-price-row">
+                <span class="item-price">$79.86</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/429978.jpg" alt="Scrubbing rolling brush - hard">
+              </div>
+              <div class="add-control-wrapper" data-control-id="brush-side-disc"></div>
+            </div>
+          </div>
+
+          <!-- Subcategory: Attachments (Product 7) -->
+          <div class="menu-item-row" data-category="section-consumables" data-subcategory="sub-attachments"
+            data-compatible="cc1,cc1-pro" data-stock="in-stock" data-id="attach-squeegee-mount" data-is-veg="true"
+            data-name="Carpet Vacuuming Assembly" data-price="162.14" data-img="assets/400369.jpg">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">Carpet Vacuuming Assembly</h3>
+                <span class="dish-tag neutral">Attachments</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-PDU-515A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> CC1 - Original, CC1 - 2025, CC1Pro -
+                  Original</div>
+              </div>
+              <p class="item-desc">Carpet Vacuuming Assembly</p>
+              <div class="item-price-row">
+                <span class="item-price">$162.14</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/400369.jpg" alt="Carpet Vacuuming Assembly">
+              </div>
+              <div class="add-control-wrapper" data-control-id="attach-squeegee-mount"></div>
+            </div>
+          </div>
+
+          <!-- Subcategory: Attachments (Product 8) -->
+          <div class="menu-item-row" data-category="section-consumables" data-subcategory="sub-attachments"
+            data-compatible="cc1,cc1-pro" data-stock="in-stock" data-id="attach-vacuum-nozzle" data-is-veg="true"
+            data-name="Mopping cloth" data-price="9.68" data-img="assets/400379.jpg">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">Mopping cloth</h3>
+                <span class="dish-tag neutral">Attachments</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-PDU-521A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> CC1 - Original, CC1 - 2025, CC1Pro -
+                  Original</div>
+              </div>
+              <p class="item-desc">Assembly/Consumables, 2 pcs</p>
+              <div class="item-price-row">
+                <span class="item-price">$9.68</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/400379.jpg" alt="Mopping cloth">
+              </div>
+              <div class="add-control-wrapper" data-control-id="attach-vacuum-nozzle"></div>
+            </div>
+          </div>
+
+          <!-- Subcategory: Squeegees (Product 9) -->
+          <div class="menu-item-row" data-category="section-consumables" data-subcategory="sub-squeegees"
+            data-compatible="cc1,cc1-pro" data-stock="in-stock" data-id="squeegee-polyurethane" data-is-veg="true"
+            data-name="Squeegee-rubber strip (front &amp; rear)" data-price="53.24" data-img="assets/438143.jpg">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">Squeegee-rubber strip (front &amp; rear)</h3>
+                <span class="dish-tag neutral">Squeegees</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-PDU-501A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> CC1 - Original, CC1 - 2025, CC1Pro -
+                  Original</div>
+              </div>
+              <p class="item-desc">Same as PR-MRS-503B<br>Squeegee-rubber strip (front &amp; rear) 2 pcs/set</p>
+              <div class="item-price-row">
+                <span class="item-price">$53.24</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/438143.jpg" alt="Squeegee-rubber strip (front &amp; rear)">
+              </div>
+              <div class="add-control-wrapper" data-control-id="squeegee-polyurethane"></div>
+            </div>
+          </div>
+
+          <!-- Subcategory: Squeegees (Product 10) -->
+          <div class="menu-item-row" data-category="section-consumables" data-subcategory="sub-squeegees"
+            data-compatible="cc1,cc1-pro" data-stock="in-stock" data-id="squeegee-rubber-wipers" data-is-veg="true"
+            data-name="CC1 PRIMOthane Squeegee Blade set" data-price="74.58" data-img="assets/440510.jpg">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">CC1 PRIMOthane Squeegee Blade set</h3>
+                <span class="dish-tag neutral">Squeegees</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-MRS-506B</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> CC1 - Original, CC1 - 2025, CC1Pro -
+                  Original</div>
+              </div>
+              <p class="item-desc">Replacement squeegee blades<br>PRIMOthane Front Blades .098T x 1.61W x 24.22L and
+                PRIMOthane Back Blades .125T x 1.61W x 25.837L</p>
+              <div class="item-price-row">
+                <span class="item-price">$74.58</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/440510.jpg" alt="CC1 PRIMOthane Squeegee Blade set">
+              </div>
+              <div class="add-control-wrapper" data-control-id="squeegee-rubber-wipers"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Section: Power and Batteries (6 Products) -->
+      <section class="menu-section" id="section-power-batteries">
+        <div class="section-header">
+          <div class="section-header-row">
+            <h2 class="section-title">Power and Batteries</h2>
+            <span class="rail-meta">5 products</span>
+          </div>
+          <p class="section-desc">Everything you need to keep your BoT charged up and running!
+          </p>
+
+          <!-- Power and Batteries Subcategory Pills -->
+          <div class="subcategory-pills" id="power-batteries-subcat-pills">
+            <button type="button" class="subcat-pill active" data-subcat="all">All</button>
+            <button type="button" class="subcat-pill" data-subcat="sub-batteries">Batteries</button>
+            <button type="button" class="subcat-pill" data-subcat="sub-chargers">Chargers</button>
+            <button type="button" class="subcat-pill" data-subcat="sub-power-controllers">Power Controllers</button>
+            <button type="button" class="subcat-pill" data-subcat="sub-stations">Stations</button>
+            <button type="button" class="subcat-pill" data-subcat="sub-cables">Cables</button>
+          </div>
+        </div>
+        <div class="dish-list">
+          <!-- Product 1 (Batteries) -->
+          <div class="menu-item-row" data-category="section-power-batteries" data-subcategory="sub-batteries"
+            data-compatible="puductor-2" data-stock="in-stock" data-id="robo-battery-pack" data-is-veg="true"
+            data-name="Bottom battery" data-price="1089.00" data-img="assets/400315.jpg">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">Bottom battery</h3>
+                <span class="dish-tag neutral">Batteries</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-PDU-107A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> Puductor - Original</div>
+              </div>
+              <p class="item-desc">Bottom battery, The primary battery for the Puductor 2.</p>
+              <div class="item-price-row">
+                <span class="item-price">$1,089.00</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/400315.jpg" alt="Bottom battery">
+              </div>
+              <div class="add-control-wrapper" data-control-id="robo-battery-pack"></div>
+            </div>
+          </div>
+
+          <!-- Product 2 (Chargers) -->
+          <div class="menu-item-row" data-category="section-power-batteries" data-subcategory="sub-chargers"
+            data-compatible="cc1,cc1-pro" data-stock="in-stock" data-id="power-pdb" data-is-veg="true"
+            data-name="Charging electrode set" data-price="116.16" data-img="assets/400406.jpg">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">Charging electrode set</h3>
+                <span class="dish-tag neutral">Chargers</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-PDU-115A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> CC1 - Original, CC1 - 2025, CC1Pro -
+                  Original</div>
+              </div>
+              <p class="item-desc">Assembly, Charging electrode set</p>
+              <div class="item-price-row">
+                <span class="item-price">$116.16</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/400406.jpg" alt="Charging electrode set">
+              </div>
+              <div class="add-control-wrapper" data-control-id="power-pdb"></div>
+            </div>
+          </div>
+
+          <!-- Product 3 (Power Controllers) -->
+          <div class="menu-item-row" data-category="section-power-batteries" data-subcategory="sub-power-controllers"
+            data-compatible="puductor-2,flashbot" data-stock="in-stock" data-id="power-buck-sync" data-is-veg="true"
+            data-name="Automatic charging circuit board and wire" data-price="151.25" data-img="assets/400308.jpg">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">Automatic charging circuit board and wire</h3>
+                <span class="dish-tag neutral">Power Controllers</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-PDU-105A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> Puductor - Original, Flash - Original
+                </div>
+              </div>
+              <p class="item-desc">Automatic charging circuit board and wire, The Automatic charging circuit board and
+                wire only compatible with the Puductor 2 and Flash.</p>
+              <div class="item-price-row">
+                <span class="item-price">$151.25</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/400308.jpg" alt="Automatic charging circuit board and wire">
+              </div>
+              <div class="add-control-wrapper" data-control-id="power-buck-sync"></div>
+            </div>
+          </div>
+
+          <!-- Product 5 (Stations) -->
+          <div class="menu-item-row" data-category="section-power-batteries" data-subcategory="sub-stations"
+            data-compatible="puductor-2,kettybot,swiftbot" data-stock="in-stock" data-id="power-ups-module"
+            data-is-veg="true" data-name="Pudu Charging Pile, WS1, USA" data-price="695.75"
+            data-img="assets/400271.jpg">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">Pudu Charging Pile, WS1, USA</h3>
+                <span class="dish-tag neutral">Stations</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-PDU-101A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> Puductor - Original, Ketty - Original,
+                  Swift - Original</div>
+              </div>
+              <p class="item-desc">Pudu Charging Pile, WS1, USA This charging pile allows compatible RoBoTs to
+                automatically charge when tasks have been completed, or the BoTs batteries are low<br>29.2V/8A</p>
+              <div class="item-price-row">
+                <span class="item-price">$695.75</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/400271.jpg" alt="Pudu Charging Pile, WS1, USA">
+              </div>
+              <div class="add-control-wrapper" data-control-id="power-ups-module"></div>
+            </div>
+          </div>
+
+          <!-- Product 6 (Cables) -->
+          <div class="menu-item-row" data-category="section-power-batteries" data-subcategory="sub-cables"
+            data-compatible="sh1,holabot,bellabot,kettybot" data-stock="in-stock" data-id="power-emergency-stop"
+            data-is-veg="true" data-name="AC Cable (AmericanStandard)" data-price="12.10" data-img="assets/430148.jpg">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">AC Cable (AmericanStandard)</h3>
+                <span class="dish-tag neutral">Cables</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-PDU-136A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> SH1 - Original, Hola - Original, Bella -
+                  Original, Ketty - Original</div>
+              </div>
+              <p class="item-desc">AC Cable (AmericanStandard)</p>
+              <div class="item-price-row">
+                <span class="item-price">$12.10</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/430148.jpg" alt="AC Cable (AmericanStandard)">
+              </div>
+              <div class="add-control-wrapper" data-control-id="power-emergency-stop"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Section: Controllers and Sensors (7 Products) -->
+      <section class="menu-section" id="section-controllers-sensors">
+        <div class="section-header">
+          <div class="section-header-row">
+            <h2 class="section-title">Controllers and Sensors</h2>
+            <span class="rail-meta">7 products</span>
+          </div>
+          <p class="section-desc">Shop for controllers and sensors for you BoTs!
+          </p>
+
+          <!-- Controllers and Sensors Subcategory Pills -->
+          <div class="subcategory-pills" id="controllers-sensors-subcat-pills">
+            <button type="button" class="subcat-pill active" data-subcat="all">All</button>
+            <button type="button" class="subcat-pill" data-subcat="sub-computers">Computers</button>
+            <button type="button" class="subcat-pill" data-subcat="sub-controllers">Controllers</button>
+            <button type="button" class="subcat-pill" data-subcat="sub-displays">Displays</button>
+            <button type="button" class="subcat-pill" data-subcat="sub-distance-sensors">Distance Sensors</button>
+            <button type="button" class="subcat-pill" data-subcat="sub-optical-sensors">Optical Sensors</button>
+            <button type="button" class="subcat-pill" data-subcat="sub-other-sensors">Other Sensors</button>
+            <button type="button" class="subcat-pill" data-subcat="sub-wiring-cables">Wiring and Cables</button>
+          </div>
+        </div>
+        <div class="dish-list">
+          <!-- Product 1 (Computers) -->
+          <div class="menu-item-row" data-category="section-controllers-sensors" data-subcategory="sub-computers"
+            data-compatible="puductor-2" data-stock="in-stock" data-id="sbc-lower-computer" data-is-veg="true"
+            data-name="Lower computer function board" data-price="211.75" data-img="assets/400300.jpg">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">Lower computer function board</h3>
+                <span class="dish-tag neutral">Computers</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-PDU-020A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> Puductor - Original</div>
+              </div>
+              <p class="item-desc">Lower computer function board, A replacement Lower computer function board for use
+                with the Puductor 2.</p>
+              <div class="item-price-row">
+                <span class="item-price">$211.75</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/400300.jpg" alt="Lower computer function board">
+              </div>
+              <div class="add-control-wrapper" data-control-id="sbc-lower-computer"></div>
+            </div>
+          </div>
+
+          <!-- Product 2 (Controllers) -->
+          <div class="menu-item-row" data-category="section-controllers-sensors" data-subcategory="sub-controllers"
+            data-compatible="rm21" data-stock="in-stock" data-id="ctrl-drive-motor" data-is-veg="true"
+            data-name="Drive Motor Controller" data-price="726.00" data-img="assets/473564.jpeg">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">Drive Motor Controller</h3>
+                <span class="dish-tag neutral">Controllers</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-FJD-064C</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> RM21 - Original</div>
+              </div>
+              <p class="item-desc">Drive Motor Controller</p>
+              <div class="item-price-row">
+                <span class="item-price">$726.00</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/473564.jpeg" alt="Drive Motor Controller">
+              </div>
+              <div class="add-control-wrapper" data-control-id="ctrl-drive-motor"></div>
+            </div>
+          </div>
+
+          <!-- Product 3 (Displays) -->
+          <div class="menu-item-row" data-category="section-controllers-sensors" data-subcategory="sub-displays"
+            data-compatible="bellabot" data-stock="in-stock" data-id="disp-lattice-cover" data-is-veg="true"
+            data-name="Lattice display cover" data-price="21.78" data-img="assets/400287.jpg">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">Lattice display cover</h3>
+                <span class="dish-tag neutral">Displays</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-PDU-014A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> Bella - Original</div>
+              </div>
+              <p class="item-desc">ABS, A replacement back shell cover for the Bella that protects the Lattice display.
+              </p>
+              <div class="item-price-row">
+                <span class="item-price">$21.78</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/400287.jpg" alt="Lattice display cover">
+              </div>
+              <div class="add-control-wrapper" data-control-id="disp-lattice-cover"></div>
+            </div>
+          </div>
+
+          <!-- Product 4 (Distance Sensors) -->
+          <div class="menu-item-row" data-category="section-controllers-sensors" data-subcategory="sub-distance-sensors"
+            data-compatible="puductor-2" data-stock="in-stock" data-id="sensor-positioning-lidar" data-is-veg="true"
+            data-name="Positioning Lidar" data-price="1021.24" data-img="assets/400278.jpg">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">Positioning Lidar</h3>
+                <span class="dish-tag neutral">Distance Sensors</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-PDU-007A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> Puductor - Original</div>
+              </div>
+              <p class="item-desc">360 40m ToF 2D LIDAR Subassembly (screws included). With the typical 10Hz scanning
+                frequency, this LIDAR can output a 9.2 kHz sampling rate with an angular resolution of 0.391. Only
+                compatible with the Puductor 2. It is used to map the area and to keep the BoT from getting
+                lost.<br>LIDAR: RPLIDAR S1 | Range: 40m | Field of View: 360 | Max Motor Speed: 600 RPM | Scanning
+                Frequency 10Hz</p>
+              <div class="item-price-row">
+                <span class="item-price">$1,021.24</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/400278.jpg" alt="Positioning Lidar">
+              </div>
+              <div class="add-control-wrapper" data-control-id="sensor-positioning-lidar"></div>
+            </div>
+          </div>
+
+          <!-- Product 5 (Optical Sensors) -->
+          <div class="menu-item-row" data-category="section-controllers-sensors" data-subcategory="sub-optical-sensors"
+            data-compatible="kettybot,swiftbot,bellabot" data-stock="in-stock" data-id="sensor-face-recognition-cam"
+            data-is-veg="true" data-name="Face recognition camera" data-price="96.80" data-img="assets/400274.jpg">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">Face recognition camera</h3>
+                <span class="dish-tag neutral">Optical Sensors</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-PDU-003A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> Ketty - Original, Swift - Original,
+                  Bella - Original</div>
+              </div>
+              <p class="item-desc">1080P, FOV90, 42.25*17.75*17 This camera is used by compatible BoTs to recognize when
+                a human has approached.</p>
+              <div class="item-price-row">
+                <span class="item-price">$96.80</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/400274.jpg" alt="Face recognition camera">
+              </div>
+              <div class="add-control-wrapper" data-control-id="sensor-face-recognition-cam"></div>
+            </div>
+          </div>
+
+          <!-- Product 6 (Other Sensors) -->
+          <div class="menu-item-row" data-category="section-controllers-sensors" data-subcategory="sub-other-sensors"
+            data-compatible="kettybot,swiftbot,holabot,puductor-2,flashbot,bellabot" data-stock="in-stock"
+            data-id="sensor-human-body" data-is-veg="true" data-name="Human body sensor" data-price="36.30"
+            data-img="assets/400277.jpg">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">Human body sensor</h3>
+                <span class="dish-tag neutral">Other Sensors</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-PDU-006A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> Ketty - Original, Swift - Original, Hola
+                  - Original, Puductor - Original, Flash - Original, Bella - Original</div>
+              </div>
+              <p class="item-desc">Human body sensor, Compatible with all PUDU BoTs (except the CC1), they are used to
+                detect people in the BoTs operation area</p>
+              <div class="item-price-row">
+                <span class="item-price">$36.30</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/400277.jpg" alt="Human body sensor">
+              </div>
+              <div class="add-control-wrapper" data-control-id="sensor-human-body"></div>
+            </div>
+          </div>
+
+          <!-- Product 7 (Wiring and Cables) -->
+          <div class="menu-item-row" data-category="section-controllers-sensors" data-subcategory="sub-wiring-cables"
+            data-compatible="cc1" data-stock="in-stock" data-id="cable-hdmi-cc1" data-is-veg="true"
+            data-name="HDMI cable" data-price="12.10" data-img="assets/407006.jpg">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">HDMI cable</h3>
+                <span class="dish-tag neutral">Wiring and Cables</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-PDU-084A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> CC1 - Original</div>
+              </div>
+              <p class="item-desc">Spare part, CC1, HDMI cable, 1 piece</p>
+              <div class="item-price-row">
+                <span class="item-price">$12.10</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/407006.jpg" alt="HDMI cable">
+              </div>
+              <div class="add-control-wrapper" data-control-id="cable-hdmi-cc1"></div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 5. Section: Mechanical (5 Products) -->
+      <section class="menu-section" id="section-mechanical">
+        <div class="section-header">
+          <div class="section-header-row">
+            <h2 class="section-title">Mechanical</h2>
+            <span class="rail-meta">5 products</span>
+          </div>
+          <p class="section-desc">Improve the mechanical systems on your BoT </p>
+
+          <!-- Mechanical Subcategory Pills -->
+          <div class="subcategory-pills" id="mechanical-subcat-pills">
+            <button type="button" class="subcat-pill active" data-subcat="all">All</button>
+            <button type="button" class="subcat-pill" data-subcat="sub-motors">Motors</button>
+            <button type="button" class="subcat-pill" data-subcat="sub-plumbing">Plumbing</button>
+            <button type="button" class="subcat-pill" data-subcat="sub-suspensions">Suspensions</button>
+            <button type="button" class="subcat-pill" data-subcat="sub-wheels">Wheels</button>
+            <button type="button" class="subcat-pill" data-subcat="sub-fasteners">Fasteners</button>
+          </div>
+        </div>
+        <div class="dish-list">
+          <!-- Product 1 (Motors) -->
+          <div class="menu-item-row" data-category="section-mechanical" data-subcategory="sub-motors"
+            data-compatible="kettybot,swiftbot,holabot,puductor-2,flashbot,bellabot" data-stock="in-stock"
+            data-id="motor-hub" data-is-veg="true" data-name="Hub Motor" data-price="205.70"
+            data-img="assets/400293.jpg">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">Hub Motor</h3>
+                <span class="dish-tag neutral">Motors</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-PDU-402A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> Ketty - Original, Swift - Original, Hola
+                  - Original, Puductor - Original, Flash - Original, Bella - Original</div>
+              </div>
+              <p class="item-desc">Hub Motor, A replacement hub motor for compatible PUDU BoTs</p>
+              <div class="item-price-row">
+                <span class="item-price">$205.70</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/400293.jpg" alt="Hub Motor">
+              </div>
+              <div class="add-control-wrapper" data-control-id="motor-hub"></div>
+            </div>
+          </div>
+
+          <!-- Product 2 (Plumbing) -->
+          <div class="menu-item-row" data-category="section-mechanical" data-subcategory="sub-plumbing"
+            data-compatible="cc1,cc1-pro" data-stock="in-stock" data-id="plumb-electric-ball-valve" data-is-veg="true"
+            data-name="Electric ball valve" data-price="210.54" data-img="assets/400390.jpg">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">Electric ball valve</h3>
+                <span class="dish-tag neutral">Plumbing</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-PDU-412A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> CC1 - Original, CC1 - 2025, CC1Pro -
+                  Original</div>
+              </div>
+              <p class="item-desc">Electric ball valve</p>
+              <div class="item-price-row">
+                <span class="item-price">$210.54</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/400390.jpg" alt="Electric ball valve">
+              </div>
+              <div class="add-control-wrapper" data-control-id="plumb-electric-ball-valve"></div>
+            </div>
+          </div>
+
+          <!-- Product 3 (Suspensions) -->
+          <div class="menu-item-row" data-category="section-mechanical" data-subcategory="sub-suspensions"
+            data-compatible="holabot" data-stock="in-stock" data-id="susp-holabot-front" data-is-veg="true"
+            data-name="HolaBot front suspension spare parts (Standard model)" data-price="55.66"
+            data-img="assets/400292.jpg">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">HolaBot front suspension spare parts (Standard model)</h3>
+                <span class="dish-tag neutral">Suspensions</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-PDU-401A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> Hola - Original</div>
+              </div>
+              <p class="item-desc">Front suspension, Replacement front suspension components for the PUDU HolaBoT.</p>
+              <div class="item-price-row">
+                <span class="item-price">$55.66</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/400292.jpg" alt="HolaBot front suspension spare parts">
+              </div>
+              <div class="add-control-wrapper" data-control-id="susp-holabot-front"></div>
+            </div>
+          </div>
+
+          <!-- Product 4 (Wheels) -->
+          <div class="menu-item-row" data-category="section-mechanical" data-subcategory="sub-wheels"
+            data-compatible="cc1,cc1-pro" data-stock="in-stock" data-id="wheel-fixed-caster" data-is-veg="true"
+            data-name="Fixed caster" data-price="12.10" data-img="assets/400382.jpg">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">Fixed caster</h3>
+                <span class="dish-tag neutral">Wheels</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-PDU-411A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> CC1 - Original, CC1 - 2025, CC1Pro -
+                  Original</div>
+              </div>
+              <p class="item-desc">Assembly/Consumables, 1.5inch ,used for mopping assembly or carpet vacuuming
+                assembly, 4pcs</p>
+              <div class="item-price-row">
+                <span class="item-price">$12.10</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/400382.jpg" alt="Fixed caster">
+              </div>
+              <div class="add-control-wrapper" data-control-id="wheel-fixed-caster"></div>
+            </div>
+          </div>
+
+          <!-- Product 5 (Fasteners) -->
+          <div class="menu-item-row" data-category="section-mechanical" data-subcategory="sub-fasteners"
+            data-compatible="cc1,cc1-pro" data-stock="in-stock" data-id="fastener-m3x8-screw" data-is-veg="true"
+            data-name="M3 x 8 mm Socket Head Cap Screw, 18-8 Stainless Steel" data-price="13.19"
+            data-img="assets/485741.png">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">M3 x 8 mm Socket Head Cap Screw, 18-8 Stainless Steel</h3>
+                <span class="dish-tag neutral">Fasteners</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-MCR-471B</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> CC1 - Original, CC1 - 2025, CC1Pro -
+                  Original</div>
+              </div>
+              <p class="item-desc">Metric socket head cap screw used for precision assemblies, general fastening. Pack
+                of 100<br>Size: M3 8 mm Thread Standard: ISO metric coarse thread Head Type: Socket Head Cap Screw
+                Material: 18-8 Stainless Steel (A2/AISI 304) Standard: DIN 912 / ISO 4762 Drive: Internal Hex</p>
+              <div class="item-price-row">
+                <span class="item-price">$13.19</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/485741.png" alt="M3 x 8 mm Socket Head Cap Screw">
+              </div>
+              <div class="add-control-wrapper" data-control-id="fastener-m3x8-screw"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Section: Accessories (2 Products) -->
+      <section class="menu-section" id="section-accessories">
+        <div class="section-header">
+          <div class="section-header-row">
+            <h2 class="section-title">Accessories</h2>
+            <span class="rail-meta">2 products</span>
+          </div>
+          <p class="section-desc">Shop accessories for you BoTs!</p>
+
+          <!-- Accessories Subcategory Pills -->
+          <div class="subcategory-pills" id="accessories-subcat-pills">
+            <button type="button" class="subcat-pill active" data-subcat="all">All</button>
+            <button type="button" class="subcat-pill" data-subcat="sub-connectivity">Connectivity</button>
+            <button type="button" class="subcat-pill" data-subcat="sub-attachments">Attachments</button>
+          </div>
+        </div>
+        <div class="dish-list">
+          <!-- Product 1 (Connectivity) -->
+          <div class="menu-item-row" data-category="section-accessories" data-subcategory="sub-connectivity"
+            data-compatible="cc1" data-stock="in-stock" data-id="acc-orbic-speed-hotspot" data-is-veg="true"
+            data-name="Orbic Speed Hotspot" data-price="145.20" data-img="assets/441952.png">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">Orbic Speed Hotspot</h3>
+                <span class="dish-tag neutral">Connectivity</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-VRZ-346A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> CC1 - Original</div>
+              </div>
+              <p class="item-desc">Mobile Hotspot</p>
+              <div class="item-price-row">
+                <span class="item-price">$145.20</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/441952.png" alt="Orbic Speed Hotspot">
+              </div>
+              <div class="add-control-wrapper" data-control-id="acc-orbic-speed-hotspot"></div>
+            </div>
+          </div>
+
+          <!-- Product 2 (Attachments) -->
+          <div class="menu-item-row" data-category="section-accessories" data-subcategory="sub-attachments"
+            data-compatible="cc1,cc1-pro" data-stock="in-stock" data-id="acc-glass-door-bumper" data-is-veg="true"
+            data-name="Glass Door Bumper Strip Set" data-price="33.88" data-img="assets/461409.jpg">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">Glass Door Bumper Strip Set</h3>
+                <span class="dish-tag neutral">Attachments</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-PDU-357A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> CC1 - Original, CC1 - 2025, CC1Pro -
+                  Original</div>
+              </div>
+              <p class="item-desc">Optional, Glass Door Bumper Strip Set, pack of 12, light coloured, for depth
+                camera identification</p>
+              <div class="item-price-row">
+                <span class="item-price">$33.88</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/461409.jpg" alt="Glass Door Bumper Strip Set">
+              </div>
+              <div class="add-control-wrapper" data-control-id="acc-glass-door-bumper"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Section: Body & Trim (1 Product) -->
+      <section class="menu-section" id="section-body-trim">
+        <div class="section-header">
+          <div class="section-header-row">
+            <h2 class="section-title">Body &amp; Trim</h2>
+            <span class="rail-meta">1 product</span>
+          </div>
+          <p class="section-desc">Upgrade your BoT's chassis!</p>
+        </div>
+        <div class="dish-list">
+          <!-- Product 1 -->
+          <div class="menu-item-row" data-category="section-body-trim" data-compatible="cc5" data-stock="in-stock"
+            data-id="body-sewage-adapter-shell" data-is-veg="true" data-name="Sewage adapter shell" data-price="65.34"
+            data-img="assets/Product-Image-Coming-Soon.webp">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">Sewage adapter shell</h3>
+                <span class="dish-tag neutral">Body &amp; Trim</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-IDP-280A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> CC5 - Original</div>
+              </div>
+              <p class="item-desc"></p>
+              <div class="item-price-row">
+                <span class="item-price">$65.34</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/Product-Image-Coming-Soon.webp" alt="Sewage adapter shell">
+              </div>
+              <div class="add-control-wrapper" data-control-id="body-sewage-adapter-shell"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Section: Merchandise (1 Product) -->
+      <section class="menu-section" id="section-merchandise">
+        <div class="section-header">
+          <div class="section-header-row">
+            <h2 class="section-title">Merchandise</h2>
+            <span class="rail-meta">1 product</span>
+          </div>
+          <p class="section-desc">Shop Merchandise</p>
+        </div>
+        <div class="dish-list">
+          <!-- Product 1 -->
+          <div class="menu-item-row" data-category="section-merchandise" data-compatible="none" data-stock="in-stock"
+            data-id="merch-keychain" data-is-veg="true" data-name="Pringle Robotics Keychain" data-price="12.10"
+            data-img="assets/429929.png">
+            <div class="item-content">
+              <div class="item-title-row">
+                <h3 class="item-title">Pringle Robotics Keychain</h3>
+                <span class="dish-tag neutral">Merchandise</span>
+              </div>
+              <div class="item-meta-specs">
+                <div class="item-spec-sku"><strong>SKU:</strong> PR-PRN-802A</div>
+                <div class="item-spec-compat"><strong>Compatible BoTs:</strong> None</div>
+              </div>
+              <p class="item-desc">Pringle Robotics BoT Keychain (Set of 4)</p>
+              <div class="item-price-row">
+                <span class="item-price">$12.10</span>
+              </div>
+            </div>
+            <div class="item-media">
+              <div class="item-image">
+                <img src="assets/429929.png" alt="Pringle Robotics Keychain">
+              </div>
+              <div class="add-control-wrapper" data-control-id="merch-keychain"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Column 3: Cart Panel (Sticky) -->
+    <aside class="cart-panel" id="cart-panel" aria-label="Current Order">
+      <!-- Cart Header -->
+      <div class="cart-header">
+        <div class="cart-title-stack">
+          <h2 class="cart-heading">Your order</h2>
+          <span class="cart-item-count" id="cart-total-badge">0 items</span>
+        </div>
+        <button class="cart-clear-btn" id="cart-clear-btn">Clear</button>
+      </div>
+
+      <!-- Method Summary Banner -->
+      <div class="method-summary-banner">
+        <div class="summary-icon-well">
+          <img src="assets/truck.svg" alt="">
+        </div>
+        <div class="summary-text-stack">
+          <span class="summary-method-title" id="summary-fulfillment-mode">Delivery</span>
+          <span class="summary-method-desc" id="summary-fulfillment-desc">Dispatched in 1–2 Business Days</span>
+        </div>
+        <span class="summary-change-link" id="summary-change-link">Change</span>
+      </div>
+
+      <!-- Cart Item Rows -->
+      <div class="cart-items-container" id="cart-items-container">
+        <div class="empty-cart-view">
+          <img src="assets/ce27c.svg" alt="" class="empty-cart-icon">
+          <p class="empty-cart-msg">Your bag is empty</p>
+        </div>
+      </div>
+
+      <!-- Coupon & Offers Section -->
+      <div class="cart-promo-section" id="cart-promo-section">
+        <!-- Coupon input box (shown when no coupon or when editing) -->
+        <div class="coupon-input-box" id="coupon-input-box">
+          <div class="coupon-field-wrap">
+            <input type="text" id="coupon-code-input" class="coupon-code-input" placeholder="Enter coupon code"
+              autocomplete="off" spellcheck="false">
+          </div>
+          <button type="button" id="coupon-apply-btn" class="coupon-apply-btn">Apply</button>
+        </div>
+
+        <!-- Coupon applied box (shown when coupon is applied) -->
+        <div class="coupon-applied-box" id="coupon-applied-box">
+          <div class="coupon-applied-left">
+            <svg class="coupon-check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke="#2D7A4C" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+            <div class="coupon-applied-tag">
+              <span class="coupon-tag-code" id="coupon-applied-name">BOGO</span>
+              <span class="coupon-tag-desc" id="coupon-applied-discount">BUY 1 GET 1 applied</span>
+            </div>
+          </div>
+          <button type="button" class="coupon-remove-btn" id="coupon-remove-btn"
+            aria-label="Remove coupon">Remove</button>
+        </div>
+
+        <!-- View all offers link -->
+        <div class="cart-offers-trigger-row">
+          <button type="button" class="view-offers-btn" id="view-offers-btn">
+            <span>View all offers</span>
+            <img src="assets/87d82.svg" alt="" class="offers-arrow-icon">
+          </button>
+        </div>
+      </div>
+
+      <!-- Totals Section -->
+      <div class="cart-totals">
+        <div class="totals-row">
+          <span class="totals-label">Subtotal</span>
+          <span class="totals-val" id="summary-subtotal">$0.00</span>
+        </div>
+        <div class="totals-row discount">
+          <span class="totals-label" id="summary-discount-label">Offer discount</span>
+          <span class="totals-val" id="summary-discount">$0.00</span>
+        </div>
+        <div class="totals-row" id="summary-delivery-row">
+          <span class="totals-label">Delivery fee</span>
+          <span class="totals-val" id="summary-delivery-fee">$0.00</span>
+        </div>
+        <div class="totals-row">
+          <span class="totals-label">Tax &amp; fees</span>
+          <span class="totals-val" id="summary-tax">$0.00</span>
+        </div>
+        <div class="totals-divider"></div>
+        <div class="totals-row grand-total">
+          <span class="totals-label">Total</span>
+          <span class="totals-val" id="summary-total">$0.00</span>
+        </div>
+      </div>
+
+      <!-- Cart CTA -->
+      <div class="cart-cta-wrapper">
+        <button class="checkout-btn" id="checkout-cta-btn" disabled>
+          <span>Go to checkout</span>
+          <div class="cta-divider"></div>
+          <span id="checkout-btn-total">$0.00</span>
+        </button>
+        <p class="cart-disclaimer" id="cart-disclaimer">Minimum order $25 for delivery. Free delivery over $60.</p>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- ========================================================================
+       MODAL 1: Item Detail Sheet (Node 26:3422)
+       ======================================================================== -->
+  <div class="modal-scrim" id="item-detail-modal-scrim" aria-hidden="true">
+    <div class="sheet-modal" id="item-detail-sheet" role="dialog" aria-modal="true" aria-labelledby="modal-item-title">
+      <div class="sheet-hero">
+        <img src="assets/db4b8.png" alt="" class="hero-img" id="modal-item-img">
+        <button class="sheet-close-btn" id="modal-item-close-btn" aria-label="Close details">
+          <img src="assets/21235.svg" alt="Close">
+        </button>
+      </div>
+      <div class="sheet-body">
+        <div class="sheet-title-stack">
+          <div class="sheet-title-row">
+            <h2 class="sheet-title" id="modal-item-title">RPLiDAR A2M8 360° Laser Scanner</h2>
+          </div>
+          <div class="sheet-tags-row" id="modal-item-tags">
+            <span class="dish-tag warning">Most ordered</span>
+            <span class="dish-tag neutral">In Stock</span>
+          </div>
+          <div id="modal-item-specs" class="sheet-specs" style="display:none;"></div>
+          <p class="sheet-desc" id="modal-item-desc">High-speed 2D 360-degree laser scanner with 12m detection radius
+            and 8000 samples/sec. Ideal for autonomous mobile robot SLAM navigation and mapping.</p>
+          <div class="sheet-price" id="modal-item-price">$299.00</div>
+          <div id="modal-item-cart-breakdown" class="modal-existing-cart-pill"></div>
+        </div>
+      </div>
+
+      <!-- Sheet Footer -->
+      <div class="sheet-footer">
+        <div class="quantity-stepper">
+          <button class="stepper-btn" id="modal-stepper-decrease" aria-label="Decrease">
+            <img src="assets/7380f.svg" alt="-">
+          </button>
+          <div class="stepper-rule"></div>
+          <span class="stepper-qty" id="modal-stepper-qty">1</span>
+          <div class="stepper-rule"></div>
+          <button class="stepper-btn" id="modal-stepper-increase" aria-label="Increase">
+            <img src="assets/ceb07.svg" alt="+">
+          </button>
+        </div>
+        <button class="sheet-cta-btn" id="modal-add-to-cart-btn">
+          <span>Add to cart</span>
+          <div class="cta-divider"></div>
+          <span id="modal-cta-total">$20.00</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       Image-Only Lightbox Popup (Triggered by clicking product modal image)
+       ======================================================================== -->
+  <div class="modal-scrim image-lightbox-scrim" id="image-lightbox-scrim" aria-hidden="true">
+    <div class="image-lightbox-card" role="dialog" aria-modal="true" aria-label="Product image preview">
+      <button type="button" class="sheet-close-btn image-lightbox-close-btn" id="image-lightbox-close-btn"
+        aria-label="Close image preview">
+        <img src="assets/21235.svg" alt="Close">
+      </button>
+      <img src="" alt="" class="image-lightbox-img" id="image-lightbox-img">
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: Order Method Sheet (Node 26:2885)
+       ======================================================================== -->
+  <div class="modal-scrim" id="order-method-modal-scrim" aria-hidden="true">
+    <div class="sheet-modal" id="order-method-sheet" role="dialog" aria-modal="true"
+      aria-labelledby="order-sheet-heading">
+      <div class="order-sheet-header">
+        <div>
+          <h2 class="order-sheet-title" id="order-sheet-heading">How would you like your order?</h2>
+          <p class="order-sheet-subtitle">You can change this at any point before you pay.</p>
+        </div>
+        <button class="sheet-close-btn" id="order-method-close-btn" aria-label="Close dialog">
+          <img src="assets/beafa.svg" alt="Close">
+        </button>
+      </div>
+
+      <div class="sheet-body">
+        <!-- Method Selector Cards -->
+        <div class="sheet-section">
+          <div class="method-choice-card selected" id="method-card-delivery">
+            <div class="method-choice-icon">
+              <img src="assets/truck.svg" alt="">
+            </div>
+            <div class="method-choice-text">
+              <div class="method-choice-name">Delivery</div>
+              <div class="method-choice-meta">Dispatched in 1–2 Business Days · Express</div>
+            </div>
+            <div class="custom-radio"></div>
+          </div>
+        </div>
+
+        <!-- Location Box -->
+        <div class="sheet-section">
+          <div class="sheet-section-header">
+            <span class="rail-section-header" id="location-section-title">DELIVER TO</span>
+          </div>
+          <div class="location-info-card">
+            <img src="assets/407be.svg" alt="" class="chip-icon" id="location-card-icon">
+            <div class="location-desc-stack">
+              <div class="location-title" id="location-card-title">Add delivery address</div>
+              <div class="location-desc" id="location-card-desc">Tap to select location on map or search your address
+              </div>
+            </div>
+            <button type="button" class="location-dir-link" id="location-card-action">Add</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-sheet-footer">
+        <span class="order-sheet-note" id="order-sheet-footer-note">Free delivery over $60.</span>
+        <button class="sheet-cancel-btn" id="order-sheet-cancel-btn">Cancel</button>
+        <button class="sheet-confirm-btn" id="order-sheet-confirm-btn">Confirm delivery</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 3: Schedule Pickup Sheet (Node 26:3025 & User Screenshot)
+       ======================================================================== -->
+  <div class="modal-scrim" id="schedule-pickup-modal-scrim" aria-hidden="true">
+    <div class="schedule-sheet-modal" id="schedule-pickup-sheet" role="dialog" aria-modal="true"
+      aria-labelledby="schedule-heading">
+      <div class="schedule-header">
+        <button class="schedule-back-btn" id="schedule-back-btn" aria-label="Back">
+          <img src="assets/a6b0a.svg" alt="Back">
+        </button>
+        <div class="schedule-header-title-stack">
+          <h2 class="schedule-title" id="schedule-heading">Schedule your delivery</h2>
+          <span class="schedule-subtitle">Dispatch terminal operates 24/7 · all times Central</span>
+        </div>
+        <button class="schedule-close-btn" id="schedule-close-btn" aria-label="Close">
+          <img src="assets/beafa.svg" alt="Close">
+        </button>
+      </div>
+
+      <div class="schedule-body">
+        <!-- As soon as possible card -->
+        <div class="asap-card selected" id="schedule-asap-card">
+          <div class="custom-radio"></div>
+          <div class="asap-card-text">
+            <span class="asap-card-title">As soon as possible</span>
+            <span class="asap-card-sub" id="schedule-asap-sub">Dispatched in 1–2 Business Days · Express Shipping</span>
+          </div>
+          <span class="fastest-pill">Fastest</span>
+        </div>
+
+        <!-- OR PICK A DAY -->
+        <div class="sheet-section">
+          <div class="sheet-section-header">
+            <span class="rail-section-header">OR PICK A DAY</span>
+            <span class="sheet-section-hint">Up to 6 days ahead</span>
+          </div>
+          <div class="date-pills-row">
+            <div class="date-pill" data-day="WED" data-date="10" data-month="Sep" data-full="Wednesday 10 September">
+              <span class="date-pill-day">WED</span>
+              <span class="date-pill-num">10</span>
+              <span class="date-pill-month">Sep</span>
+            </div>
+            <div class="date-pill" data-day="THU" data-date="11" data-month="Sep" data-full="Thursday 11 September">
+              <span class="date-pill-day">THU</span>
+              <span class="date-pill-num">11</span>
+              <span class="date-pill-month">Sep</span>
+            </div>
+            <div class="date-pill" data-day="FRI" data-date="12" data-month="Sep" data-full="Friday 12 September">
+              <span class="date-pill-day">FRI</span>
+              <span class="date-pill-num">12</span>
+              <span class="date-pill-month">Sep</span>
+            </div>
+            <div class="date-pill" data-day="SAT" data-date="13" data-month="Sep" data-full="Saturday 13 September">
+              <span class="date-pill-day">SAT</span>
+              <span class="date-pill-num">13</span>
+              <span class="date-pill-month">Sep</span>
+            </div>
+            <div class="date-pill disabled" data-day="SUN" data-date="14" data-month="Sep"
+              data-full="Sunday 14 September">
+              <span class="date-pill-day">SUN</span>
+              <span class="date-pill-num">14</span>
+              <span class="date-pill-month">Sep</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PICK A TIME -->
+        <div class="sheet-section">
+          <div class="time-section-header">
+            <div class="time-header-title-group">
+              <span class="rail-section-header">PICK A TIME</span>
+              <span class="sheet-section-hint" id="schedule-active-date-label">Thursday 11 September</span>
+            </div>
+            <span class="time-period-badge">Evening</span>
+          </div>
+
+          <div class="time-slots-grid" id="time-slots-grid">
+            <button class="time-slot-btn" data-time="5:30 PM">5:30 PM</button>
+            <button class="time-slot-btn" data-time="5:45 PM">5:45 PM</button>
+            <button class="time-slot-btn unavailable" data-time="6:00 PM" disabled>6:00 PM</button>
+            <button class="time-slot-btn" data-time="6:15 PM">6:15 PM</button>
+            <button class="time-slot-btn" data-time="6:30 PM">6:30 PM</button>
+            <button class="time-slot-btn" data-time="6:45 PM">6:45 PM</button>
+            <button class="time-slot-btn unavailable" data-time="7:00 PM" disabled>7:00 PM</button>
+            <button class="time-slot-btn" data-time="7:15 PM">7:15 PM</button>
+            <button class="time-slot-btn" data-time="7:30 PM">7:30 PM</button>
+            <button class="time-slot-btn" data-time="7:45 PM">7:45 PM</button>
+            <button class="time-slot-btn" data-time="8:00 PM">8:00 PM</button>
+            <button class="time-slot-btn" data-time="8:15 PM">8:15 PM</button>
+          </div>
+
+          <div class="time-slots-note">
+            <img src="assets/e10b1.svg" alt="" class="time-slots-note-icon">
+            <span id="time-slots-note-text">Greyed slots are already full. Last delivery slot is 9:45 PM.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="schedule-footer">
+        <div class="schedule-footer-stack">
+          <span class="schedule-footer-title" id="schedule-footer-title">Delivery · ASAP</span>
+          <span class="schedule-footer-sub" id="schedule-footer-sub">Dispatched in 1–2 Business Days · Express
+            Shipping</span>
+        </div>
+        <button class="schedule-cancel-btn" id="schedule-cancel-btn">Cancel</button>
+        <button class="schedule-confirm-btn" id="schedule-confirm-btn">Confirm ASAP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FULLSCREEN OVERLAY: Checkout View (Node 26:3164)
+       ======================================================================== -->
+  <div class="checkout-view" id="checkout-view" aria-hidden="true">
+    <header class="checkout-header">
+      <button class="back-to-menu-btn" id="checkout-back-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        <span>Back to menu</span>
+      </button>
+      <div class="restaurant-title-row">
+        <div class="restaurant-logo checkout-header-logo has-image">
+          <img src="assets/pringle-logo.png" alt="Pringle Logo" class="restaurant-logo-img"
+            onerror="this.src='https://www.pringleapi.com/Documents/69362e41-ef09-4b4a-b280-27de17c89904/Icon.png'">
+        </div>
+        <span class="checkout-restaurant-name">Pringle Parts</span>
+      </div>
+      <div class="secure-badge">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2D8A4E" stroke-width="2.5"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span>Secure checkout</span>
+      </div>
+    </header>
+
+    <div class="checkout-title-band">
+      <div class="checkout-title-left">
+        <h1 class="checkout-title">Checkout</h1>
+        <p class="timing-sub" id="checkout-method-subtitle">Delivery · Dispatched in 1–2 Business Days</p>
+      </div>
+      <div class="checkout-stepper" role="tablist" aria-label="Checkout steps">
+        <div class="checkout-step active" id="step-nav-1" role="button" tabindex="0" aria-label="Step 1: Your details">
+          <span class="step-num-circle">1</span>
+          <span class="step-label">Your details</span>
+        </div>
+        <div class="checkout-step" id="step-nav-2" role="button" tabindex="0" aria-label="Step 2: Time and method">
+          <span class="step-num-circle">2</span>
+          <span class="step-label">Time &amp; method</span>
+        </div>
+        <div class="checkout-step" id="step-nav-3" role="button" tabindex="0" aria-label="Step 3: Payment">
+          <span class="step-num-circle">3</span>
+          <span class="step-label">Payment</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="checkout-body">
+      <!-- Left Column: Forms -->
+      <div class="checkout-form-col">
+        <!-- Step 1 Completed Summary -->
+        <div class="checkout-step-summary-card" id="step-1-summary-card">
+          <div class="step-summary-left">
+            <div class="step-summary-badge">✓</div>
+            <div class="step-summary-info">
+              <div class="step-summary-title">1. Your details</div>
+              <div class="step-summary-desc" id="step-1-summary-desc">Priya Sharma · (630) 555-0199 ·
+                priya.sharma@example.com</div>
+            </div>
+          </div>
+          <button type="button" class="step-summary-edit-btn" id="step-1-edit-btn">Edit</button>
+        </div>
+
+        <!-- 1. Contact Details -->
+        <div class="checkout-card" id="checkout-details-card">
+          <div class="checkout-card-header">
+            <span class="card-step-badge">1</span>
+            <div class="card-title-stack">
+              <h2 class="checkout-card-title">Your details</h2>
+              <p class="checkout-card-sub">So dispatch and logistics can reach you if anything changes</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="cust-fullname">Full name</label>
+              <input type="text" id="cust-fullname" class="form-input" placeholder="Priya Sharma" value="Priya Sharma">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cust-phone">Mobile number</label>
+              <input type="tel" id="cust-phone" class="form-input" placeholder="(630) 555-0199" value="(630) 555-0199">
+              <span class="form-helper-text">We text you when the order is ready.</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cust-email">Email for the receipt</label>
+              <input type="email" id="cust-email" class="form-input" placeholder="priya.sharma@example.com"
+                value="priya.sharma@example.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cust-company">Company (optional)</label>
+              <input type="text" id="cust-company" class="form-input" placeholder="For expense receipts">
+            </div>
+          </div>
+          <!-- Step 1 Actions -->
+          <div class="checkout-step-actions">
+            <button type="button" class="checkout-step-btn next-step-btn" id="step-1-continue-btn">
+              <span>Continue to time &amp; method</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2 Completed Summary -->
+        <div class="checkout-step-summary-card" id="step-2-summary-card">
+          <div class="step-summary-left">
+            <div class="step-summary-badge">✓</div>
+            <div class="step-summary-info">
+              <div class="step-summary-title" id="step-2-summary-title">2. Delivery &amp; time</div>
+              <div class="step-summary-desc" id="step-2-summary-desc">Delivery · Delivery address · 1–2 Business Days
+              </div>
+            </div>
+          </div>
+          <button type="button" class="step-summary-edit-btn" id="step-2-edit-btn">Edit</button>
+        </div>
+
+        <!-- 2. Delivery / Time -->
+        <div class="checkout-card" id="checkout-method-card">
+          <div class="checkout-card-header">
+            <span class="card-step-badge">2</span>
+            <div class="card-title-stack">
+              <h2 class="checkout-card-title" id="checkout-method-card-title">Delivery &amp; time</h2>
+              <p class="checkout-card-sub" id="checkout-method-card-sub">Deliver to your address without losing your
+                cart</p>
+            </div>
+          </div>
+
+          <!-- Delivery Option Selector directly on checkout page -->
+          <div class="checkout-method-toggle-grid">
+            <div class="checkout-method-tab active" id="checkout-tab-delivery" data-mode="delivery">
+              <div class="method-tab-radio"></div>
+              <div class="method-tab-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="1" y="3" width="15" height="13"></rect>
+                  <polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon>
+                  <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                  <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                </svg>
+              </div>
+              <div class="method-tab-text">
+                <div class="method-tab-title">Delivery</div>
+                <div class="method-tab-sub">Dispatched in 1–2 Business Days · Express</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout-tiles-grid">
+            <!-- Tile 1: Fulfillment / Location Tile -->
+            <div class="checkout-tile" id="checkout-fulfillment-tile">
+              <div class="checkout-tile-left">
+                <div class="checkout-tile-icon-wrap" id="checkout-method-icon-wrap">
+                  <svg class="checkout-tile-icon" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"></path>
+                    <circle cx="12" cy="9" r="2.5"></circle>
+                  </svg>
+                </div>
+                <div class="checkout-tile-info">
+                  <div class="checkout-tile-title" id="checkout-tile-mode-title">Delivery address</div>
+                  <div class="checkout-tile-desc" id="checkout-tile-mode-desc">Tap to add delivery address</div>
+                </div>
+              </div>
+              <button type="button" class="checkout-tile-change-btn" id="checkout-change-mode-btn">Add</button>
+            </div>
+          </div>
+
+          <!-- Delivery Instructions (shown when delivery is active) -->
+          <div class="form-group" id="checkout-delivery-notes-group">
+            <label class="form-label" for="checkout-delivery-notes">Delivery instructions (gate code, drop-off
+              note)</label>
+            <input type="text" id="checkout-delivery-notes" class="form-input"
+              placeholder="e.g. Leave at apartment door / ring bell / gate code #1234">
+          </div>
+
+          <div class="form-group checkout-notes-group">
+            <label class="form-label" for="checkout-order-notes">Anything we should know? (optional)</label>
+            <input type="text" id="checkout-order-notes" class="form-input"
+              placeholder="Gate code, loading dock number, or delivery instructions.">
+          </div>
+
+          <!-- Step 2 Actions -->
+          <div class="checkout-step-actions between">
+            <button type="button" class="checkout-back-step-btn" id="step-2-back-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              <span>Back to details</span>
+            </button>
+            <button type="button" class="checkout-step-btn next-step-btn" id="step-2-continue-btn">
+              <span>Continue to payment</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Payment Method -->
+        <div class="checkout-card" id="checkout-payment-card">
+          <div class="checkout-card-header">
+            <span class="card-step-badge">3</span>
+            <div class="card-title-stack">
+              <h2 class="checkout-card-title">Payment</h2>
+              <p class="checkout-card-sub">Nothing is charged until dispatch confirms your shipment</p>
+            </div>
+          </div>
+
+          <div class="payment-methods-stack">
+            <!-- Payment Option 1: Card -->
+            <label class="payment-method-row active" id="pay-method-card-label">
+              <input type="radio" name="payment-method" id="pay-method-card" value="card" checked>
+              <div class="payment-method-info">
+                <div class="payment-method-name">Card</div>
+                <div class="payment-method-sub">Visa, Mastercard, Amex</div>
+              </div>
+            </label>
+
+            <!-- Payment Option 2: Wallet pay -->
+            <label class="payment-method-row" id="pay-method-wallet-label">
+              <input type="radio" name="payment-method" id="pay-method-wallet" value="wallet">
+              <div class="payment-method-info">
+                <div class="payment-method-name">Wallet pay</div>
+                <div class="payment-method-sub">Apple Pay, Google Pay</div>
+              </div>
+            </label>
+          </div>
+
+          <!-- Card Inputs (Visible when Card is selected) -->
+          <div class="card-inputs-wrap" id="card-inputs-wrap">
+            <div class="form-group full-width">
+              <label class="form-label" for="card-num">Card number</label>
+              <input type="text" id="card-num" class="form-input" placeholder="4242 4242 4242 4242"
+                value="4242 4242 4242 4242">
+            </div>
+            <div class="card-details-row">
+              <div class="form-group">
+                <label class="form-label" for="card-exp">Expiry</label>
+                <input type="text" id="card-exp" class="form-input" placeholder="MM/YY" value="09/28">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="card-cvc">CVC</label>
+                <input type="text" id="card-cvc" class="form-input" placeholder="3 digits" value="3 digits">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="card-zip">ZIP</label>
+                <input type="text" id="card-zip" class="form-input" placeholder="60563" value="60563">
+              </div>
+            </div>
+          </div>
+
+          <!-- Wallet Details (Visible when Wallet pay is selected) -->
+          <div class="wallet-inputs-wrap" id="wallet-inputs-wrap">
+            <div class="wallet-balance-card">
+              <div class="wallet-card-header">
+                <div class="wallet-brand-group">
+                  <div class="wallet-icon-circle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                      <line x1="2" y1="10" x2="22" y2="10"></line>
+                    </svg>
+                  </div>
+                  <div class="wallet-account-title">Quick Pay</div>
+                </div>
+              </div>
+              <div class="wallet-methods-row">
+                <button type="button" class="wallet-chip active" data-wallet-provider="apple-pay">Apple Pay</button>
+                <button type="button" class="wallet-chip" data-wallet-provider="google-pay">Google Pay</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 Actions -->
+          <div class="checkout-step-actions between">
+            <button type="button" class="checkout-back-step-btn" id="step-3-back-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              <span>Back to time &amp; method</span>
+            </button>
+            <button type="button" class="place-order-btn" id="place-order-btn">
+              <span id="place-order-btn-label">Place delivery order</span>
+              <span class="btn-divider-pipe">|</span>
+              <span id="place-order-btn-total">$60.84</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Order Summary -->
+      <aside class="checkout-summary-col">
+        <div class="checkout-summary-header">
+          <div class="summary-header-row">
+            <h2 class="checkout-summary-title">Order summary</h2>
+            <button type="button" class="checkout-edit-btn" id="checkout-summary-edit-btn">Edit</button>
+          </div>
+          <p class="checkout-summary-subtitle">
+            <span id="checkout-summary-item-count">4 items</span> · RoboTech Logistics
+          </p>
+        </div>
+
+        <!-- Items list -->
+        <div id="checkout-items-list" class="checkout-items-container">
+          <!-- Populated from state -->
+        </div>
+
+        <!-- Coupon Row -->
+        <div class="checkout-coupon-row" id="checkout-coupon-row">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Financial Breakdown -->
+        <div class="checkout-totals-block">
+          <div class="checkout-totals-row">
+            <span class="checkout-totals-label">Subtotal</span>
+            <span class="checkout-totals-val" id="checkout-subtotal">$0.00</span>
+          </div>
+          <div class="checkout-totals-row discount" id="checkout-discount-row">
+            <span class="checkout-totals-label" id="checkout-discount-label">Offer discount</span>
+            <span class="checkout-totals-val" id="checkout-discount">$0.00</span>
+          </div>
+          <div class="checkout-totals-row" id="checkout-additional-row">
+            <span class="checkout-totals-label" id="checkout-additional-label">Delivery fee</span>
+            <span class="checkout-totals-val" id="checkout-additional-charges">$0.00</span>
+          </div>
+          <div class="checkout-totals-row">
+            <span class="checkout-totals-label">Tax &amp; fees</span>
+            <span class="checkout-totals-val" id="checkout-tax">$0.00</span>
+          </div>
+          <div class="checkout-summary-divider"></div>
+          <div class="checkout-totals-row grand-total">
+            <span class="checkout-totals-label">Total</span>
+            <span class="checkout-totals-val" id="checkout-grand-total">$0.00</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FULLSCREEN OVERLAY: Order Confirmed (Node 26:3423)
+       ======================================================================== -->
+  <div class="order-confirmed-view" id="order-confirmed-view" aria-hidden="true">
+    <div class="confirmed-icon-circle">
+      <img src="assets/a069b.svg" alt="" class="confirmed-icon-img">
+    </div>
+    <h1 class="confirmed-title">Order Confirmed!</h1>
+    <p class="confirmed-sub">Logistics has received your order and is preparing parts for dispatch. You will receive SMS
+      and tracking updates shortly.</p>
+
+    <div class="confirmed-order-box">
+      <div class="confirmed-order-number">ORDER NUMBER</div>
+      <div class="confirmed-order-code">#ROBO-89421</div>
+      <div id="confirmed-estimated-ready">
+        Estimated delivery time: <strong>1–2 Business Days</strong>
+      </div>
+      <div id="confirmed-dest-text">
+        Delivering to your address
+      </div>
+    </div>
+
+    <button class="place-order-btn" id="confirmed-back-menu-btn">Back to Menu</button>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 4: Edit Delivery Address Sheet (With Interactive Google Map / GPS Picker)
+       ======================================================================== -->
+  <div class="modal-scrim" id="address-edit-modal-scrim" aria-hidden="true">
+    <div class="sheet-modal" id="address-edit-sheet" role="dialog" aria-modal="true"
+      aria-labelledby="address-edit-heading">
+      <div class="order-sheet-header">
+        <div>
+          <h2 class="order-sheet-title" id="address-edit-heading">Edit delivery address</h2>
+          <p class="order-sheet-subtitle">Where should we deliver your order?</p>
+        </div>
+        <button type="button" class="sheet-close-btn" id="address-edit-close-btn" aria-label="Close dialog">
+          <img src="assets/beafa.svg" alt="Close">
+        </button>
+      </div>
+
+      <div class="sheet-body address-edit-sheet-body">
+
+        <!-- Location Picker Header Actions -->
+        <div class="location-picker-actions">
+          <button type="button" class="use-location-btn" id="btn-use-current-location">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="2" x2="12" y2="6"></line>
+              <line x1="12" y1="18" x2="12" y2="22"></line>
+              <line x1="2" y1="12" x2="6" y2="12"></line>
+              <line x1="18" y1="12" x2="22" y2="12"></line>
+              <circle cx="12" cy="12" r="3" fill="currentColor"></circle>
+            </svg>
+            <span id="use-location-btn-text">Use current location</span>
+          </button>
+          <span class="location-picker-or">or search / drag pin below</span>
+        </div>
+
+        <!-- Address Search Bar on Map -->
+        <div class="map-search-container">
+          <div class="map-search-bar">
+            <button type="button" id="map-search-submit-btn" class="map-search-icon-btn" aria-label="Search address">
+              <img src="assets/9275c.svg" alt="" class="search-icon">
+            </button>
+            <input type="text" id="map-address-search-input" class="map-search-input"
+              placeholder="Search address, landmark or street on map..." autocomplete="off">
+            <button type="button" id="map-search-clear-btn" class="map-search-clear" aria-label="Clear">&times;</button>
+            <button type="button" id="map-search-apply-btn" class="map-search-apply-btn">Apply</button>
+          </div>
+        </div>
+
+        <!-- Interactive Map Container -->
+        <div class="map-wrapper">
+          <div id="delivery-map-container" class="delivery-map"></div>
+          <button type="button" class="gmaps-locate-btn" id="gmaps-locate-btn" title="Your Location"
+            aria-label="Center on my location">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5f6368" stroke-width="2.2">
+              <circle cx="12" cy="12" r="8"></circle>
+              <line x1="12" y1="2" x2="12" y2="5"></line>
+              <line x1="12" y1="19" x2="12" y2="22"></line>
+              <line x1="2" y1="12" x2="5" y2="12"></line>
+              <line x1="19" y1="12" x2="22" y2="12"></line>
+              <circle cx="12" cy="12" r="3.5" fill="#5f6368"></circle>
+            </svg>
+          </button>
+          <div class="map-hint-pill" id="map-hint-pill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span id="map-hint-text">Drag pin or tap map to set address</span>
+          </div>
+          <div class="map-loading-overlay" id="map-loading-overlay">
+            <div class="map-spinner"></div>
+            <span>Fetching address from map...</span>
+          </div>
+        </div>
+
+        <!-- Address Fields (Auto-filled from map or editable) -->
+        <div class="form-group">
+          <div class="form-label-row">
+            <label class="form-label" for="address-street">Street address</label>
+            <span class="field-auto-pill" id="street-auto-pill">✓ Auto-filled from map</span>
+          </div>
+          <input type="text" id="address-street" class="form-input"
+            placeholder="e.g. House / Flat no, Street, Colony or Landmark" value="">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="address-apt">Apartment, suite, or unit</label>
+          <input type="text" id="address-apt" class="form-input" placeholder="e.g. Apt 3B, Floor 2 (optional)" value="">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="address-country">Country</label>
+          <select id="address-country" class="form-input">
+            <option value="India" selected>India</option>
+            <option value="United States">United States</option>
+            <option value="United Kingdom">United Kingdom</option>
+            <option value="Canada">Canada</option>
+            <option value="Australia">Australia</option>
+            <option value="United Arab Emirates">United Arab Emirates</option>
+            <option value="Singapore">Singapore</option>
+            <option value="Germany">Germany</option>
+            <option value="Other">Other Country</option>
+          </select>
+        </div>
+
+        <div class="address-form-split-row">
+          <div class="form-group form-group-flex-2">
+            <label class="form-label" for="address-city">City</label>
+            <input type="text" id="address-city" class="form-input" placeholder="City / Area" value="">
+          </div>
+          <div class="form-group form-group-flex-1">
+            <label class="form-label" for="address-zip" id="address-zip-label">PIN / Postal code</label>
+            <input type="text" id="address-zip" class="form-input" placeholder="PIN code" value="">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="address-instructions">Delivery notes (optional)</label>
+          <input type="text" id="address-instructions" class="form-input"
+            placeholder="e.g. Leave at apartment lobby / ring bell" value="">
+        </div>
+      </div>
+
+      <div class="order-sheet-footer">
+        <button type="button" class="sheet-cancel-btn" id="address-edit-cancel-btn">Cancel</button>
+        <button type="button" class="sheet-confirm-btn" id="address-edit-save-btn">Save address</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 5: Available Offers & Coupons Sheet
+       ======================================================================== -->
+  <div class="modal-scrim" id="offers-modal-scrim" aria-hidden="true">
+    <div class="sheet-modal offers-sheet-modal" id="offers-sheet" role="dialog" aria-modal="true"
+      aria-labelledby="offers-sheet-heading">
+      <div class="order-sheet-header">
+        <div>
+          <h2 class="order-sheet-title" id="offers-sheet-heading">Available Offers</h2>
+          <p class="order-sheet-subtitle">Select an offer to apply it to your order</p>
+        </div>
+        <button class="sheet-close-btn" id="offers-modal-close-btn" aria-label="Close dialog">
+          <img src="assets/beafa.svg" alt="Close">
+        </button>
+      </div>
+
+      <div class="sheet-body offers-sheet-body">
+        <div class="offers-modal-list" id="offers-modal-list">
+          <!-- Dynamically rendered via app.js -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 6: Authentication Sheet (Google, Apple, Email & Mobile OTP)
+       ======================================================================== -->
+  <div class="modal-scrim" id="auth-modal-scrim" aria-hidden="true">
+    <div class="sheet-modal auth-sheet-modal" id="auth-sheet" role="dialog" aria-modal="true"
+      aria-labelledby="auth-modal-title">
+
+      <!-- Modal Navigation Bar (Back, Centered Tabs & Close) -->
+      <div class="auth-sheet-top-bar">
+        <button type="button" class="auth-nav-back-btn" id="auth-modal-back-btn" aria-label="Go back">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+
+        <!-- Segmented Mode Tabs: Sign In vs Sign Up (Centered) -->
+        <div class="auth-mode-tabs" id="auth-mode-tabs" role="tablist">
+          <button type="button" class="auth-mode-tab active" id="auth-tab-signin" role="tab" aria-selected="true">Sign
+            In</button>
+          <button type="button" class="auth-mode-tab" id="auth-tab-signup" role="tab" aria-selected="false">Sign
+            Up</button>
+        </div>
+
+        <button class="sheet-close-btn" id="auth-modal-close-btn" aria-label="Close dialog">
+          <img src="assets/beafa.svg" alt="Close">
+        </button>
+      </div>
+
+      <!-- VIEW 1: Main Sign In / Sign Up Options -->
+      <div class="auth-view-panel" id="auth-view-main">
+        <div class="auth-brand-header">
+          <div class="auth-brand-badge">S&amp;S</div>
+          <h2 class="auth-title" id="auth-modal-title">Sign in to your account</h2>
+          <p class="auth-subtitle" id="auth-modal-subtitle">Continue to checkout and earn rewards on every order</p>
+        </div>
+
+        <!-- Social 1-Click Providers -->
+        <div class="auth-social-stack">
+          <!-- Google -->
+          <button type="button" class="social-auth-btn google-btn" id="auth-google-btn">
+            <svg class="social-icon" width="20" height="20" viewBox="0 0 24 24">
+              <path fill="#4285F4"
+                d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+              <path fill="#34A853"
+                d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+              <path fill="#FBBC05"
+                d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+              <path fill="#EA4335"
+                d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
+            </svg>
+            <span>Continue with Google</span>
+          </button>
+
+          <!-- Apple -->
+          <button type="button" class="social-auth-btn apple-btn" id="auth-apple-btn">
+            <svg class="social-icon" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.62-.75 1.04-1.8 0.92-2.85-.9.04-2 .6-2.63 1.34-.55.63-.99 1.68-.86 2.7 1.01.08 2.01-.51 2.57-1.19z" />
+            </svg>
+            <span>Continue with Apple</span>
+          </button>
+        </div>
+
+        <div class="auth-divider">
+          <span>or continue with mobile</span>
+        </div>
+
+        <!-- Mobile Phone Form -->
+        <form class="auth-phone-form" id="auth-phone-form" onsubmit="return false;">
+          <div class="form-group">
+            <label class="form-label" for="auth-phone-input">Mobile phone number</label>
+            <div class="phone-input-row">
+              <div class="phone-prefix-select" id="auth-country-picker-wrap" aria-label="Country Code"
+                title="Click to select country code">
+                <span class="phone-country-code" id="auth-selected-code">US</span>
+                <span class="phone-dial-badge" id="auth-selected-dial">+1</span>
+                <svg class="phone-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 1L5 5L9 1" />
+                </svg>
+                <select id="auth-country-select" class="phone-country-native-select" aria-label="Select Country Code">
+                  <option value="+1" data-code="US" data-flag="🇺🇸" data-placeholder="(630) 555-0199" selected>United
+                    States (+1)</option>
+                  <option value="+91" data-code="IN" data-flag="🇮🇳" data-placeholder="98765 43210">India (+91)
+                  </option>
+                  <option value="+44" data-code="GB" data-flag="🇬🇧" data-placeholder="7911 123456">United Kingdom
+                    (+44)</option>
+                  <option value="+1" data-code="CA" data-flag="🇨🇦" data-placeholder="(416) 555-0199">Canada (+1)
+                  </option>
+                  <option value="+61" data-code="AU" data-flag="🇦🇺" data-placeholder="412 345 678">Australia (+61)
+                  </option>
+                  <option value="+971" data-code="AE" data-flag="🇦🇪" data-placeholder="50 123 4567">United Arab
+                    Emirates (+971)</option>
+                  <option value="+966" data-code="SA" data-flag="🇸🇦" data-placeholder="50 123 4567">Saudi Arabia
+                    (+966)</option>
+                  <option value="+974" data-code="QA" data-flag="🇶🇦" data-placeholder="3312 3456">Qatar (+974)
+                  </option>
+                  <option value="+965" data-code="KW" data-flag="🇰🇼" data-placeholder="9123 4567">Kuwait (+965)
+                  </option>
+                  <option value="+968" data-code="OM" data-flag="🇴🇲" data-placeholder="9123 4567">Oman (+968)</option>
+                  <option value="+973" data-code="BH" data-flag="🇧🇭" data-placeholder="3612 3456">Bahrain (+973)
+                  </option>
+                  <option value="+65" data-code="SG" data-flag="🇸🇬" data-placeholder="8123 4567">Singapore (+65)
+                  </option>
+                  <option value="+60" data-code="MY" data-flag="🇲🇾" data-placeholder="12 345 6789">Malaysia (+60)
+                  </option>
+                  <option value="+49" data-code="DE" data-flag="🇩🇪" data-placeholder="151 12345678">Germany (+49)
+                  </option>
+                  <option value="+33" data-code="FR" data-flag="🇫🇷" data-placeholder="6 12 34 56 78">France (+33)
+                  </option>
+                  <option value="+39" data-code="IT" data-flag="🇮🇹" data-placeholder="312 345 6789">Italy (+39)
+                  </option>
+                  <option value="+34" data-code="ES" data-flag="🇪🇸" data-placeholder="612 34 56 78">Spain (+34)
+                  </option>
+                  <option value="+31" data-code="NL" data-flag="🇳🇱" data-placeholder="6 12345678">Netherlands (+31)
+                  </option>
+                  <option value="+41" data-code="CH" data-flag="🇨🇭" data-placeholder="78 123 45 67">Switzerland (+41)
+                  </option>
+                  <option value="+353" data-code="IE" data-flag="🇮🇪" data-placeholder="85 123 4567">Ireland (+353)
+                  </option>
+                  <option value="+64" data-code="NZ" data-flag="🇳🇿" data-placeholder="21 123 4567">New Zealand (+64)
+                  </option>
+                  <option value="+27" data-code="ZA" data-flag="🇿🇦" data-placeholder="82 123 4567">South Africa (+27)
+                  </option>
+                  <option value="+52" data-code="MX" data-flag="🇲🇽" data-placeholder="55 1234 5678">Mexico (+52)
+                  </option>
+                  <option value="+55" data-code="BR" data-flag="🇧🇷" data-placeholder="11 91234-5678">Brazil (+55)
+                  </option>
+                  <option value="+92" data-code="PK" data-flag="🇵🇰" data-placeholder="300 1234567">Pakistan (+92)
+                  </option>
+                  <option value="+880" data-code="BD" data-flag="🇧🇩" data-placeholder="1712 345678">Bangladesh (+880)
+                  </option>
+                  <option value="+94" data-code="LK" data-flag="🇱🇰" data-placeholder="71 234 5678">Sri Lanka (+94)
+                  </option>
+                  <option value="+977" data-code="NP" data-flag="🇳🇵" data-placeholder="984 1234567">Nepal (+977)
+                  </option>
+                  <option value="+86" data-code="CN" data-flag="🇨🇳" data-placeholder="138 0000 0000">China (+86)
+                  </option>
+                  <option value="+81" data-code="JP" data-flag="🇯🇵" data-placeholder="90 1234 5678">Japan (+81)
+                  </option>
+                  <option value="+82" data-code="KR" data-flag="🇰🇷" data-placeholder="10 1234 5678">South Korea (+82)
+                  </option>
+                  <option value="+63" data-code="PH" data-flag="🇵🇭" data-placeholder="917 123 4567">Philippines (+63)
+                  </option>
+                  <option value="+62" data-code="ID" data-flag="🇮🇩" data-placeholder="812 3456 7890">Indonesia (+62)
+                  </option>
+                  <option value="+66" data-code="TH" data-flag="🇹🇭" data-placeholder="81 234 5678">Thailand (+66)
+                  </option>
+                  <option value="+84" data-code="VN" data-flag="🇻🇳" data-placeholder="91 234 5678">Vietnam (+84)
+                  </option>
+                  <option value="+90" data-code="TR" data-flag="🇹🇷" data-placeholder="532 123 4567">Turkey (+90)
+                  </option>
+                  <option value="+20" data-code="EG" data-flag="🇪🇬" data-placeholder="100 123 4567">Egypt (+20)
+                  </option>
+                  <option value="+234" data-code="NG" data-flag="🇳🇬" data-placeholder="802 123 4567">Nigeria (+234)
+                  </option>
+                  <option value="+254" data-code="KE" data-flag="🇰🇪" data-placeholder="712 345678">Kenya (+254)
+                  </option>
+                  <option value="+46" data-code="SE" data-flag="🇸🇪" data-placeholder="70 123 45 67">Sweden (+46)
+                  </option>
+                  <option value="+47" data-code="NO" data-flag="🇳🇴" data-placeholder="412 34 567">Norway (+47)
+                  </option>
+                  <option value="+45" data-code="DK" data-flag="🇩🇰" data-placeholder="20 12 34 56">Denmark (+45)
+                  </option>
+                  <option value="+48" data-code="PL" data-flag="🇵🇱" data-placeholder="512 345 678">Poland (+48)
+                  </option>
+                  <option value="+351" data-code="PT" data-flag="🇵🇹" data-placeholder="912 345 678">Portugal (+351)
+                  </option>
+                  <option value="+30" data-code="GR" data-flag="🇬🇷" data-placeholder="691 234 5678">Greece (+30)
+                  </option>
+                  <option value="+43" data-code="AT" data-flag="🇦🇹" data-placeholder="650 1234567">Austria (+43)
+                  </option>
+                  <option value="+32" data-code="BE" data-flag="🇧🇪" data-placeholder="470 12 34 56">Belgium (+32)
+                  </option>
+                  <option value="+972" data-code="IL" data-flag="🇮🇱" data-placeholder="50 123 4567">Israel (+972)
+                  </option>
+                  <option value="+852" data-code="HK" data-flag="🇭🇰" data-placeholder="9123 4567">Hong Kong (+852)
+                  </option>
+                  <option value="+886" data-code="TW" data-flag="🇹🇼" data-placeholder="912 345 678">Taiwan (+886)
+                  </option>
+                  <option value="+7" data-code="RU" data-flag="🇷🇺" data-placeholder="912 345-67-89">Russia (+7)
+                  </option>
+                </select>
+              </div>
+              <input type="tel" id="auth-phone-input" class="form-input phone-input" placeholder="(630) 555-0199"
+                maxlength="20" autocomplete="tel" value="(630) 555-0199">
+            </div>
+            <span class="field-hint">We'll send a 6-digit OTP verification code</span>
+          </div>
+
+          <button type="submit" class="auth-primary-btn" id="auth-send-otp-btn">
+            <span>Continue with Mobile</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </form>
+
+        <div class="auth-switch-link-row">
+          <button type="button" class="auth-switch-link" id="auth-show-email-btn">Use email address instead</button>
+        </div>
+
+        <div class="auth-signup-switch-row">
+          <span>Don't have an account?</span>
+          <button type="button" class="auth-switch-link" id="auth-show-signup-btn">Sign up</button>
+        </div>
+
+        <p class="auth-terms-note">
+          By continuing, you agree to Saffron &amp; Smoke's <a href="#">Terms of Service</a> &amp; <a href="#">Privacy
+            Policy</a>.
+        </p>
+      </div>
+
+      <!-- VIEW 4: Sign Up Screen (Collect Full Name, Email ID, Phone Number) -->
+      <div class="auth-view-panel" id="auth-view-signup">
+        <div class="auth-brand-header">
+          <div class="auth-brand-badge">S&amp;S</div>
+          <h2 class="auth-title">Create your account</h2>
+          <p class="auth-subtitle">Sign up to place orders, track delivery, and earn rewards</p>
+        </div>
+
+        <form class="auth-signup-form" id="auth-signup-form" onsubmit="return false;">
+          <!-- 1. Full name -->
+          <div class="form-group">
+            <label class="form-label" for="auth-signup-name">Full name</label>
+            <input type="text" id="auth-signup-name" class="form-input" placeholder="e.g. Priya Sharma" required
+              autocomplete="name">
+          </div>
+
+          <!-- 2. Email id -->
+          <div class="form-group auth-field-gap">
+            <label class="form-label" for="auth-signup-email">Email id</label>
+            <input type="email" id="auth-signup-email" class="form-input" placeholder="e.g. priya.sharma@example.com"
+              required autocomplete="email">
+          </div>
+
+          <!-- 3. Phone number -->
+          <div class="form-group auth-field-gap">
+            <label class="form-label" for="auth-signup-phone">Phone number</label>
+            <div class="phone-input-row">
+              <div class="phone-prefix-select" id="auth-signup-country-picker-wrap" aria-label="Country Code"
+                title="Click to select country code">
+                <span class="phone-country-code" id="auth-signup-selected-code">US</span>
+                <span class="phone-dial-badge" id="auth-signup-selected-dial">+1</span>
+                <svg class="phone-arrow" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor"
+                  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 1L5 5L9 1" />
+                </svg>
+                <select id="auth-signup-country-select" class="phone-country-native-select"
+                  aria-label="Select Country Code">
+                  <option value="+1" data-code="US" data-flag="🇺🇸" data-placeholder="(630) 555-0199" selected>United
+                    States (+1)</option>
+                  <option value="+91" data-code="IN" data-flag="🇮🇳" data-placeholder="98765 43210">India (+91)
+                  </option>
+                  <option value="+44" data-code="GB" data-flag="🇬🇧" data-placeholder="7911 123456">United Kingdom
+                    (+44)</option>
+                  <option value="+1" data-code="CA" data-flag="🇨🇦" data-placeholder="(416) 555-0199">Canada (+1)
+                  </option>
+                  <option value="+61" data-code="AU" data-flag="🇦🇺" data-placeholder="412 345 678">Australia (+61)
+                  </option>
+                  <option value="+971" data-code="AE" data-flag="🇦🇪" data-placeholder="50 123 4567">United Arab
+                    Emirates (+971)</option>
+                  <option value="+966" data-code="SA" data-flag="🇸🇦" data-placeholder="50 123 4567">Saudi Arabia
+                    (+966)</option>
+                  <option value="+974" data-code="QA" data-flag="🇶🇦" data-placeholder="3312 3456">Qatar (+974)
+                  </option>
+                  <option value="+965" data-code="KW" data-flag="🇰🇼" data-placeholder="9123 4567">Kuwait (+965)
+                  </option>
+                  <option value="+968" data-code="OM" data-flag="🇴🇲" data-placeholder="9123 4567">Oman (+968)</option>
+                  <option value="+973" data-code="BH" data-flag="🇧🇭" data-placeholder="3612 3456">Bahrain (+973)
+                  </option>
+                  <option value="+65" data-code="SG" data-flag="🇸🇬" data-placeholder="8123 4567">Singapore (+65)
+                  </option>
+                  <option value="+60" data-code="MY" data-flag="🇲🇾" data-placeholder="12 345 6789">Malaysia (+60)
+                  </option>
+                  <option value="+49" data-code="DE" data-flag="🇩🇪" data-placeholder="151 12345678">Germany (+49)
+                  </option>
+                  <option value="+33" data-code="FR" data-flag="🇫🇷" data-placeholder="6 12 34 56 78">France (+33)
+                  </option>
+                  <option value="+39" data-code="IT" data-flag="🇮🇹" data-placeholder="312 345 6789">Italy (+39)
+                  </option>
+                  <option value="+34" data-code="ES" data-flag="🇪🇸" data-placeholder="612 34 56 78">Spain (+34)
+                  </option>
+                  <option value="+31" data-code="NL" data-flag="🇳🇱" data-placeholder="6 12345678">Netherlands (+31)
+                  </option>
+                  <option value="+41" data-code="CH" data-flag="🇨🇭" data-placeholder="78 123 45 67">Switzerland (+41)
+                  </option>
+                  <option value="+353" data-code="IE" data-flag="🇮🇪" data-placeholder="85 123 4567">Ireland (+353)
+                  </option>
+                  <option value="+64" data-code="NZ" data-flag="🇳🇿" data-placeholder="21 123 4567">New Zealand (+64)
+                  </option>
+                  <option value="+27" data-code="ZA" data-flag="🇿🇦" data-placeholder="82 123 4567">South Africa (+27)
+                  </option>
+                  <option value="+52" data-code="MX" data-flag="🇲🇽" data-placeholder="55 1234 5678">Mexico (+52)
+                  </option>
+                  <option value="+55" data-code="BR" data-flag="🇧🇷" data-placeholder="11 91234-5678">Brazil (+55)
+                  </option>
+                  <option value="+92" data-code="PK" data-flag="🇵🇰" data-placeholder="300 1234567">Pakistan (+92)
+                  </option>
+                  <option value="+880" data-code="BD" data-flag="🇧🇩" data-placeholder="1712 345678">Bangladesh (+880)
+                  </option>
+                  <option value="+94" data-code="LK" data-flag="🇱🇰" data-placeholder="71 234 5678">Sri Lanka (+94)
+                  </option>
+                  <option value="+977" data-code="NP" data-flag="🇳🇵" data-placeholder="984 1234567">Nepal (+977)
+                  </option>
+                  <option value="+86" data-code="CN" data-flag="🇨🇳" data-placeholder="138 0000 0000">China (+86)
+                  </option>
+                  <option value="+81" data-code="JP" data-flag="🇯🇵" data-placeholder="90 1234 5678">Japan (+81)
+                  </option>
+                  <option value="+82" data-code="KR" data-flag="🇰🇷" data-placeholder="10 1234 5678">South Korea (+82)
+                  </option>
+                  <option value="+63" data-code="PH" data-flag="🇵🇭" data-placeholder="917 123 4567">Philippines (+63)
+                  </option>
+                  <option value="+62" data-code="ID" data-flag="🇮🇩" data-placeholder="812 3456 7890">Indonesia (+62)
+                  </option>
+                  <option value="+66" data-code="TH" data-flag="🇹🇭" data-placeholder="81 234 5678">Thailand (+66)
+                  </option>
+                  <option value="+84" data-code="VN" data-flag="🇻🇳" data-placeholder="91 234 5678">Vietnam (+84)
+                  </option>
+                  <option value="+90" data-code="TR" data-flag="🇹🇷" data-placeholder="532 123 4567">Turkey (+90)
+                  </option>
+                  <option value="+20" data-code="EG" data-flag="🇪🇬" data-placeholder="100 123 4567">Egypt (+20)
+                  </option>
+                  <option value="+234" data-code="NG" data-flag="🇳🇬" data-placeholder="802 123 4567">Nigeria (+234)
+                  </option>
+                  <option value="+254" data-code="KE" data-flag="🇰🇪" data-placeholder="712 345678">Kenya (+254)
+                  </option>
+                  <option value="+46" data-code="SE" data-flag="🇸🇪" data-placeholder="70 123 45 67">Sweden (+46)
+                  </option>
+                  <option value="+47" data-code="NO" data-flag="🇳🇴" data-placeholder="412 34 567">Norway (+47)
+                  </option>
+                  <option value="+45" data-code="DK" data-flag="🇩🇰" data-placeholder="20 12 34 56">Denmark (+45)
+                  </option>
+                  <option value="+48" data-code="PL" data-flag="🇵🇱" data-placeholder="512 345 678">Poland (+48)
+                  </option>
+                  <option value="+351" data-code="PT" data-flag="🇵🇹" data-placeholder="912 345 678">Portugal (+351)
+                  </option>
+                  <option value="+30" data-code="GR" data-flag="🇬🇷" data-placeholder="691 234 5678">Greece (+30)
+                  </option>
+                  <option value="+43" data-code="AT" data-flag="🇦🇹" data-placeholder="650 1234567">Austria (+43)
+                  </option>
+                  <option value="+32" data-code="BE" data-flag="🇧🇪" data-placeholder="470 12 34 56">Belgium (+32)
+                  </option>
+                  <option value="+972" data-code="IL" data-flag="🇮🇱" data-placeholder="50 123 4567">Israel (+972)
+                  </option>
+                  <option value="+852" data-code="HK" data-flag="🇭🇰" data-placeholder="9123 4567">Hong Kong (+852)
+                  </option>
+                  <option value="+886" data-code="TW" data-flag="🇹🇼" data-placeholder="912 345 678">Taiwan (+886)
+                  </option>
+                  <option value="+7" data-code="RU" data-flag="🇷🇺" data-placeholder="912 345-67-89">Russia (+7)
+                  </option>
+                </select>
+              </div>
+              <input type="tel" id="auth-signup-phone" class="form-input phone-input" placeholder="(630) 555-0199"
+                maxlength="20" autocomplete="tel" required>
+            </div>
+            <span class="field-hint">We'll send a 6-digit OTP to verify your mobile number</span>
+          </div>
+
+          <!-- Signup Button at the bottom -->
+          <button type="submit" class="auth-primary-btn" id="auth-signup-submit-btn">
+            <span>Sign Up</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </form>
+
+        <div class="auth-signup-switch-row">
+          <span>Already have an account?</span>
+          <button type="button" class="auth-switch-link" id="auth-signup-show-signin-btn">Sign in</button>
+        </div>
+
+        <p class="auth-terms-note auth-signup-terms-note">
+          By creating an account, you agree to Saffron &amp; Smoke's <a href="#">Terms of Service</a> &amp; <a
+            href="#">Privacy Policy</a>.
+        </p>
+      </div>
+
+      <!-- VIEW 2: 6-Digit OTP Verification Screen with Mobile Auto-Pick -->
+      <div class="auth-view-panel" id="auth-view-otp">
+        <div class="auth-brand-header">
+          <div class="otp-badge-circle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+              <line x1="12" y1="18" x2="12.01" y2="18"></line>
+            </svg>
+          </div>
+          <h2 class="auth-title">Verify mobile number</h2>
+          <p class="auth-subtitle">
+            Enter the 6-digit code sent to <strong id="auth-otp-phone-display">+1 (630) 555-0199</strong>
+            <button type="button" class="auth-edit-phone-btn" id="auth-otp-edit-phone">Edit</button>
+          </p>
+        </div>
+
+        <!-- 10-Minute Validity Timer Banner -->
+        <div class="otp-validity-banner" id="otp-validity-banner">
+          <div class="otp-timer-icon-wrap">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <div class="otp-timer-info">
+            <span class="otp-timer-label">Code expires in:</span>
+            <strong class="otp-timer-clock" id="otp-expiry-clock">10:00</strong>
+          </div>
+          <span class="otp-timer-sub">(Valid for 10 minutes)</span>
+        </div>
+
+        <!-- 6 OTP Digit Boxes -->
+        <div class="otp-inputs-row" id="otp-inputs-row">
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-box" data-index="0"
+            autocomplete="one-time-code" autofocus>
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-box" data-index="1">
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-box" data-index="2">
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-box" data-index="3">
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-box" data-index="4">
+          <input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" class="otp-digit-box" data-index="5">
+        </div>
+
+        <button type="button" class="auth-primary-btn" id="auth-verify-otp-btn">
+          <span>Verify &amp; Continue</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </button>
+
+        <div class="otp-resend-row">
+          <span class="otp-resend-prompt">Didn't get the code?</span>
+          <button type="button" class="otp-resend-btn" id="otp-resend-btn" disabled>Resend in <span
+              id="otp-countdown">30</span>s</button>
+        </div>
+      </div>
+
+      <!-- VIEW 3: Email Sign In / Sign Up Screen -->
+      <div class="auth-view-panel" id="auth-view-email">
+        <div class="auth-brand-header">
+          <div class="auth-brand-badge">S&amp;S</div>
+          <h2 class="auth-title">Continue with Email</h2>
+          <p class="auth-subtitle">We'll use this for your order updates and receipt</p>
+        </div>
+
+        <form class="auth-email-form" id="auth-email-form" onsubmit="return false;">
+          <div class="form-group">
+            <label class="form-label" for="auth-email-name-input">Full name</label>
+            <input type="text" id="auth-email-name-input" class="form-input" placeholder="Priya Sharma"
+              value="Priya Sharma">
+          </div>
+          <div class="form-group auth-field-gap">
+            <label class="form-label" for="auth-email-address-input">Email address</label>
+            <input type="email" id="auth-email-address-input" class="form-input" placeholder="priya.sharma@example.com"
+              value="priya.sharma@example.com" required>
+          </div>
+
+          <button type="submit" class="auth-primary-btn" id="auth-email-submit-btn">
+            <span>Continue with Email</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </form>
+
+        <div class="auth-switch-link-row">
+          <button type="button" class="auth-switch-link" id="auth-show-phone-btn">Use mobile number instead</button>
+        </div>
+      </div>
+
+      <!-- VIEW 4: Logged In Account Profile View (Opened from Header Account Button) -->
+      <div class="auth-view-panel" id="auth-view-profile">
+        <!-- Main 3-Column Profile Dashboard (ORDERS | REWARDS | ACCOUNT) -->
+        <div class="profile-dashboard-main" id="profile-dashboard-main">
+          <div class="profile-top-bar">
+            <div class="profile-identity-left">
+              <div class="auth-profile-avatar" id="auth-profile-avatar">PS</div>
+              <div class="profile-identity-meta">
+                <div class="profile-identity-title-row">
+                  <h2 class="auth-title profile-name-heading" id="auth-profile-name">Priya Sharma</h2>
+                  <span class="auth-provider-chip" id="auth-profile-provider">Mobile OTP Verified ✓</span>
+                </div>
+                <p class="auth-subtitle" id="auth-profile-contact">(630) 555-0199</p>
+              </div>
+            </div>
+            <button type="button" class="auth-primary-btn profile-continue-btn" id="auth-profile-order-btn">
+              <span>Continue Ordering</span>
+            </button>
+          </div>
+
+          <div class="profile-dashboard-grid">
+            <!-- Panel 1: ORDERS -->
+            <section class="profile-section-card" aria-labelledby="profile-orders-heading">
+              <div class="profile-card-banner">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="8" y1="6" x2="21" y2="6"></line>
+                  <line x1="8" y1="12" x2="21" y2="12"></line>
+                  <line x1="8" y1="18" x2="21" y2="18"></line>
+                  <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                  <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                  <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                </svg>
+                <h3 class="profile-card-heading" id="profile-orders-heading">ORDERS</h3>
+              </div>
+              <div class="profile-card-body">
+                <div class="profile-orders-preview" id="profile-orders-preview"></div>
+              </div>
+              <div class="profile-card-footer-bar">
+                <span>Total Orders: <strong id="profile-orders-total">0</strong></span>
+                <button type="button" class="profile-link-btn" id="profile-orders-more-btn">More...</button>
+              </div>
+            </section>
+
+            <!-- Panel 2: REWARDS -->
+            <section class="profile-section-card" aria-labelledby="profile-rewards-heading">
+              <div class="profile-card-banner">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                  <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                  <path d="M4 22h16"></path>
+                  <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                  <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                  <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+                </svg>
+                <h3 class="profile-card-heading" id="profile-rewards-heading">REWARDS</h3>
+              </div>
+              <div class="profile-card-body profile-rewards-body">
+                <div class="profile-rewards-status-wrap">
+                  <div class="profile-rewards-emblem" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                      stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7 10v12"></path>
+                      <path
+                        d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z">
+                      </path>
+                    </svg>
+                  </div>
+                  <div class="profile-rewards-tier-text">
+                    Rewards Status: <strong id="profile-rewards-tier">Gold</strong>
+                  </div>
+                </div>
+                <div class="profile-points-divider-box">
+                  <div class="profile-points-row">
+                    <span class="profile-points-kicker">TOTAL POINTS:</span>
+                    <span class="profile-points-value" id="profile-rewards-points">350</span>
+                  </div>
+                  <p class="profile-points-sub" id="profile-rewards-sub">Earn 5 pts per $1 ordered</p>
+                </div>
+                <div class="profile-certs-box">
+                  <div class="profile-certs-title">Reward Certificates</div>
+                  <div class="profile-certs-list" id="profile-certs-list"></div>
+                </div>
+              </div>
+              <div class="profile-card-footer-bar">
+                <span>Rewards Status: <strong id="profile-rewards-tier-footer">Gold</strong></span>
+                <button type="button" class="profile-link-btn" id="profile-rewards-shop-btn">Shop...</button>
+              </div>
+            </section>
+
+            <!-- Panel 3: ACCOUNT -->
+            <section class="profile-section-card" aria-labelledby="profile-account-heading">
+              <div class="profile-card-banner">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path
+                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                  </path>
+                </svg>
+                <h3 class="profile-card-heading" id="profile-account-heading">ACCOUNT</h3>
+              </div>
+              <div class="profile-card-body profile-account-body">
+                <div class="profile-account-menu">
+                  <button type="button" class="profile-account-item" id="profile-act-manage">
+                    <span class="profile-account-item-left">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                      </svg>
+                      <span>Manage Profile</span>
+                    </span>
+                    <svg class="profile-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </button>
+                  <button type="button" class="profile-account-item" id="profile-act-password">
+                    <span class="profile-account-item-left">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                      </svg>
+                      <span>Change Password</span>
+                    </span>
+                    <svg class="profile-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </button>
+                  <button type="button" class="profile-account-item" id="profile-act-delete">
+                    <span class="profile-account-item-left">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="3 6 5 6 21 6"></polyline>
+                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        <line x1="10" y1="11" x2="10" y2="17"></line>
+                        <line x1="14" y1="11" x2="14" y2="17"></line>
+                      </svg>
+                      <span>Request To Delete Account</span>
+                    </span>
+                    <svg class="profile-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </button>
+                  <button type="button" class="profile-account-item is-danger" id="auth-signout-btn">
+                    <span class="profile-account-item-left">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                        <polyline points="16 17 21 12 16 7"></polyline>
+                        <line x1="21" y1="12" x2="9" y2="12"></line>
+                      </svg>
+                      <span>Logout</span>
+                    </span>
+                    <svg class="profile-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="profile-card-footer-bar">
+                <span>Account Security</span>
+                <span class="profile-verified-mini" id="profile-account-status">Active</span>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Profile Sub-View 1: Full Past Orders List -->
+        <div class="profile-subview" id="profile-subview-orders">
+          <div class="profile-subview-header">
+            <button type="button" class="profile-subview-back-btn" data-profile-back>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              <span>Back to Profile</span>
+            </button>
+            <h3 class="auth-title profile-subview-title">Past Orders</h3>
+          </div>
+          <div class="profile-orders-full-list" id="profile-orders-full-list"></div>
+        </div>
+
+        <!-- Profile Sub-View 2: Manage Profile -->
+        <div class="profile-subview" id="profile-subview-manage">
+          <div class="profile-subview-header">
+            <button type="button" class="profile-subview-back-btn" data-profile-back>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              <span>Back to Profile</span>
+            </button>
+            <h3 class="auth-title profile-subview-title">Manage Profile</h3>
+          </div>
+          <form class="profile-subview-form" id="profile-manage-form" onsubmit="return false;">
+            <div class="form-group">
+              <label class="form-label" for="manage-profile-name">Full name</label>
+              <input type="text" id="manage-profile-name" class="form-input" placeholder="Priya Sharma" required>
+            </div>
+            <div class="form-group auth-field-gap">
+              <label class="form-label" for="manage-profile-phone">Phone number</label>
+              <input type="tel" id="manage-profile-phone" class="form-input" placeholder="(630) 555-0199" required>
+            </div>
+            <div class="form-group auth-field-gap">
+              <label class="form-label" for="manage-profile-email">Email address</label>
+              <input type="email" id="manage-profile-email" class="form-input" placeholder="priya.sharma@example.com"
+                required>
+            </div>
+            <div class="profile-inline-feedback" id="manage-profile-feedback" aria-live="polite"></div>
+            <button type="submit" class="auth-primary-btn" id="manage-profile-save-btn">
+              <span>Save Profile Changes</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Profile Sub-View 3: Change Password -->
+        <div class="profile-subview" id="profile-subview-password">
+          <div class="profile-subview-header">
+            <button type="button" class="profile-subview-back-btn" data-profile-back>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              <span>Back to Profile</span>
+            </button>
+            <h3 class="auth-title profile-subview-title">Change Password</h3>
+          </div>
+          <form class="profile-subview-form" id="profile-password-form" onsubmit="return false;">
+            <div class="form-group">
+              <label class="form-label" for="pwd-current">Current password</label>
+              <input type="password" id="pwd-current" class="form-input" placeholder="Enter current password"
+                autocomplete="current-password" required>
+            </div>
+            <div class="form-group auth-field-gap">
+              <label class="form-label" for="pwd-new">New password</label>
+              <input type="password" id="pwd-new" class="form-input" placeholder="At least 6 characters" minlength="6"
+                autocomplete="new-password" required>
+            </div>
+            <div class="form-group auth-field-gap">
+              <label class="form-label" for="pwd-confirm">Confirm new password</label>
+              <input type="password" id="pwd-confirm" class="form-input" placeholder="Re-enter new password"
+                minlength="6" autocomplete="new-password" required>
+            </div>
+            <div class="profile-inline-feedback" id="manage-password-feedback" aria-live="polite"></div>
+            <button type="submit" class="auth-primary-btn" id="manage-password-save-btn">
+              <span>Update Password</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Profile Sub-View 4: Request To Delete Account -->
+        <div class="profile-subview" id="profile-subview-delete">
+          <div class="profile-subview-header">
+            <button type="button" class="profile-subview-back-btn" data-profile-back>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+              </svg>
+              <span>Back to Profile</span>
+            </button>
+            <h3 class="auth-title profile-subview-title">Request To Delete Account</h3>
+          </div>
+          <form class="profile-subview-form" id="profile-delete-form" onsubmit="return false;">
+            <div class="profile-delete-warning">
+              <strong>Before you proceed</strong>
+              <p>Submitting an account deletion request clears your saved profile details, order history, and accrued
+                reward points from this session.</p>
+            </div>
+            <div class="form-group auth-field-gap">
+              <label class="form-label" for="delete-account-reason">Reason for leaving (optional)</label>
+              <select id="delete-account-reason" class="form-input">
+                <option value="">Select a reason</option>
+                <option value="privacy">Privacy concerns</option>
+                <option value="unused">No longer using this account</option>
+                <option value="duplicate">Created a duplicate account</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <label class="profile-checkbox-row auth-field-gap">
+              <input type="checkbox" id="delete-account-confirm-check" required>
+              <span>I understand this will clear my profile and submit an account deletion request.</span>
+            </label>
+            <div class="profile-inline-feedback" id="manage-delete-feedback" aria-live="polite"></div>
+            <button type="submit" class="auth-signout-btn profile-delete-submit-btn" id="delete-account-submit-btn">
+              <span>Submit Delete Request</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Google Maps JavaScript API with Places Library -->
+  <script id="google-maps-api-script"
+    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD4Z64haf6tiv2RbmE5Pyo-3Auuqh3ro2A&libraries=places&callback=initGoogleMap"
+    async defer></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

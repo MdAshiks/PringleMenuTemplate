@@ -1,0 +1,19 @@
+{
+  "name": "pringle-menu-template",
+  "version": "1.0.0",
+  "description": "Saffron & Smoke - Online Restaurant Menu Template",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "restaurant",
+    "menu",
+    "code",
+    "html",
+    "css",
+    "javascript"
+  ],
+  "author": "",
+  "license": "MIT"
+}
