@@ -5596,6 +5596,18 @@ svg {
 /* ==========================================================================
    Catalog Sidebar Filters (Shipments & E-Commerce)
    ========================================================================== */
+.mobile-filter-bar,
+.mobile-filter-trigger-btn,
+.mobile-filter-close-btn,
+.mobile-filter-modal-footer,
+.mobile-filter-done-btn {
+  display: none;
+}
+
+.rail-filters-backdrop {
+  display: block;
+}
+
 .rail-filters-container {
   display: flex;
   flex-direction: column;
@@ -5613,6 +5625,12 @@ svg {
   justify-content: space-between;
   padding-bottom: 8px;
   border-bottom: 1px solid var(--border-default, #E6DFD5);
+}
+
+.rail-filters-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .rail-filters-title {
@@ -6226,17 +6244,131 @@ body {
     scroll-snap-align: start;
   }
 
-  .rail-filters-container {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 14px;
-    align-items: end;
+  .mobile-filter-bar {
+    display: flex;
+    width: 100%;
   }
 
-  .rail-filters-header,
-  .rail-filter-status,
-  .filter-empty-alert {
-    grid-column: 1 / -1;
+  .mobile-filter-trigger-btn {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 16px;
+    background-color: var(--bg-surface, #FFFFFF);
+    border: 1px solid var(--border-default, #E6DFD5);
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary, #1C1815);
+    box-shadow: 0 1px 3px rgba(28, 24, 21, 0.05);
+    cursor: pointer;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .mobile-filter-trigger-btn:hover {
+    background-color: var(--bg-hover, #F8F5F0);
+    border-color: var(--border-strong, #9C917F);
+  }
+
+  .mobile-filter-trigger-btn.has-active-filters {
+    background-color: var(--brand-subtle, #FBF1EC);
+    border-color: var(--brand-base, #B04A2F);
+    color: var(--text-brand, #963C25);
+  }
+
+  .mobile-filter-icon {
+    flex-shrink: 0;
+  }
+
+  .mobile-filter-active-badge {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background-color: var(--brand-base, #B04A2F);
+    color: var(--brand-on-brand, #FFFFFF);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .mobile-filter-trigger-btn.has-active-filters .mobile-filter-active-badge {
+    display: inline-flex;
+  }
+
+  .rail-filters-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2500;
+    background-color: rgba(28, 24, 21, 0.45);
+    backdrop-filter: blur(4px);
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  .rail-filters-backdrop.active {
+    display: flex;
+  }
+
+  .rail-filters-backdrop .rail-filters-container {
+    width: 100%;
+    max-width: min(92vw, 460px);
+    max-height: 88dvh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 20px 48px rgba(28, 24, 21, 0.24);
+  }
+
+  .mobile-filter-close-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background-color: var(--bg-surface, #FFFFFF);
+    border: 1px solid var(--border-default, #E4DDD2);
+    color: var(--text-primary, #1C1815);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+  }
+
+  .mobile-filter-close-btn:hover {
+    background-color: var(--bg-hover, #F8F5F0);
+  }
+
+  .mobile-filter-modal-footer {
+    display: flex;
+    padding-top: 4px;
+  }
+
+  .mobile-filter-done-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    font-size: 14px;
+  }
+
+  .page-body {
+    gap: 20px;
   }
 
   .page-body>*,
@@ -6287,19 +6419,10 @@ body {
     flex: 1;
     width: auto;
   }
-
-  .rail-filters-container {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px 12px;
-  }
 }
 
 /* Unfolded Foldables & Square-Aspect Displays (Galaxy Z Fold inner, etc.) */
 @media (min-width: 540px) and (max-width: 899px) and (min-aspect-ratio: 3/4) and (max-aspect-ratio: 4/3) {
-  .rail-filters-container {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .time-slots-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -6632,10 +6755,13 @@ body {
     height: 40px;
   }
 
-  .rail-filters-container {
-    grid-template-columns: 1fr;
-    gap: 10px;
+  .rail-filters-backdrop {
     padding: 12px;
+  }
+
+  .rail-filters-backdrop .rail-filters-container {
+    gap: 12px;
+    padding: 16px;
   }
 
   .cart-header,
@@ -6908,9 +7034,25 @@ body {
   .item-title,
   .subcat-pill,
   .rail-filter-label,
-  .filter-count-badge {
+  .filter-count-badge,
+  .mobile-filter-trigger-btn {
     overflow-wrap: anywhere;
     max-width: 100%;
+  }
+
+  .rail-filters-backdrop {
+    padding: 8px;
+  }
+
+  .rail-filters-backdrop .rail-filters-container {
+    padding: 12px;
+    gap: 10px;
+    border-radius: 12px;
+  }
+
+  .mobile-filter-trigger-btn {
+    padding: 8px 12px;
+    font-size: 13px;
   }
 
   .coupon-field-wrap,
@@ -7219,6 +7361,8 @@ body {
   .time-slot-btn,
   .rail-filter-select,
   .rail-reset-filters-btn,
+  .mobile-filter-trigger-btn,
+  .mobile-filter-done-btn,
   .checkout-step-btn.next-step-btn,
   .checkout-back-step-btn,
   .place-order-btn,
@@ -7233,8 +7377,10 @@ body {
   }
 
   .account-btn,
-  .sheet-close-btn {
+  .sheet-close-btn,
+  .mobile-filter-close-btn {
     min-width: 44px;
+    min-height: 44px;
   }
 
   .gmaps-locate-btn {

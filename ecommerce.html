@@ -141,15 +141,32 @@
        ======================================================================== -->
   <main class="page-body">
 
-    <!-- Column 1: Category Sidebar (Sticky) -->
+    <!-- Column 1: Category Sidebar (Sticky on Desktop; Filter Button + Modal on Mobile/Tablet) -->
     <aside class="category-rail" aria-label="Menu Categories">
+      <div class="mobile-filter-bar">
+        <button type="button" class="mobile-filter-trigger-btn" id="mobile-filter-trigger-btn"
+          aria-haspopup="dialog" aria-expanded="false" aria-controls="rail-filters-container">
+          <svg class="mobile-filter-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+          <span>Filter</span>
+          <span class="mobile-filter-active-badge" id="mobile-filter-active-badge"></span>
+        </button>
+      </div>
+
       <!-- 4 Requested Filters -->
-      <div class="rail-filters-container">
-        <div class="rail-filters-header">
-          <span class="rail-filters-title">Filter Products</span>
-          <button type="button" class="rail-reset-filters-btn" id="filter-reset-btn"
-            title="Reset all filters">Reset</button>
-        </div>
+      <div class="rail-filters-backdrop" id="mobile-filters-modal-scrim">
+        <div class="rail-filters-container" id="rail-filters-container">
+          <div class="rail-filters-header">
+            <span class="rail-filters-title" id="rail-filters-heading">Filter Products</span>
+            <div class="rail-filters-header-actions">
+              <button type="button" class="rail-reset-filters-btn" id="filter-reset-btn"
+                title="Reset all filters">Reset</button>
+              <button type="button" class="mobile-filter-close-btn" id="mobile-filter-close-btn"
+                aria-label="Close filters">&times;</button>
+            </div>
+          </div>
 
         <!-- 1. Sort Order Dropdown -->
         <div class="rail-filter-field">
@@ -233,8 +250,15 @@
           </div>
         </div>
 
-        <div class="rail-filter-status" id="rail-filter-status">
-          <span class="filter-count-badge" id="filter-results-count">Showing 31 products</span>
+          <div class="rail-filter-status" id="rail-filter-status">
+            <span class="filter-count-badge" id="filter-results-count">Showing 31 products</span>
+          </div>
+
+          <div class="mobile-filter-modal-footer">
+            <button type="button" class="sheet-confirm-btn mobile-filter-done-btn" id="mobile-filter-done-btn">
+              Show 31 products
+            </button>
+          </div>
         </div>
       </div>
     </aside>

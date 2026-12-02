@@ -257,7 +257,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const hasActive = [
         itemDetailModalScrim, imageLightboxScrim, orderMethodModalScrim,
         schedulePickupModalScrim, offersModalScrim, authModalScrim,
-        checkoutView, orderConfirmedView
+        $('mobile-filters-modal-scrim'), checkoutView, orderConfirmedView
       ].some(m => m && m.classList.contains('active'));
       document.body.style.overflow = hasActive ? 'hidden' : '';
     }
@@ -3000,6 +3000,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const filterStock = $('filter-stock');
     const filterResetBtn = $('filter-reset-btn');
     const filterResultsCount = $('filter-results-count');
+    const mobileFiltersModalScrim = $('mobile-filters-modal-scrim');
+    const mobileFilterTriggerBtn = $('mobile-filter-trigger-btn');
+    const mobileFilterCloseBtn = $('mobile-filter-close-btn');
+    const mobileFilterDoneBtn = $('mobile-filter-done-btn');
+    const mobileFilterActiveBadge = $('mobile-filter-active-badge');
+    const railFiltersContainer = $('rail-filters-container');
 
     if (!filterSort || !filterCategory || !filterCompatible || !filterStock) {
       return;
@@ -3009,6 +3015,80 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const dishRows = document.querySelectorAll('.menu-content > .menu-section:not(#search-results-section) .menu-item-row');
     const sections = document.querySelectorAll('.menu-content > .menu-section:not(#search-results-section)');
+    let pendingCategoryTarget = null;
+
+    const isMobileFilterModalOpen = () => Boolean(mobileFiltersModalScrim && mobileFiltersModalScrim.classList.contains('active'));
+
+    function updateMobileFilterBadge() {
+      const activeFiltersCount = [
+        filterSort.value !== 'default',
+        filterCategory.value !== 'all',
+        filterCompatible.value !== 'all',
+        filterStock.value !== 'all'
+      ].filter(Boolean).length;
+      if (mobileFilterTriggerBtn) {
+        mobileFilterTriggerBtn.classList.toggle('has-active-filters', activeFiltersCount > 0);
+      }
+      if (mobileFilterActiveBadge) {
+        mobileFilterActiveBadge.textContent = activeFiltersCount > 0 ? String(activeFiltersCount) : '';
+      }
+    }
+
+    function syncFilterDialogA11y(open) {
+      if (railFiltersContainer) {
+        if (open) {
+          railFiltersContainer.setAttribute('role', 'dialog');
+          railFiltersContainer.setAttribute('aria-modal', 'true');
+          railFiltersContainer.setAttribute('aria-labelledby', 'rail-filters-heading');
+        } else {
+          railFiltersContainer.removeAttribute('role');
+          railFiltersContainer.removeAttribute('aria-modal');
+          railFiltersContainer.removeAttribute('aria-labelledby');
+        }
+      }
+      if (mobileFilterTriggerBtn) {
+        mobileFilterTriggerBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+    }
+
+    function openMobileFiltersModal() {
+      if (!mobileFiltersModalScrim) return;
+      pendingCategoryTarget = null;
+      setModalOpen(mobileFiltersModalScrim, true);
+      syncFilterDialogA11y(true);
+      if (filterSort) setTimeout(() => filterSort.focus(), 60);
+    }
+
+    function closeMobileFiltersModal({ applyPendingScroll = true } = {}) {
+      if (!isMobileFilterModalOpen()) return;
+      setModalOpen(mobileFiltersModalScrim, false);
+      syncFilterDialogA11y(false);
+      const targetToScroll = pendingCategoryTarget;
+      pendingCategoryTarget = null;
+      if (applyPendingScroll && targetToScroll) {
+        setTimeout(() => smoothScrollToCategory(targetToScroll), 80);
+      }
+    }
+
+    if (mobileFilterTriggerBtn) mobileFilterTriggerBtn.addEventListener('click', openMobileFiltersModal);
+    if (mobileFilterCloseBtn) mobileFilterCloseBtn.addEventListener('click', () => closeMobileFiltersModal());
+    if (mobileFilterDoneBtn) mobileFilterDoneBtn.addEventListener('click', () => closeMobileFiltersModal());
+    if (mobileFiltersModalScrim) {
+      mobileFiltersModalScrim.addEventListener('click', (e) => {
+        if (e.target === mobileFiltersModalScrim) closeMobileFiltersModal();
+      });
+    }
+    if (window.matchMedia) {
+      const desktopMq = window.matchMedia('(min-width: 1025px)');
+      const handleDesktopMqChange = (e) => {
+        if (e.matches) closeMobileFiltersModal({ applyPendingScroll: false });
+      };
+      if (typeof desktopMq.addEventListener === 'function') {
+        desktopMq.addEventListener('change', handleDesktopMqChange);
+      } else if (typeof desktopMq.addListener === 'function') {
+        desktopMq.addListener(handleDesktopMqChange);
+      }
+    }
 
     // Dynamically sync total category & product counts from actual DOM elements
     const summaryCountEl = document.querySelector('.menu-summary-count');
@@ -3115,10 +3195,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      // Update count badge
+      // Update count badge & mobile/tablet trigger state
+      const countText = `Showing ${totalVisible} product${totalVisible === 1 ? '' : 's'}`;
       if (filterResultsCount) {
-        filterResultsCount.textContent = `Showing ${totalVisible} product${totalVisible === 1 ? '' : 's'}`;
+        filterResultsCount.textContent = countText;
       }
+      if (mobileFilterDoneBtn) {
+        mobileFilterDoneBtn.textContent = `Show ${totalVisible} product${totalVisible === 1 ? '' : 's'}`;
+      }
+      updateMobileFilterBadge();
 
       // Empty alert message if totalVisible is 0
       let emptyAlert = $('catalog-empty-filter-alert');
@@ -3145,7 +3230,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // Attach change listeners to dropdowns
     filterSort.addEventListener('change', applyCatalogFilters);
     filterCategory.addEventListener('change', () => {
-      smoothScrollToCategory(filterCategory.value);
+      updateMobileFilterBadge();
+      if (isMobileFilterModalOpen()) {
+        pendingCategoryTarget = filterCategory.value;
+      } else {
+        smoothScrollToCategory(filterCategory.value);
+      }
     });
 
     // Subcategory pills click handler (scoped per section)
@@ -3179,7 +3269,11 @@ document.addEventListener('DOMContentLoaded', () => {
         Object.keys(activeSectionSubcats).forEach(k => delete activeSectionSubcats[k]);
         document.querySelectorAll('.subcat-pill').forEach(p => p.classList.toggle('active', p.getAttribute('data-subcat') === 'all'));
         applyCatalogFilters();
-        smoothScrollToCategory('all');
+        if (isMobileFilterModalOpen()) {
+          pendingCategoryTarget = null;
+        } else {
+          smoothScrollToCategory('all');
+        }
       });
     }
 
@@ -4115,6 +4209,11 @@ document.addEventListener('DOMContentLoaded', () => {
       closeAddressEditModal();
       closeOffersModal();
       closeAuthModal();
+      const mfScrim = $('mobile-filters-modal-scrim');
+      if (mfScrim && mfScrim.classList.contains('active')) {
+        const closeBtn = $('mobile-filter-close-btn');
+        if (closeBtn) closeBtn.click();
+      }
       if (checkoutView.classList.contains('active')) {
         closeCheckoutView();
       }
