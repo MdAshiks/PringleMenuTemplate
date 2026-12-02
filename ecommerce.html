@@ -16,6 +16,8 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 
+
+
 <body class="ecommerce-page">
 
   <!-- ========================================================================
@@ -144,8 +146,8 @@
     <!-- Column 1: Category Sidebar (Sticky on Desktop; Filter Button + Modal on Mobile/Tablet) -->
     <aside class="category-rail" aria-label="Menu Categories">
       <div class="mobile-filter-bar">
-        <button type="button" class="mobile-filter-trigger-btn" id="mobile-filter-trigger-btn"
-          aria-haspopup="dialog" aria-expanded="false" aria-controls="rail-filters-container">
+        <button type="button" class="mobile-filter-trigger-btn" id="mobile-filter-trigger-btn" aria-haspopup="dialog"
+          aria-expanded="false" aria-controls="rail-filters-container">
           <svg class="mobile-filter-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
             stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
@@ -168,87 +170,87 @@
             </div>
           </div>
 
-        <!-- 1. Sort Order Dropdown -->
-        <div class="rail-filter-field">
-          <label for="filter-sort" class="rail-filter-label">Sort Order</label>
-          <div class="rail-select-wrap">
-            <select id="filter-sort" class="rail-filter-select" aria-label="Sort Order">
-              <option value="default">Default</option>
-              <option value="price-asc">Price: Low to High</option>
-              <option value="price-desc">Price: High to Low</option>
-              <option value="name-asc">Name: A to Z</option>
-              <option value="name-desc">Name: Z to A</option>
-            </select>
-            <span class="rail-select-chevron">&#9662;</span>
+          <!-- 1. Sort Order Dropdown -->
+          <div class="rail-filter-field">
+            <label for="filter-sort" class="rail-filter-label">Sort Order</label>
+            <div class="rail-select-wrap">
+              <select id="filter-sort" class="rail-filter-select" aria-label="Sort Order">
+                <option value="default">Default</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name-asc">Name: A to Z</option>
+                <option value="name-desc">Name: Z to A</option>
+              </select>
+              <span class="rail-select-chevron">&#9662;</span>
+            </div>
           </div>
-        </div>
 
-        <!-- 2. Categories Dropdown -->
-        <div class="rail-filter-field">
-          <label for="filter-category" class="rail-filter-label">Categories</label>
-          <div class="rail-select-wrap">
-            <select id="filter-category" class="rail-filter-select" aria-label="Categories">
-              <option value="all">All Categories</option>
-              <option value="section-consumables">Consumables</option>
-              <option value="section-power-batteries">Power and Batteries</option>
-              <option value="section-controllers-sensors">Controllers and Sensors</option>
-              <option value="section-mechanical">Mechanical</option>
-              <option value="section-accessories">Accessories</option>
-              <option value="section-body-trim">Body &amp; Trim</option>
-              <option value="section-merchandise">Merchandise</option>
-            </select>
-            <span class="rail-select-chevron">&#9662;</span>
+          <!-- 2. Categories Dropdown -->
+          <div class="rail-filter-field">
+            <label for="filter-category" class="rail-filter-label">Categories</label>
+            <div class="rail-select-wrap">
+              <select id="filter-category" class="rail-filter-select" aria-label="Categories">
+                <option value="all">All Categories</option>
+                <option value="section-consumables">Consumables</option>
+                <option value="section-power-batteries">Power and Batteries</option>
+                <option value="section-controllers-sensors">Controllers and Sensors</option>
+                <option value="section-mechanical">Mechanical</option>
+                <option value="section-accessories">Accessories</option>
+                <option value="section-body-trim">Body &amp; Trim</option>
+                <option value="section-merchandise">Merchandise</option>
+              </select>
+              <span class="rail-select-chevron">&#9662;</span>
+            </div>
           </div>
-        </div>
 
 
-        <!-- 3. Compatible Dropdown -->
-        <div class="rail-filter-field">
-          <label for="filter-compatible" class="rail-filter-label">Compatible</label>
-          <div class="rail-select-wrap">
-            <select id="filter-compatible" class="rail-filter-select" aria-label="Compatible">
-              <option value="all">All Compatibility</option>
-              <option value="cc1">CC1</option>
-              <option value="cc1-pro">CC1 Pro</option>
-              <option value="cc3">CC3</option>
-              <option value="cc5">CC5</option>
-              <option value="sh1">SH1</option>
-              <option value="mt1">MT1</option>
-              <option value="bg1-series">BG1 Series</option>
-              <option value="mt1-vac">MT1 Vac</option>
-              <option value="bellabot">BellaBoT</option>
-              <option value="bellabot-pro">BellaBoT PRO</option>
-              <option value="kettybot">KettyBoT</option>
-              <option value="holabot">HolaBoT</option>
-              <option value="swiftbot">SwiftBoT</option>
-              <option value="t300">T300</option>
-              <option value="pudubot-2">PUDUBoT 2</option>
-              <option value="flashbot">FlashBoT</option>
-              <option value="puductor-2">Puductor 2</option>
-              <option value="z42p">Z42P</option>
-              <option value="rm21">RM21</option>
-              <option value="rlm01">RLM01</option>
-              <option value="fr4000">FR4000</option>
-              <option value="rcm01">RCM01</option>
-              <option value="frx">FRX</option>
-              <option value="titan">TITAN</option>
-            </select>
-            <span class="rail-select-chevron">&#9662;</span>
+          <!-- 3. Compatible Dropdown -->
+          <div class="rail-filter-field">
+            <label for="filter-compatible" class="rail-filter-label">Compatible</label>
+            <div class="rail-select-wrap">
+              <select id="filter-compatible" class="rail-filter-select" aria-label="Compatible">
+                <option value="all">All Compatibility</option>
+                <option value="cc1">CC1</option>
+                <option value="cc1-pro">CC1 Pro</option>
+                <option value="cc3">CC3</option>
+                <option value="cc5">CC5</option>
+                <option value="sh1">SH1</option>
+                <option value="mt1">MT1</option>
+                <option value="bg1-series">BG1 Series</option>
+                <option value="mt1-vac">MT1 Vac</option>
+                <option value="bellabot">BellaBoT</option>
+                <option value="bellabot-pro">BellaBoT PRO</option>
+                <option value="kettybot">KettyBoT</option>
+                <option value="holabot">HolaBoT</option>
+                <option value="swiftbot">SwiftBoT</option>
+                <option value="t300">T300</option>
+                <option value="pudubot-2">PUDUBoT 2</option>
+                <option value="flashbot">FlashBoT</option>
+                <option value="puductor-2">Puductor 2</option>
+                <option value="z42p">Z42P</option>
+                <option value="rm21">RM21</option>
+                <option value="rlm01">RLM01</option>
+                <option value="fr4000">FR4000</option>
+                <option value="rcm01">RCM01</option>
+                <option value="frx">FRX</option>
+                <option value="titan">TITAN</option>
+              </select>
+              <span class="rail-select-chevron">&#9662;</span>
+            </div>
           </div>
-        </div>
 
-        <!-- 4. Stock Status Dropdown -->
-        <div class="rail-filter-field">
-          <label for="filter-stock" class="rail-filter-label">Stock Status</label>
-          <div class="rail-select-wrap">
-            <select id="filter-stock" class="rail-filter-select" aria-label="Stock Status">
-              <option value="all">All Items</option>
-              <option value="in-stock">In Stock</option>
-              <option value="out-of-stock">Out of Stock</option>
-            </select>
-            <span class="rail-select-chevron">&#9662;</span>
+          <!-- 4. Stock Status Dropdown -->
+          <div class="rail-filter-field">
+            <label for="filter-stock" class="rail-filter-label">Stock Status</label>
+            <div class="rail-select-wrap">
+              <select id="filter-stock" class="rail-filter-select" aria-label="Stock Status">
+                <option value="all">All Items</option>
+                <option value="in-stock">In Stock</option>
+                <option value="out-of-stock">Out of Stock</option>
+              </select>
+              <span class="rail-select-chevron">&#9662;</span>
+            </div>
           </div>
-        </div>
 
           <div class="rail-filter-status" id="rail-filter-status">
             <span class="filter-count-badge" id="filter-results-count">Showing 31 products</span>

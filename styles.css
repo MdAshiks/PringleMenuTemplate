@@ -1928,6 +1928,9 @@ svg {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
 }
 
 .form-group.full-width {
@@ -1941,6 +1944,10 @@ svg {
 }
 
 .form-input {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   height: 44px;
   border: 1px solid var(--border-default);
   border-radius: 8px;
@@ -3590,6 +3597,9 @@ svg {
   display: flex;
   align-items: center;
   gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   background: var(--bg-surface);
   border: 1px solid var(--border-default);
   border-radius: 8px;
@@ -3618,6 +3628,8 @@ svg {
   border: none;
   outline: none;
   background: transparent;
+  flex: 1 1 auto;
+  min-width: 0;
   width: 100%;
   font-size: 13.5px;
   color: var(--text-primary);
@@ -3660,6 +3672,8 @@ svg {
 /* Google Places Autocomplete Dropdown Styling */
 .pac-container {
   z-index: 9999 !important;
+  box-sizing: border-box !important;
+  max-width: calc(100vw - 20px) !important;
   font-family: inherit !important;
   border-radius: 8px !important;
   box-shadow: 0 14px 36px rgba(28, 24, 21, 0.25) !important;
@@ -3674,7 +3688,11 @@ svg {
   color: var(--text-primary) !important;
   cursor: pointer !important;
   border-bottom: 1px solid var(--border-subtle) !important;
-  line-height: 1.4 !important;
+  line-height: 1.38 !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  word-break: break-word !important;
   transition: background-color var(--transition-fast) !important;
 }
 
@@ -5542,6 +5560,7 @@ svg {
   max-height: 92vh;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 .sheet-body.address-edit-sheet-body {
@@ -5549,20 +5568,28 @@ svg {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .address-form-split-row {
   display: flex;
   gap: 12px;
+  width: 100%;
+  min-width: 0;
 }
 
 .form-group-flex-2 {
   flex: 2;
+  min-width: 0;
 }
 
 .form-group-flex-1 {
   flex: 1;
+  min-width: 0;
 }
 
 /* Offers modal body */
@@ -6660,9 +6687,21 @@ body {
     line-height: 1.25;
   }
 
-  .address-form-split-row {
-    grid-template-columns: 1fr;
+  .sheet-body.address-edit-sheet-body {
+    padding: 16px;
     gap: 12px;
+  }
+
+  .address-form-split-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .form-group-flex-2,
+  .form-group-flex-1 {
+    flex: 0 0 auto;
+    width: 100%;
   }
 
   .time-slots-grid {

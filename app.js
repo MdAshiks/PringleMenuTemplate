@@ -1487,8 +1487,62 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  let isSyncingPacContainer = false;
+  let pacObserverAttached = false;
+
+  function syncPacContainerWidth() {
+    if (isSyncingPacContainer) return;
+    if (!addressEditModalScrim || !addressEditModalScrim.classList.contains('active')) return;
+    const searchBar = document.querySelector('#address-edit-sheet .map-search-bar');
+    if (!searchBar) return;
+    const barRect = searchBar.getBoundingClientRect();
+    if (!barRect || barRect.width <= 0) return;
+
+    const pacList = document.querySelectorAll('.pac-container');
+    if (!pacList.length) return;
+
+    const maxAllowedW = Math.max(120, window.innerWidth - 16);
+    const targetW = Math.min(barRect.width, maxAllowedW);
+    const targetLeft = Math.max(8, Math.min(barRect.left, window.innerWidth - targetW - 8));
+
+    isSyncingPacContainer = true;
+    try {
+      pacList.forEach((pac) => {
+        pac.style.left = `${Math.round(targetLeft)}px`;
+        pac.style.width = `${Math.round(targetW)}px`;
+        pac.style.minWidth = `${Math.round(targetW)}px`;
+      });
+    } finally {
+      isSyncingPacContainer = false;
+    }
+  }
+
+  function attachPacContainerSync() {
+    if (pacObserverAttached) return;
+    pacObserverAttached = true;
+
+    const observer = new MutationObserver((mutations) => {
+      if (isSyncingPacContainer) return;
+      const shouldSync = mutations.some((m) =>
+        (m.target instanceof Element && m.target.classList.contains('pac-container')) ||
+        Array.from(m.addedNodes).some((n) => n instanceof Element && (n.classList.contains('pac-container') || n.querySelector?.('.pac-container')))
+      );
+      if (shouldSync) syncPacContainerWidth();
+    });
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class'] });
+
+    if (mapAddressSearchInput) {
+      mapAddressSearchInput.addEventListener('focus', () => requestAnimationFrame(syncPacContainerWidth));
+      mapAddressSearchInput.addEventListener('input', () => requestAnimationFrame(syncPacContainerWidth));
+    }
+    const editSheetBody = document.querySelector('.address-edit-sheet-body');
+    if (editSheetBody) editSheetBody.addEventListener('scroll', syncPacContainerWidth, { passive: true });
+    window.addEventListener('resize', syncPacContainerWidth, { passive: true });
+  }
+
   // Initialize Google Map & Autocomplete
   function initDeliveryMap() {
+    attachPacContainerSync();
     const mapEl = $('delivery-map-container');
     if (!mapEl || !window.google || !window.google.maps || !window.google.maps.Map) return;
 
