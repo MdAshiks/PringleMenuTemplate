@@ -34,9 +34,42 @@ document.addEventListener('DOMContentLoaded', () => {
     return COUPON_ALIASES[clean] || clean;
   };
 
+  const memoryStorage = { local: Object.create(null), session: Object.create(null) };
+  function readSafeStorage(type, key) {
+    try {
+      const store = type === 'session' ? window.sessionStorage : window.localStorage;
+      const val = store.getItem(key);
+      return val !== null ? val : (key in memoryStorage[type] ? memoryStorage[type][key] : null);
+    } catch (e) {
+      return key in memoryStorage[type] ? memoryStorage[type][key] : null;
+    }
+  }
+  function writeSafeStorage(type, key, value) {
+    const strVal = String(value);
+    memoryStorage[type][key] = strVal;
+    try {
+      const store = type === 'session' ? window.sessionStorage : window.localStorage;
+      store.setItem(key, strVal);
+    } catch (e) { }
+  }
+  function removeSafeStorage(type, key) {
+    delete memoryStorage[type][key];
+    try {
+      const store = type === 'session' ? window.sessionStorage : window.localStorage;
+      store.removeItem(key);
+    } catch (e) { }
+  }
+  function safeHistoryNav(method, targetUrl) {
+    try {
+      if (window.history && typeof window.history[method] === 'function') {
+        window.history[method](null, '', targetUrl);
+      }
+    } catch (e) { }
+  }
+
   function loadCartFromStorage() {
     try {
-      const saved = localStorage.getItem('saffron_smoke_cart');
+      const saved = readSafeStorage('local', 'saffron_smoke_cart');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && typeof parsed === 'object') {
@@ -69,13 +102,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function saveCartToStorage() {
-    try {
-      if (state && state.cart && Object.keys(state.cart).length > 0) {
-        localStorage.setItem('saffron_smoke_cart', JSON.stringify(state.cart));
-      } else {
-        localStorage.removeItem('saffron_smoke_cart');
-      }
-    } catch (e) { }
+    if (state && state.cart && Object.keys(state.cart).length > 0) {
+      writeSafeStorage('local', 'saffron_smoke_cart', JSON.stringify(state.cart));
+    } else {
+      removeSafeStorage('local', 'saffron_smoke_cart');
+    }
   }
 
   // =========================================================================
@@ -83,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   function loadUserFromStorage() {
     try {
-      const saved = localStorage.getItem('saffron_auth_user');
+      const saved = readSafeStorage('local', 'saffron_auth_user');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && parsed.isLoggedIn) return parsed;
@@ -100,13 +131,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function saveUserToStorage() {
-    try {
-      if (state.user && state.user.isLoggedIn) {
-        localStorage.setItem('saffron_auth_user', JSON.stringify(state.user));
-      } else {
-        localStorage.removeItem('saffron_auth_user');
-      }
-    } catch (e) { }
+    if (state.user && state.user.isLoggedIn) {
+      writeSafeStorage('local', 'saffron_auth_user', JSON.stringify(state.user));
+    } else {
+      removeSafeStorage('local', 'saffron_auth_user');
+    }
   }
 
   const PROFILE_DATA_KEY = 'pringle_profile_data_ecom';
@@ -163,7 +192,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function loadProfileExtras() {
     try {
-      const saved = localStorage.getItem(PROFILE_DATA_KEY);
+      const saved = readSafeStorage('local', PROFILE_DATA_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && Array.isArray(parsed.orders)) {
@@ -176,7 +205,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function saveProfileExtras(data) {
     try {
-      localStorage.setItem(PROFILE_DATA_KEY, JSON.stringify(data));
+      writeSafeStorage('local', PROFILE_DATA_KEY, JSON.stringify(data));
     } catch (e) { }
   }
 
@@ -2385,13 +2414,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const el = $(id);
         if (el) data[id] = el.value;
       });
-      sessionStorage.setItem(CHECKOUT_STORAGE_KEY, JSON.stringify(data));
+      writeSafeStorage('session', CHECKOUT_STORAGE_KEY, JSON.stringify(data));
     } catch (e) { }
   }
 
   function restoreCheckoutInputs() {
     try {
-      const raw = sessionStorage.getItem(CHECKOUT_STORAGE_KEY);
+      const raw = readSafeStorage('session', CHECKOUT_STORAGE_KEY);
       if (!raw) return;
       const data = JSON.parse(raw);
       if (data && typeof data === 'object') {
@@ -2454,10 +2483,10 @@ document.addEventListener('DOMContentLoaded', () => {
       checkoutView.classList.remove('active');
       checkoutView.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
-      sessionStorage.setItem('saffron_active_view', 'menu');
-      sessionStorage.removeItem('saffron_checkout_step');
+      writeSafeStorage('session', 'saffron_active_view', 'menu');
+      removeSafeStorage('session', 'saffron_checkout_step');
       if (window.location.hash.startsWith('#checkout')) {
-        history.pushState(null, '', window.location.pathname);
+        safeHistoryNav('pushState', window.location.pathname);
       }
     }, 100);
   }
@@ -2475,9 +2504,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function proceedToCheckout() {
     setCheckoutAddressError(false);
     updateCheckoutSummary();
-    sessionStorage.setItem('saffron_active_view', 'checkout');
-    sessionStorage.setItem('saffron_checkout_step', '1');
-    history.pushState(null, '', '#checkout?step=1');
+    writeSafeStorage('session', 'saffron_active_view', 'checkout');
+    writeSafeStorage('session', 'saffron_checkout_step', '1');
+    safeHistoryNav('pushState', '#checkout?step=1');
 
     checkoutView.classList.add('active');
     checkoutView.setAttribute('aria-hidden', 'false');
@@ -2579,10 +2608,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     currentCheckoutStep = stepNumber;
-    sessionStorage.setItem('saffron_active_view', 'checkout');
-    sessionStorage.setItem('saffron_checkout_step', String(stepNumber));
+    writeSafeStorage('session', 'saffron_active_view', 'checkout');
+    writeSafeStorage('session', 'saffron_checkout_step', String(stepNumber));
     if (window.location.hash !== `#checkout?step=${stepNumber}`) {
-      history.pushState(null, '', `#checkout?step=${stepNumber}`);
+      safeHistoryNav('pushState', `#checkout?step=${stepNumber}`);
     }
 
     // 1. Update Step 1 Summary card details
@@ -2723,13 +2752,13 @@ document.addEventListener('DOMContentLoaded', () => {
       document.body.style.overflow = 'hidden';
 
       // Persist order confirmed view & order details for refresh
-      sessionStorage.setItem('saffron_active_view', 'order-confirmed');
-      sessionStorage.setItem('saffron_last_order', JSON.stringify({
+      writeSafeStorage('session', 'saffron_active_view', 'order-confirmed');
+      writeSafeStorage('session', 'saffron_last_order', JSON.stringify({
         code: orderCode,
         readyHtml: readyHtml,
         dest: destText
       }));
-      history.pushState(null, '', '#order-confirmed');
+      safeHistoryNav('pushState', '#order-confirmed');
 
       // Persist placed order in user's past orders & award points
       recordPlacedOrder(orderCode, totals);
@@ -2749,9 +2778,9 @@ document.addEventListener('DOMContentLoaded', () => {
       orderConfirmedView.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      sessionStorage.setItem('saffron_active_view', 'menu');
-      sessionStorage.removeItem('saffron_last_order');
-      history.pushState(null, '', window.location.pathname);
+      writeSafeStorage('session', 'saffron_active_view', 'menu');
+      removeSafeStorage('session', 'saffron_last_order');
+      safeHistoryNav('pushState', window.location.pathname);
     }, 120);
   });
 
@@ -2765,8 +2794,8 @@ document.addEventListener('DOMContentLoaded', () => {
     isSyncingRoute = true;
     try {
       const hash = window.location.hash || '';
-      const savedView = sessionStorage.getItem('saffron_active_view');
-      const savedStep = parseInt(sessionStorage.getItem('saffron_checkout_step') || '1', 10);
+      const savedView = readSafeStorage('session', 'saffron_active_view');
+      const savedStep = parseInt(readSafeStorage('session', 'saffron_checkout_step') || '1', 10);
 
       if (hash.startsWith('#checkout') || savedView === 'checkout') {
         if (!state.user || !state.user.isLoggedIn) {
@@ -2775,9 +2804,9 @@ document.addEventListener('DOMContentLoaded', () => {
           checkoutView.classList.remove('active');
           checkoutView.setAttribute('aria-hidden', 'true');
           document.body.style.overflow = '';
-          sessionStorage.setItem('saffron_active_view', 'menu');
+          writeSafeStorage('session', 'saffron_active_view', 'menu');
           if (window.location.hash.startsWith('#checkout')) {
-            history.replaceState(null, '', window.location.pathname + window.location.search);
+            safeHistoryNav('replaceState', window.location.pathname + window.location.search);
           }
           openAuthModal({
             source: 'checkout',
@@ -2812,16 +2841,16 @@ document.addEventListener('DOMContentLoaded', () => {
         setCheckoutAddressError(missingAddressForPayment);
 
         if (window.location.hash !== `#checkout?step=${step}`) {
-          history.replaceState(null, '', `#checkout?step=${step}`);
+          safeHistoryNav('replaceState', `#checkout?step=${step}`);
         }
-        sessionStorage.setItem('saffron_active_view', 'checkout');
-        sessionStorage.setItem('saffron_checkout_step', String(step));
+        writeSafeStorage('session', 'saffron_active_view', 'checkout');
+        writeSafeStorage('session', 'saffron_checkout_step', String(step));
 
       } else if (hash.startsWith('#order-confirmed') || savedView === 'order-confirmed') {
         checkoutView.classList.remove('active');
         checkoutView.setAttribute('aria-hidden', 'true');
 
-        const lastOrderRaw = sessionStorage.getItem('saffron_last_order');
+        const lastOrderRaw = readSafeStorage('session', 'saffron_last_order');
         if (lastOrderRaw) {
           try {
             const lastOrder = JSON.parse(lastOrderRaw);
@@ -2838,9 +2867,9 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.style.overflow = 'hidden';
 
         if (window.location.hash !== '#order-confirmed') {
-          history.replaceState(null, '', '#order-confirmed');
+          safeHistoryNav('replaceState', '#order-confirmed');
         }
-        sessionStorage.setItem('saffron_active_view', 'order-confirmed');
+        writeSafeStorage('session', 'saffron_active_view', 'order-confirmed');
 
       } else {
         checkoutView.classList.remove('active');
@@ -2848,7 +2877,7 @@ document.addEventListener('DOMContentLoaded', () => {
         orderConfirmedView.classList.remove('active');
         orderConfirmedView.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
-        sessionStorage.setItem('saffron_active_view', 'menu');
+        writeSafeStorage('session', 'saffron_active_view', 'menu');
 
         // If category hash present, scroll to it, then clean URL
         if (hash && hash !== '#' && hash !== '#menu') {
@@ -2860,7 +2889,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 100);
           }
           if (window.location.hash.startsWith('#section-') || window.location.hash === '#menu') {
-            history.replaceState(null, '', window.location.pathname + window.location.search);
+            safeHistoryNav('replaceState', window.location.pathname + window.location.search);
           }
         }
       }
@@ -4220,8 +4249,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       const reason = deleteAccountReason ? deleteAccountReason.value : '';
       try {
-        localStorage.removeItem(PROFILE_DATA_KEY);
-        localStorage.setItem('pringle_delete_request_submitted', JSON.stringify({
+        removeSafeStorage('local', PROFILE_DATA_KEY);
+        writeSafeStorage('local', 'pringle_delete_request_submitted', JSON.stringify({
           at: new Date().toISOString(),
           reason: reason || 'unspecified'
         }));

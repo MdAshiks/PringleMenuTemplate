@@ -1237,6 +1237,7 @@ svg {
   align-items: center;
   justify-content: center;
   padding: 24px;
+  overflow-y: auto;
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--transition-normal);
@@ -6340,6 +6341,7 @@ body {
     padding: 20px;
     align-items: center;
     justify-content: center;
+    overflow-y: auto;
     box-sizing: border-box;
   }
 
