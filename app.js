@@ -223,8 +223,6 @@ document.addEventListener('DOMContentLoaded', () => {
     deliveryState: '',
     deliveryCountry: 'India',
     deliveryInstructions: '',
-    pickupStore: 'Pringle Parts Hub',
-    pickupAddress: '6425 US-150, Edwards, IL - 61528',
     timingType: 'asap', // 'asap' | 'scheduled'
     selectedDay: 'THU',
     selectedDate: '11',
@@ -332,8 +330,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const orderMethodModalScrim = $('order-method-modal-scrim');
   const orderMethodCloseBtn = $('order-method-close-btn');
   const methodCardDelivery = $('method-card-delivery');
-  const whenCardAsap = $('when-card-asap');
-  const whenCardLater = $('when-card-later');
   const orderSheetCancelBtn = $('order-sheet-cancel-btn');
   const orderSheetConfirmBtn = $('order-sheet-confirm-btn');
   const orderSheetFooterNote = $('order-sheet-footer-note');
@@ -342,8 +338,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const locationCardTitle = $('location-card-title');
   const locationCardDesc = $('location-card-desc');
   const locationCardAction = $('location-card-action');
-  const asapTimePreview = $('asap-time-preview');
-  const laterTimePreview = $('later-time-preview');
 
   // Sidebar Delivery Row
   const summaryDeliveryRow = $('summary-delivery-row');
@@ -408,9 +402,15 @@ document.addEventListener('DOMContentLoaded', () => {
   const checkoutTileModeTitle = $('checkout-tile-mode-title');
   const checkoutTileModeDesc = $('checkout-tile-mode-desc');
   const checkoutChangeModeBtn = $('checkout-change-mode-btn');
-  const checkoutTileTimeTitle = $('checkout-tile-time-title');
-  const checkoutTileTimeDesc = $('checkout-tile-time-desc');
+  const checkoutFulfillmentTile = $('checkout-fulfillment-tile');
+  const checkoutAddressError = $('checkout-address-error');
   const checkoutMethodIconWrap = $('checkout-method-icon-wrap');
+
+  const hasDeliveryAddress = () => Boolean((state.deliveryStreet || '').trim() || (state.deliveryCity || '').trim());
+  const setCheckoutAddressError = (show) => {
+    if (checkoutFulfillmentTile) checkoutFulfillmentTile.classList.toggle('is-error', show);
+    if (checkoutAddressError) checkoutAddressError.classList.toggle('is-visible', show);
+  };
   const payMethodCard = $('pay-method-card');
   const payMethodWallet = $('pay-method-wallet');
   const payMethodCardLabel = $('pay-method-card-label');
@@ -1194,25 +1194,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (locationCardAction) locationCardAction.textContent = 'Add';
     }
 
-    if (asapTimePreview) asapTimePreview.textContent = 'Dispatched in 1–2 Business Days · Express Shipping';
     if (orderSheetFooterNote) orderSheetFooterNote.textContent = 'Free delivery over $60.';
     if (orderSheetConfirmBtn) orderSheetConfirmBtn.textContent = 'Confirm delivery';
-
-    if (whenCardAsap && whenCardLater) {
-      if (state.timingType === 'scheduled') {
-        whenCardLater.classList.add('selected');
-        whenCardAsap.classList.remove('selected');
-        if (laterTimePreview) {
-          laterTimePreview.textContent = `${state.selectedDay} ${state.selectedDate} ${state.selectedMonth} at ${state.selectedTimeSlot}`;
-        }
-      } else {
-        whenCardAsap.classList.add('selected');
-        whenCardLater.classList.remove('selected');
-        if (laterTimePreview) {
-          laterTimePreview.textContent = 'Choose a day and a time slot';
-        }
-      }
-    }
   }
 
   let fulfillmentBeforeModal = null;
@@ -1236,22 +1219,6 @@ document.addEventListener('DOMContentLoaded', () => {
     methodCardDelivery.addEventListener('click', () => {
       state.fulfillment = 'delivery';
       syncOrderMethodModalUI();
-    });
-  }
-
-  if (whenCardAsap && whenCardLater) {
-    whenCardAsap.addEventListener('click', () => {
-      whenCardAsap.classList.add('selected');
-      whenCardLater.classList.remove('selected');
-      state.timingType = 'asap';
-      if (laterTimePreview) laterTimePreview.textContent = 'Choose a day and a time slot';
-    });
-
-    whenCardLater.addEventListener('click', () => {
-      state.fulfillment = 'delivery';
-      state.timingType = 'scheduled';
-      closeOrderMethodModal();
-      openSchedulePickupModal();
     });
   }
 
@@ -1408,7 +1375,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Update input fields, global state, and indicators
-  function updateAddressFormFields({ street, apt, city, zip, state: stateName, country, placeName }) {
+  function updateAddressFormFields({ street, apt, city, zip, state: stateName, country, placeName, preserveSearchInput = false, rawSearchText = '' }) {
     if (addressStreet && street) addressStreet.value = street;
     if (addressApt && apt) addressApt.value = apt;
     if (addressCity && city) addressCity.value = city;
@@ -1439,10 +1406,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const shortTitle = street.length > 32 ? street.slice(0, 30) + '...' : street;
       mapHintText.textContent = `✓ ${shortTitle}${zip ? ` (${zip})` : ''}`;
     }
-    if (mapAddressSearchInput && street) {
-      const hasCity = city && street.toLowerCase().includes(city.toLowerCase());
-      mapAddressSearchInput.value = (city && !hasCity) ? `${street}, ${city}` : street;
-      if (mapSearchClearBtn) mapSearchClearBtn.style.display = 'block';
+    if (mapAddressSearchInput && (street || rawSearchText)) {
+      if (preserveSearchInput && rawSearchText) {
+        mapAddressSearchInput.value = rawSearchText;
+      } else if (street) {
+        const hasCity = city && street.toLowerCase().includes(city.toLowerCase());
+        mapAddressSearchInput.value = (city && !hasCity) ? `${street}, ${city}` : street;
+      }
+      if (mapSearchClearBtn) mapSearchClearBtn.style.display = mapAddressSearchInput.value.trim() ? 'block' : 'none';
     }
 
     if (markerInfoWindow) {
@@ -1586,8 +1557,15 @@ document.addEventListener('DOMContentLoaded', () => {
           googleMap.setZoom(17);
           googleMarker.setPosition(currentCoords);
 
+          const typedSearch = mapAddressSearchInput ? mapAddressSearchInput.value.trim() : '';
           const details = parseGoogleAddressComponents(place.address_components, place.formatted_address || place.name, place.name);
           updateAddressFormFields(details);
+          const displaySearch = mapAddressSearchInput ? mapAddressSearchInput.value.trim() : typedSearch;
+          lastAutocompleteSelection = {
+            queries: [typedSearch.toLowerCase(), displaySearch.toLowerCase()].filter(Boolean),
+            coords: { lat, lng },
+            details: { ...details }
+          };
         });
       }
     } else {
@@ -1638,35 +1616,93 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Search input manual Apply or Enter
   let isApplyingManualAddress = false;
-  let lastAppliedManualQuery = '';
-  let lastAppliedSearchResult = '';
+  let lastAutocompleteSelection = null;
 
   function resetManualSearchApplyState() {
     isApplyingManualAddress = false;
-    lastAppliedManualQuery = '';
-    lastAppliedSearchResult = '';
+    lastAutocompleteSelection = null;
+  }
+
+  function extractStreetFromSearchText(rawText, details = {}) {
+    const raw = (rawText || '').trim();
+    if (!raw) return '';
+    const parts = raw.split(',').map(s => s.trim()).filter(Boolean);
+    const trailingMatchers = [
+      details.country,
+      details.countryCode,
+      details.state,
+      details.zip,
+      details.city
+    ].filter(Boolean).map(s => s.toLowerCase());
+
+    if (parts.length <= 1) {
+      return trailingMatchers.includes(raw.toLowerCase()) ? '' : raw;
+    }
+
+    const kept = [...parts];
+    while (kept.length > 0) {
+      const tail = kept[kept.length - 1].toLowerCase();
+      const tailWithoutZip = details.zip
+        ? tail.replace(details.zip.toLowerCase(), '').replace(/,/g, '').trim()
+        : tail.replace(/\b\d{4,6}(?:-\d{4})?\b/g, '').trim();
+      const matchesMeta =
+        trailingMatchers.some(m => tail === m || tailWithoutZip === m) ||
+        (details.zip && tail.includes(details.zip.toLowerCase()) && (!tailWithoutZip || /^[a-z]{2}$/i.test(tailWithoutZip) || trailingMatchers.includes(tailWithoutZip))) ||
+        /^(usa|us|u\.s\.a\.|united states|india)$/i.test(tail);
+      if (matchesMeta) {
+        kept.pop();
+      } else {
+        break;
+      }
+    }
+
+    return kept.join(', ').trim();
   }
 
   function applyManualFallback(text) {
     const cleanText = text.trim();
     const parts = cleanText.split(',').map(s => s.trim()).filter(Boolean);
-    const hasCitySuffix = parts.length > 1 && parts[parts.length - 1].toLowerCase() === 'hyderabad';
-    const fallbackStreet = hasCitySuffix ? parts.slice(0, -1).join(', ') : cleanText;
+    const currentCity = addressCity ? addressCity.value.trim() : '';
+    const currentZip = addressZip ? addressZip.value.trim() : '';
+    const currentCountry = addressCountry ? addressCountry.value.trim() : '';
+    const lastPart = parts.length > 1 ? parts[parts.length - 1] : '';
+    const fallbackCity = (lastPart && !/\d{4,}/.test(lastPart) && !/^(usa|us|india|united states)$/i.test(lastPart))
+      ? lastPart
+      : (currentCity || 'Hyderabad');
+    const fallbackStreet = (parts.length > 1 && lastPart.toLowerCase() === fallbackCity.toLowerCase())
+      ? parts.slice(0, -1).join(', ')
+      : cleanText;
     updateAddressFormFields({
       street: fallbackStreet || cleanText,
-      city: 'Hyderabad',
-      zip: '501505',
-      state: 'Telangana',
-      country: 'India'
+      city: fallbackCity,
+      zip: currentZip || '501505',
+      state: state.deliveryState || 'Telangana',
+      country: currentCountry || state.deliveryCountry || 'India',
+      preserveSearchInput: true,
+      rawSearchText: cleanText
     });
   }
 
   function handleManualAddressSearch() {
     const text = (mapAddressSearchInput ? mapAddressSearchInput.value : '').trim();
-    if (!text) return;
+    if (!text || isApplyingManualAddress) return;
 
     const queryKey = text.toLowerCase();
-    if (isApplyingManualAddress || queryKey === lastAppliedManualQuery || queryKey === lastAppliedSearchResult) {
+
+    // If user clicked Apply on the exact address chosen via Google Places Autocomplete,
+    // re-apply that exact place & coordinates instead of losing its place name or altering the text.
+    if (lastAutocompleteSelection && lastAutocompleteSelection.queries.includes(queryKey)) {
+      currentCoords = { ...lastAutocompleteSelection.coords };
+      if (googleMap) {
+        googleMap.panTo(currentCoords);
+        googleMap.setZoom(17);
+      }
+      if (googleMarker) googleMarker.setPosition(currentCoords);
+      updateAddressFormFields({
+        ...lastAutocompleteSelection.details,
+        preserveSearchInput: true,
+        rawSearchText: text
+      });
       return;
     }
 
@@ -1688,20 +1724,21 @@ document.addEventListener('DOMContentLoaded', () => {
           if (googleMap) googleMap.panTo(currentCoords);
           if (googleMarker) googleMarker.setPosition(currentCoords);
           const details = parseGoogleAddressComponents(results[0].address_components, results[0].formatted_address, null);
-          updateAddressFormFields(details);
+          const searchStreet = extractStreetFromSearchText(text, details);
+          updateAddressFormFields({
+            ...details,
+            street: searchStreet || details.street,
+            preserveSearchInput: true,
+            rawSearchText: text
+          });
         } else {
           applyManualFallback(text);
         }
-
-        lastAppliedManualQuery = queryKey;
-        lastAppliedSearchResult = (mapAddressSearchInput ? mapAddressSearchInput.value : '').trim().toLowerCase();
       });
       return;
     }
 
     applyManualFallback(text);
-    lastAppliedManualQuery = queryKey;
-    lastAppliedSearchResult = (mapAddressSearchInput ? mapAddressSearchInput.value : '').trim().toLowerCase();
   }
 
   /** Clears all delivery address fields, state, and synced UI banners for e-commerce orders. */
@@ -1792,7 +1829,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (mapAddressSearchInput && st) {
           const hasCity = ct && st.toLowerCase().includes(ct.toLowerCase());
           mapAddressSearchInput.value = (ct && !hasCity) ? `${st}, ${ct}` : st;
-          lastAppliedSearchResult = mapAddressSearchInput.value.trim().toLowerCase();
           if (mapSearchClearBtn) mapSearchClearBtn.style.display = 'block';
         }
       }
@@ -1911,6 +1947,7 @@ document.addEventListener('DOMContentLoaded', () => {
       state.deliveryCountry = country;
       state.deliveryInstructions = notes;
 
+      setCheckoutAddressError(false);
       closeAddressEditModal();
       syncOrderMethodModalUI('delivery');
       setFulfillment('delivery');
@@ -2030,12 +2067,6 @@ document.addEventListener('DOMContentLoaded', () => {
       setText(methodChipLabel, `Delivery · ${state.selectedTimeSlot}`);
       setText(summaryFulfillmentDesc, state.deliveryStreet ? `${state.deliveryStreet} · ${scheduleString}` : scheduleString);
       setText(checkoutMethodSubtitle, state.deliveryStreet ? `Delivery to ${state.deliveryStreet}${state.deliveryApt ? ', ' + state.deliveryApt : ''} · ${scheduleString}` : `Delivery · ${scheduleString}`);
-    }
-
-    if (laterTimePreview) {
-      laterTimePreview.textContent = state.timingType === 'scheduled'
-        ? `${state.selectedDay} ${state.selectedDate} ${state.selectedMonth} at ${state.selectedTimeSlot}`
-        : 'Choose a day and a time slot';
     }
 
     closeSchedulePickupModal();
@@ -2205,9 +2236,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const timingTitle = isScheduled
       ? `${state.selectedDay ? state.selectedFullDate : 'Thursday 11 Sep'}, ${state.selectedTimeSlot || '7:30 PM'}`
       : 'Express Shipping';
-    const timingDesc = isScheduled
-      ? `Estimated arrival ${state.selectedTimeSlot || '7:30 PM'} and ${getWindowEndSlot(state.selectedTimeSlot || '7:30 PM')}`
-      : 'Dispatched in 1–2 Business Days';
 
     if (checkoutTabDelivery) {
       checkoutTabDelivery.classList.add('active');
@@ -2237,9 +2265,6 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
     }
     if (placeOrderBtnLabel) placeOrderBtnLabel.textContent = 'Place delivery order';
-
-    if (checkoutTileTimeTitle) checkoutTileTimeTitle.textContent = timingTitle;
-    if (checkoutTileTimeDesc) checkoutTileTimeDesc.textContent = timingDesc;
 
     const hasItems = totals.itemCount > 0;
     if (placeOrderBtn) {
@@ -2389,12 +2414,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Change delivery address button in Card 2
-  const checkoutFulfillmentTile = $('checkout-fulfillment-tile');
   if (checkoutFulfillmentTile) {
     checkoutFulfillmentTile.addEventListener('click', () => openAddressEditModal());
   }
 
   function proceedToCheckout() {
+    setCheckoutAddressError(false);
     updateCheckoutSummary();
     sessionStorage.setItem('saffron_active_view', 'checkout');
     sessionStorage.setItem('saffron_checkout_step', '1');
@@ -2478,6 +2503,25 @@ document.addEventListener('DOMContentLoaded', () => {
         if (phoneInput) phoneInput.focus();
         return;
       }
+    }
+
+    // Require delivery address before advancing from Step 2 (or jumping) to Payment (Step 3)
+    if (validate && stepNumber > 2 && !hasDeliveryAddress()) {
+      if (currentCheckoutStep !== 2) {
+        goToCheckoutStep(2, false);
+      }
+      setCheckoutAddressError(true);
+      if (checkoutFulfillmentTile) {
+        checkoutFulfillmentTile.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      if (checkoutChangeModeBtn) {
+        setTimeout(() => checkoutChangeModeBtn.focus(), 120);
+      }
+      return;
+    }
+
+    if (stepNumber < 2 || hasDeliveryAddress()) {
+      setCheckoutAddressError(false);
     }
 
     currentCheckoutStep = stepNumber;
@@ -2589,7 +2633,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const totals = calculateTotals();
     if (totals.itemCount === 0) return;
 
-    if (!state.deliveryStreet) {
+    if (!hasDeliveryAddress()) {
+      goToCheckoutStep(2, false);
+      setCheckoutAddressError(true);
       openAddressEditModal();
       return;
     }
@@ -2695,6 +2741,8 @@ document.addEventListener('DOMContentLoaded', () => {
           step = parseInt(stepMatch[1], 10);
         }
         if (step < 1 || step > 3) step = 1;
+        const missingAddressForPayment = (step === 3 && !hasDeliveryAddress());
+        if (missingAddressForPayment) step = 2;
 
         restoreCheckoutInputs();
         updateCheckoutSummary();
@@ -2707,6 +2755,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.style.overflow = 'hidden';
 
         goToCheckoutStep(step, false);
+        setCheckoutAddressError(missingAddressForPayment);
 
         if (window.location.hash !== `#checkout?step=${step}`) {
           history.replaceState(null, '', `#checkout?step=${step}`);
@@ -2789,94 +2838,6 @@ document.addEventListener('DOMContentLoaded', () => {
   $('sticky-cart-btn').addEventListener('click', () => {
     $('cart-panel').scrollIntoView({ behavior: 'smooth' });
   });
-
-  // =========================================================================
-  // Category Rail Navigation & Native Smooth Scroll
-  // =========================================================================
-  const categoryNavItems = document.querySelectorAll('.category-nav-item');
-  const sections = document.querySelectorAll('section.menu-section:not(#search-results-section)');
-
-  let isManualNavClick = false;
-  let manualNavClickTimeout = null;
-
-  function setActiveCategory(targetId) {
-    categoryNavItems.forEach(item => {
-      const isActive = item.getAttribute('data-target') === targetId;
-      item.classList.toggle('active', isActive);
-      if (isActive && typeof item.scrollIntoView === 'function' && window.innerWidth <= 1024) {
-        item.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
-      }
-    });
-  }
-
-  function scrollToSectionLocked(targetId) {
-    if (state.searchQuery.length > 0) clearSearch();
-    if (!targetId) return;
-    setActiveCategory(targetId);
-    isManualNavClick = true;
-    clearTimeout(manualNavClickTimeout);
-    const unlock = () => {
-      isManualNavClick = false;
-      window.removeEventListener('scrollend', unlock);
-    };
-    if ('onscrollend' in window) window.addEventListener('scrollend', unlock, { once: true });
-    manualNavClickTimeout = setTimeout(unlock, 1200);
-    const el = $(targetId);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-
-  categoryNavItems.forEach(item => {
-    item.addEventListener('click', () => scrollToSectionLocked(item.getAttribute('data-target')));
-  });
-
-  // Scrollspy observer with robust bottom-of-page & last category handling
-  let isScrollingTimeout;
-  window.addEventListener('scroll', () => {
-    if (isManualNavClick || isScrollingTimeout || state.searchQuery.length > 0) return;
-
-    isScrollingTimeout = setTimeout(() => {
-      const scrollY = window.scrollY || window.pageYOffset;
-      const viewportHeight = window.innerHeight;
-      const docHeight = document.documentElement.scrollHeight;
-      const isAtBottom = (scrollY + viewportHeight >= docHeight - 80);
-
-      let current = '';
-
-      if (isAtBottom) {
-        for (let i = sections.length - 1; i >= 0; i--) {
-          const rect = sections[i].getBoundingClientRect();
-          if (rect.top < viewportHeight - 60 && rect.bottom > 40) {
-            current = sections[i].getAttribute('id');
-            break;
-          }
-        }
-      } else {
-        sections.forEach(section => {
-          const rect = section.getBoundingClientRect();
-          if (rect.top <= 160 && rect.bottom >= 100) {
-            current = section.getAttribute('id');
-          }
-        });
-
-        if (!current) {
-          let closestDist = Infinity;
-          sections.forEach(section => {
-            const rect = section.getBoundingClientRect();
-            const dist = Math.abs(rect.top - 140);
-            if (rect.bottom > 140 && dist < closestDist) {
-              closestDist = dist;
-              current = section.getAttribute('id');
-            }
-          });
-        }
-      }
-
-      if (current && !isManualNavClick) {
-        setActiveCategory(current);
-      }
-      isScrollingTimeout = null;
-    }, 50);
-  }, { passive: true });
 
   // =========================================================================
   // Search Filter & Results On Top Logic
