@@ -1,7 +1,6 @@
-# Saffron & Smoke — Restaurant Online Menu Template
+# Pringle Parts — Robotics Storefront Template
 
-A faithful, responsive **HTML5 / CSS3 / Vanilla JavaScript** implementation of the  design:
-**Prototype:** `PringlesApi-Menu-Template` (Desktop / Main menu — Node `26:2611`)
+A faithful, responsive **HTML5 / CSS3 / Vanilla JavaScript** storefront built for **Pringle Parts** (`ecommerce.html`).
 
 ---
 
@@ -10,17 +9,13 @@ A faithful, responsive **HTML5 / CSS3 / Vanilla JavaScript** implementation of t
 You can view the project immediately in two ways:
 
 ### Option 1: Open Directly in Browser
-Double-click `index.html` or open it with any web browser.
+Open `ecommerce.html` with any web browser.
 
 ### Option 2: Run with Local HTTP Server
 ```bash
-npm start
+node server.js
 ```
-or
-```bash
-npx serve .
-```
-Then visit `http://localhost:3000` in your browser.
+Then visit `http://localhost:3000/ecommerce.html` in your browser.
 
 ---
 

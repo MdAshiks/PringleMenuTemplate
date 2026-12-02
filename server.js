@@ -10,6 +10,8 @@ const mimeTypes = {
   '.json': 'application/json',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
   '.svg': 'image/svg+xml'
 };
 
@@ -128,7 +130,7 @@ const server = http.createServer((req, res) => {
   // Static File Serving
   // -------------------------------------------------------------------------
   const safeSuffix = path.normalize(pathname).replace(/^(\.\.[\/\\])+/, '');
-  let filePath = path.join(__dirname, safeSuffix === '/' || safeSuffix === '\\' ? 'index.html' : safeSuffix);
+  let filePath = path.join(__dirname, safeSuffix === '/' || safeSuffix === '\\' ? 'ecommerce.html' : safeSuffix);
 
   fs.stat(filePath, (err, stats) => {
     if (err || !stats.isFile()) {

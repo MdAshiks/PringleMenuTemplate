@@ -1,8 +1,8 @@
 {
   "name": "pringle-menu-template",
   "version": "1.0.0",
-  "description": "Saffron & Smoke - Online Restaurant Menu Template",
-  "main": "index.html",
+  "description": "Pringle Parts - Robotics Storefront & E-Commerce Template",
+  "main": "ecommerce.html",
   "scripts": {
     "start": "npx serve ."
   },

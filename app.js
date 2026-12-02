@@ -1,6 +1,5 @@
 /**
- * Saffron & Smoke - Interactive Online Menu & Cart State
- * Converted from  Design System (PringlesApi-Menu-Template)
+ * Pringle Parts - Interactive Catalog, Cart & Checkout State
  */
 
 let __gmapApiLoadedEarly = false;
@@ -12,16 +11,8 @@ window.initGoogleMap = function () {
 
 document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
-  // Cart Storage Helpers (Single Unified Item per Dish with Spice Breakdown)
+  // Cart Storage & DOM Helpers
   // =========================================================================
-  function sanitizeUserNotes(notes) {
-    if (!notes || typeof notes !== 'string') return '';
-    return notes
-      .replace(/\b(mild|medium|hot|extra\s*hot)\s*(spice|heat)?\b/gi, '')
-      .replace(/^[·\s,\-"]+|[·\s,\-"]+$/g, '')
-      .trim();
-  }
-
   const $ = (id) => document.getElementById(id);
   const setText = (el, val) => { if (el) el.textContent = val; };
   const setDisplay = (el, val) => { if (el) el.style.display = val; };
@@ -43,39 +34,6 @@ document.addEventListener('DOMContentLoaded', () => {
     return COUPON_ALIASES[clean] || clean;
   };
 
-  // Helpers to detect e-commerce/robotics page vs restaurant page
-  function isEcommercePage() {
-    const path = (window.location.pathname || '').toLowerCase();
-    if (path.includes('ecommerce')) return true;
-    const title = (document.title || '').toLowerCase();
-    if (title.includes('pringle parts') || title.includes('robotics')) return true;
-    const brand = document.querySelector('.restaurant-title')?.textContent || '';
-    if (brand.toLowerCase().includes('pringle') || brand.toLowerCase().includes('robotech')) return true;
-    return false;
-  }
-
-  function getPickupLabel() {
-    return isEcommercePage() ? 'Hub Pickup' : 'Pickup';
-  }
-
-  // Shared helper: render spice / spec badges HTML for cart sidebar and checkout view
-  function renderSpiceBadges(item) {
-    const isEcommerce = isEcommercePage();
-
-    if (isEcommerce) {
-      return '';
-    }
-
-    const makeBadge = (sp, qty, withTitle) => {
-      const icon = sp === 'Hot' ? '🔥' : (sp === 'Mild' ? '🍃' : '🌶️');
-      return `<span class="spice-badge spice-${sp.toLowerCase()}"${withTitle ? ` title="${qty} ${sp} spice"` : ''}><span class="spice-icon">${icon}</span><span class="spice-name">${sp} spice</span><span class="spice-count-badge">× ${qty}</span></span>`;
-    };
-    const spiceEntries = Object.entries(item.spices || {});
-    return spiceEntries.length > 0
-      ? spiceEntries.map(([sp, qty]) => makeBadge(sp, qty, true)).join('')
-      : makeBadge(item.spice || 'Medium', item.quantity || 1, false);
-  }
-
   function loadCartFromStorage() {
     try {
       const saved = localStorage.getItem('saffron_smoke_cart');
@@ -86,42 +44,20 @@ document.addEventListener('DOMContentLoaded', () => {
           Object.values(parsed).forEach(val => {
             if (val && typeof val === 'object' && val.name) {
               const dishId = val.dishId || val.id;
-              const sp = val.spice || 'Medium';
               const qty = val.quantity || 1;
-              const userNote = sanitizeUserNotes(val.notes || val.instructions);
+              const userNote = typeof (val.notes || val.instructions) === 'string' ? (val.notes || val.instructions).trim() : '';
 
               if (!unified[dishId]) {
-                const initialSpices = {};
-                if (val.spices && typeof val.spices === 'object') {
-                  Object.assign(initialSpices, val.spices);
-                } else {
-                  initialSpices[sp] = qty;
-                }
-                const hist = val.spiceHistory && Array.isArray(val.spiceHistory)
-                  ? [...val.spiceHistory]
-                  : Array(qty).fill(sp);
-
                 unified[dishId] = {
                   ...val,
                   dishId,
                   id: dishId,
                   quantity: qty,
-                  spices: initialSpices,
-                  spiceHistory: hist,
                   notes: userNote
                 };
               } else {
-                // Merge multiple existing rows of the same dish into ONE single item!
                 unified[dishId].quantity += qty;
-                unified[dishId].spices = unified[dishId].spices || {};
-                unified[dishId].spices[sp] = (unified[dishId].spices[sp] || 0) + qty;
-                unified[dishId].spiceHistory = unified[dishId].spiceHistory || [];
-                for (let i = 0; i < qty; i++) {
-                  unified[dishId].spiceHistory.push(sp);
-                }
-                if (userNote) {
-                  unified[dishId].notes = userNote;
-                }
+                if (userNote) unified[dishId].notes = userNote;
               }
             }
           });
@@ -129,7 +65,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
     } catch (e) { }
-    return {}; // Empty by default when opening site for the first time
+    return {};
   }
 
   function saveCartToStorage() {
@@ -173,101 +109,55 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (e) { }
   }
 
-  const PROFILE_DATA_KEY = isEcommercePage() ? 'pringle_profile_data_ecom' : 'pringle_profile_data_menu';
+  const PROFILE_DATA_KEY = 'pringle_profile_data_ecom';
 
   function createDefaultProfileData() {
-    const isEcom = isEcommercePage();
     return {
       points: 350,
-      orders: isEcom
-        ? [
-          {
-            id: '#SS-84921',
-            date: 'Nov 28, 2026',
-            fulfillment: 'Delivery',
-            status: 'Delivered',
-            total: 95.48,
-            items: [
-              { id: 'chem-defoamer', name: 'Emulsifier (36 Pack)', price: 89.42, quantity: 1, img: 'assets/ST-727-One-Packs-Auto-Scrub-Floor-Cleaner.webp' },
-              { id: 'chem-floor-cleaner', name: 'Emulsifier (Single Packet)', price: 3.03, quantity: 2, img: 'assets/ST-727-One-Packs-Auto-Scrub-Floor-Cleaner.webp' }
-            ]
-          },
-          {
-            id: '#SS-83104',
-            date: 'Nov 19, 2026',
-            fulfillment: 'Delivery',
-            status: 'Dispatched',
-            total: 29.04,
-            items: [
-              { id: 'filter-water-intake', name: '30 Micron Filter', price: 29.04, quantity: 1, img: 'assets/400351.jpg' }
-            ]
-          },
-          {
-            id: '#SS-81055',
-            date: 'Nov 06, 2026',
-            fulfillment: 'Hub Pickup',
-            status: 'Delivered',
-            total: 89.42,
-            items: [
-              { id: 'chem-defoamer', name: 'Emulsifier (36 Pack)', price: 89.42, quantity: 1, img: 'assets/ST-727-One-Packs-Auto-Scrub-Floor-Cleaner.webp' }
-            ]
-          },
-          {
-            id: '#SS-79412',
-            date: 'Oct 22, 2026',
-            fulfillment: 'Delivery',
-            status: 'Delivered',
-            total: 32.07,
-            items: [
-              { id: 'filter-water-intake', name: '30 Micron Filter', price: 29.04, quantity: 1, img: 'assets/400351.jpg' },
-              { id: 'chem-floor-cleaner', name: 'Emulsifier (Single Packet)', price: 3.03, quantity: 1, img: 'assets/ST-727-One-Packs-Auto-Scrub-Floor-Cleaner.webp' }
-            ]
-          }
-        ]
-        : [
-          {
-            id: '#SS-84921',
-            date: 'Nov 28, 2026',
-            fulfillment: 'Pickup',
-            status: 'Completed',
-            total: 35.00,
-            items: [
-              { id: 'hdb-biryani', name: 'Hyderabadi Dum Biryani', price: 18.00, quantity: 1, isVeg: false, spice: 'Medium', img: 'assets/db4b8.png' },
-              { id: 'pt-1', name: 'Paneer Tikka', price: 17.00, quantity: 1, isVeg: true, spice: 'Mild', img: 'assets/88d48.png' }
-            ]
-          },
-          {
-            id: '#SS-83104',
-            date: 'Nov 19, 2026',
-            fulfillment: 'Delivery',
-            status: 'Delivered',
-            total: 19.00,
-            items: [
-              { id: 'bc-1', name: 'Butter Chicken', price: 19.00, quantity: 1, isVeg: false, spice: 'Medium', img: 'assets/18388.png' }
-            ]
-          },
-          {
-            id: '#SS-81055',
-            date: 'Nov 06, 2026',
-            fulfillment: 'Pickup',
-            status: 'Completed',
-            total: 37.00,
-            items: [
-              { id: 'bc-1', name: 'Butter Chicken', price: 19.00, quantity: 1, isVeg: false, spice: 'Medium', img: 'assets/18388.png' },
-              { id: 'hdb-biryani', name: 'Hyderabadi Dum Biryani', price: 18.00, quantity: 1, isVeg: false, spice: 'Hot', img: 'assets/db4b8.png' }
-            ]
-          },
-          {
-            id: '#SS-79412',
-            date: 'Oct 22, 2026',
-            fulfillment: 'Delivery',
-            status: 'Delivered',
-            total: 17.00,
-            items: [
-              { id: 'pt-1', name: 'Paneer Tikka', price: 17.00, quantity: 1, isVeg: true, spice: 'Medium', img: 'assets/88d48.png' }
-            ]
-          }
-        ]
+      orders: [
+        {
+          id: '#SS-84921',
+          date: 'Nov 28, 2026',
+          fulfillment: 'Delivery',
+          status: 'Delivered',
+          total: 95.48,
+          items: [
+            { id: 'chem-defoamer', name: 'Emulsifier (36 Pack)', price: 89.42, quantity: 1, img: 'assets/ST-727-One-Packs-Auto-Scrub-Floor-Cleaner.webp' },
+            { id: 'chem-floor-cleaner', name: 'Emulsifier (Single Packet)', price: 3.03, quantity: 2, img: 'assets/ST-727-One-Packs-Auto-Scrub-Floor-Cleaner.webp' }
+          ]
+        },
+        {
+          id: '#SS-83104',
+          date: 'Nov 19, 2026',
+          fulfillment: 'Delivery',
+          status: 'Dispatched',
+          total: 29.04,
+          items: [
+            { id: 'filter-water-intake', name: '30 Micron Filter', price: 29.04, quantity: 1, img: 'assets/400351.jpg' }
+          ]
+        },
+        {
+          id: '#SS-81055',
+          date: 'Nov 06, 2026',
+          fulfillment: 'Hub Pickup',
+          status: 'Delivered',
+          total: 89.42,
+          items: [
+            { id: 'chem-defoamer', name: 'Emulsifier (36 Pack)', price: 89.42, quantity: 1, img: 'assets/ST-727-One-Packs-Auto-Scrub-Floor-Cleaner.webp' }
+          ]
+        },
+        {
+          id: '#SS-79412',
+          date: 'Oct 22, 2026',
+          fulfillment: 'Delivery',
+          status: 'Delivered',
+          total: 32.07,
+          items: [
+            { id: 'filter-water-intake', name: '30 Micron Filter', price: 29.04, quantity: 1, img: 'assets/400351.jpg' },
+            { id: 'chem-floor-cleaner', name: 'Emulsifier (Single Packet)', price: 3.03, quantity: 1, img: 'assets/ST-727-One-Packs-Auto-Scrub-Floor-Cleaner.webp' }
+          ]
+        }
+      ]
     };
   }
 
@@ -302,20 +192,17 @@ document.addEventListener('DOMContentLoaded', () => {
       name: it.name,
       price: it.price,
       quantity: it.quantity || 1,
-      isVeg: it.isVeg,
-      spice: Object.keys(it.spices || {})[0] || '',
       img: it.img || ''
     }));
     if (!items.length) return;
     const extras = loadProfileExtras();
-    const isDelivery = state.fulfillment === 'delivery';
     const dateStr = new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
     const finalTotal = Number(totals.grandTotalWithTip || totals.grandTotal || totals.subtotal || 0);
     extras.orders.unshift({
       id: orderCode,
       date: dateStr,
-      fulfillment: isDelivery ? 'Delivery' : getPickupLabel(),
-      status: isEcommercePage() ? 'Dispatched' : 'Confirmed',
+      fulfillment: 'Delivery',
+      status: 'Dispatched',
       total: finalTotal,
       items
     });
@@ -328,7 +215,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   const state = {
     user: loadUserFromStorage(),
-    fulfillment: isEcommercePage() ? 'delivery' : 'pickup', // 'pickup' | 'delivery'
+    fulfillment: 'delivery',
     deliveryStreet: '',
     deliveryApt: '',
     deliveryCity: '',
@@ -336,31 +223,24 @@ document.addEventListener('DOMContentLoaded', () => {
     deliveryState: '',
     deliveryCountry: 'India',
     deliveryInstructions: '',
-    pickupStore: isEcommercePage() ? 'Pringle Parts Hub' : 'Saffron & Smoke, Marigold Street',
-    pickupAddress: isEcommercePage() ? '6425 US-150, Edwards, IL - 61528' : '412 Marigold Street, Naperville, IL 60563 · 0.8 mi',
+    pickupStore: 'Pringle Parts Hub',
+    pickupAddress: '6425 US-150, Edwards, IL - 61528',
     timingType: 'asap', // 'asap' | 'scheduled'
     selectedDay: 'THU',
     selectedDate: '11',
     selectedMonth: 'Sep',
     selectedFullDate: 'Thursday 11 September',
     selectedTimeSlot: '7:30 PM',
-    isVegOnly: false,
     searchQuery: '',
     tipRate: 0.15,
     appliedCoupon: null,
     cart: loadCartFromStorage(),
-    // Current item opened in detail modal
     activeModalItem: {
       dishId: '',
       id: '',
-      editingCartKey: null,
       name: '',
       price: 0,
       img: '',
-      isVeg: false,
-      spice: 'Medium',
-      extras: [],
-      instructions: '',
       quantity: 1
     }
   };
@@ -414,20 +294,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const couponRemoveBtn = $('coupon-remove-btn');
   const viewOffersBtn = $('view-offers-btn');
 
-  // Fulfillment toggle & Header
-  const togglePickup = $('toggle-pickup');
-  const toggleDelivery = $('toggle-delivery');
-  const timingTitle = $('timing-title');
-  const timingSub = $('timing-sub');
-  const timingChangeBtn = $('timing-change-btn');
+  // Fulfillment Header / Action Chip
   const methodChipLabel = $('method-chip-label');
   const summaryFulfillmentMode = $('summary-fulfillment-mode');
   const summaryFulfillmentDesc = $('summary-fulfillment-desc');
   const summaryChangeLink = $('summary-change-link');
   const orderMethodChipBtn = $('order-method-chip-btn');
 
-  // Filters & Search
-  const vegFilterBtn = $('veg-filter-btn');
+  // Search Controls
   const menuSearchInput = $('menu-search-input');
   const searchInputClearBtn = $('search-input-clear-btn');
   const searchResultsSection = $('search-results-section');
@@ -440,15 +314,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const emptyVegResetBtn = $('empty-veg-reset-btn');
   const clearSearchPillBtn = $('clear-search-pill-btn');
   const emptyFullMenuBtn = $('empty-full-menu-btn');
-  const offersTrack = $('offers-track');
-  const promoPrevBtn = $('promo-prev-btn');
-  const promoNextBtn = $('promo-next-btn');
 
   // Modal 1: Item Detail Sheet
   const itemDetailModalScrim = $('item-detail-modal-scrim');
   const modalItemCloseBtn = $('modal-item-close-btn');
   const modalItemImg = $('modal-item-img');
-  const modalItemDiet = $('modal-item-diet');
   const modalItemTitle = $('modal-item-title');
   const modalItemDesc = $('modal-item-desc');
   const modalItemPrice = $('modal-item-price');
@@ -457,12 +327,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalStepperQty = $('modal-stepper-qty');
   const modalAddToCartBtn = $('modal-add-to-cart-btn');
   const modalCtaTotal = $('modal-cta-total');
-  const modalSpecialInstructions = $('modal-special-instructions');
 
   // Modal 2: Order Method Sheet
   const orderMethodModalScrim = $('order-method-modal-scrim');
   const orderMethodCloseBtn = $('order-method-close-btn');
-  const methodCardPickup = $('method-card-pickup');
   const methodCardDelivery = $('method-card-delivery');
   const whenCardAsap = $('when-card-asap');
   const whenCardLater = $('when-card-later');
@@ -481,7 +349,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const summaryDeliveryRow = $('summary-delivery-row');
   const summaryDeliveryFee = $('summary-delivery-fee');
 
-  // Modal 3: Schedule Pickup / Delivery Sheet (From User Screenshot)
+  // Modal 3: Schedule Delivery Sheet
   const schedulePickupModalScrim = $('schedule-pickup-modal-scrim');
   const scheduleHeading = $('schedule-heading');
   const scheduleBackBtn = $('schedule-back-btn');
@@ -535,7 +403,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const checkoutMethodSubtitle = $('checkout-method-subtitle');
   const checkoutMethodCardTitle = $('checkout-method-card-title');
   const checkoutMethodCardSub = $('checkout-method-card-sub');
-  const checkoutTabPickup = $('checkout-tab-pickup');
   const checkoutTabDelivery = $('checkout-tab-delivery');
   const checkoutDeliveryNotesGroup = $('checkout-delivery-notes-group');
   const checkoutTileModeTitle = $('checkout-tile-mode-title');
@@ -912,16 +779,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   function createOrderItemRow(item, isCheckout = false) {
     const dishId = item.dishId || item.id;
-    const extras = item.extras || [];
-    const extrasStr = extras.map(e => e.name).join(', ');
-    const linePrice = (item.price * item.quantity) + extras.reduce((sum, e) => sum + e.price, 0);
-    const spiceBadgesHtml = renderSpiceBadges(item);
-    const cleanNotes = sanitizeUserNotes(item.notes);
-    let fallbackSub = '';
-    if (isCheckout && !spiceBadgesHtml) {
-      if (item.name && item.name.toLowerCase().includes('naan')) fallbackSub = 'Butter brushed';
-      else if (item.serves) fallbackSub = `Serves ${item.serves}`;
-    }
+    const linePrice = item.price * item.quantity;
 
     const row = document.createElement('div');
     row.className = isCheckout ? 'checkout-item-row cart-item-row' : 'cart-item-row';
@@ -931,32 +789,27 @@ document.addEventListener('DOMContentLoaded', () => {
     const nameCls = isCheckout ? 'checkout-item-name cart-item-name' : 'cart-item-name checkout-item-name';
     const subCls = isCheckout ? 'checkout-item-sub cart-item-spice-row' : 'cart-item-spice-row checkout-item-sub';
     const priceCls = isCheckout ? 'checkout-item-price cart-item-price' : 'cart-item-price checkout-item-price';
-    const imgSrc = item.img || (isCheckout ? 'assets/97d54.svg' : '');
+    const imgSrc = item.img || (isCheckout ? 'assets/Product-Image-Coming-Soon.webp' : '');
     const decIcon = item.quantity === 1
       ? TRASH_ICON_SVG.replace('<svg ', '<svg class="stepper-trash-icon" ')
       : '<img src="assets/1a3c5.svg" alt="Minus">';
 
     row.innerHTML = `
-      <div class="${imgCls}" title="Customize ${item.name}">
-        <img src="${imgSrc}" alt="${item.name}">
+      <div class="${imgCls}" title="View ${escapeHtml(item.name)}">
+        <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.name)}">
       </div>
       <div class="${isCheckout ? 'checkout-item-details cart-item-details' : 'cart-item-details checkout-item-details'}">
-        <div class="${nameCls}" title="Customize ${item.name}">${item.name}</div>
-        <div class="${subCls}">
-          ${spiceBadgesHtml}
-          ${extrasStr ? `<span class="cart-item-extras-tag">+ ${extrasStr}</span>` : ''}
-          ${fallbackSub ? `<span>${fallbackSub}</span>` : ''}
-        </div>
-        ${cleanNotes ? `<div class="cart-item-instructions">"${cleanNotes}"</div>` : ''}
+        <div class="${nameCls}" title="View ${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>
+        <div class="${subCls}"></div>
         <div class="checkout-item-actions-row">
           <div class="quantity-stepper cart-item-stepper">
-            <button type="button" class="stepper-btn" data-action="decrease" data-id="${dishId}" aria-label="Decrease quantity" title="${item.quantity === 1 ? 'Remove item' : 'Decrease quantity'}">${decIcon}</button>
+            <button type="button" class="stepper-btn" data-action="decrease" data-id="${escapeHtml(dishId)}" aria-label="Decrease quantity" title="${item.quantity === 1 ? 'Remove item' : 'Decrease quantity'}">${decIcon}</button>
             <div class="stepper-rule"></div>
             <span class="stepper-qty">${item.quantity}</span>
             <div class="stepper-rule"></div>
-            <button type="button" class="stepper-btn" data-action="increase" data-id="${dishId}" aria-label="Increase quantity" title="Increase quantity"><img src="assets/ceb07.svg" alt="Plus"></button>
+            <button type="button" class="stepper-btn" data-action="increase" data-id="${escapeHtml(dishId)}" aria-label="Increase quantity" title="Increase quantity"><img src="assets/ceb07.svg" alt="Plus"></button>
           </div>
-          <button type="button" class="checkout-item-delete-btn" data-action="delete" data-id="${dishId}" aria-label="Delete ${item.name}" title="Delete ${item.name}">${TRASH_ICON_SVG}<span>Delete</span></button>
+          <button type="button" class="checkout-item-delete-btn" data-action="delete" data-id="${escapeHtml(dishId)}" aria-label="Delete ${escapeHtml(item.name)}" title="Delete ${escapeHtml(item.name)}">${TRASH_ICON_SVG}<span>Delete</span></button>
         </div>
       </div>
       <div class="${priceCls}">$${linePrice.toFixed(2)}</div>
@@ -982,17 +835,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Delivery fee row in sidebar
     if (summaryDeliveryRow) {
-      if (state.fulfillment === 'delivery') {
-        summaryDeliveryRow.style.display = 'flex';
-        if (isEcommercePage() && totals.itemCount === 0) {
-          summaryDeliveryFee.textContent = '$0.00';
-        } else if (totals.isFreeDelivery) {
-          summaryDeliveryFee.innerHTML = '<span style="text-decoration:line-through;color:var(--text-tertiary);margin-right:6px;">$3.99</span><span style="color:var(--success-text);font-weight:600;">FREE</span>';
-        } else {
-          summaryDeliveryFee.textContent = isEcommercePage() ? `$${totals.deliveryFee.toFixed(2)}` : '$3.99';
-        }
+      summaryDeliveryRow.style.display = 'flex';
+      if (totals.itemCount === 0) {
+        summaryDeliveryFee.textContent = '$0.00';
+      } else if (totals.isFreeDelivery) {
+        summaryDeliveryFee.innerHTML = '<span style="text-decoration:line-through;color:var(--text-tertiary);margin-right:6px;">$3.99</span><span style="color:var(--success-text);font-weight:600;">FREE</span>';
       } else {
-        summaryDeliveryRow.style.display = 'none';
+        summaryDeliveryFee.textContent = `$${totals.deliveryFee.toFixed(2)}`;
       }
     }
 
@@ -1097,14 +946,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!item) return;
 
     item.quantity += 1;
-    const lastSpice = (item.spiceHistory && item.spiceHistory.length > 0)
-      ? item.spiceHistory[item.spiceHistory.length - 1]
-      : 'Medium';
-    if (!item.spices) item.spices = {};
-    item.spices[lastSpice] = (item.spices[lastSpice] || 0) + 1;
-    if (!item.spiceHistory) item.spiceHistory = [];
-    item.spiceHistory.push(lastSpice);
-
     updateCartUI();
   }
 
@@ -1126,22 +967,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     item.quantity -= 1;
-
-    if (!item.spiceHistory || item.spiceHistory.length === 0) {
-      item.spiceHistory = [];
-      Object.entries(item.spices || {}).forEach(([sp, qty]) => {
-        for (let i = 0; i < qty; i++) item.spiceHistory.push(sp);
-      });
-    }
-
-    const removedSpice = item.spiceHistory.pop() || 'Medium';
-    if (item.spices && item.spices[removedSpice]) {
-      item.spices[removedSpice] -= 1;
-      if (item.spices[removedSpice] <= 0) {
-        delete item.spices[removedSpice];
-      }
-    }
-
     if (item.quantity <= 0) delete state.cart[dishId];
     updateCartUI();
   }
@@ -1198,25 +1023,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const name = dishElement ? dishElement.getAttribute('data-name') : (inCart ? inCart.name : '');
     const price = dishElement ? parseFloat(dishElement.getAttribute('data-price')) : (inCart ? inCart.price : 0);
     const img = dishElement ? dishElement.getAttribute('data-img') : (inCart ? inCart.img : '');
-    const isVeg = dishElement ? dishElement.getAttribute('data-is-veg') === 'true' : (inCart ? inCart.isVeg : false);
     const desc = dishElement ? (dishElement.querySelector('.item-desc')?.textContent || '') : '';
-
-    const isEcommerce = isEcommercePage();
-
-    let defaultOption = isEcommerce ? '' : 'Medium';
-
-    let initialQty = 1;
-    let initialSpice = defaultOption;
-    let initialExtras = [];
-
-    if (inCart) {
-      initialSpice = (inCart.spiceHistory && inCart.spiceHistory.length > 0) ? inCart.spiceHistory[inCart.spiceHistory.length - 1] : defaultOption;
-      initialExtras = inCart.extras ? [...inCart.extras] : [];
-    }
-    if (isEcommerce) {
-      initialSpice = '';
-      initialExtras = [];
-    }
+    const initialQty = 1;
 
     state.activeModalItem = {
       dishId,
@@ -1224,29 +1032,14 @@ document.addEventListener('DOMContentLoaded', () => {
       name,
       price,
       img,
-      isVeg,
-      spice: initialSpice,
-      extras: initialExtras,
-      instructions: '',
       quantity: initialQty
     };
 
     modalItemImg.src = img;
     modalItemTitle.textContent = name;
-    if (modalItemDiet) {
-      if (isEcommerce) {
-        modalItemDiet.style.display = 'none';
-      } else {
-        modalItemDiet.style.display = '';
-        modalItemDiet.src = isVeg ? 'assets/65d78.svg' : 'assets/97d54.svg';
-      }
-    }
     modalItemPrice.textContent = `$${price.toFixed(2)}`;
     modalItemDesc.textContent = desc;
     modalStepperQty.textContent = initialQty;
-    if (modalSpecialInstructions) {
-      modalSpecialInstructions.value = '';
-    }
 
     // Update modal specs dynamically if present
     const modalSpecsEl = $('modal-item-specs');
@@ -1264,64 +1057,28 @@ document.addEventListener('DOMContentLoaded', () => {
     // Update modal tags dynamically
     const modalTagsEl = $('modal-item-tags');
     if (modalTagsEl) {
-      if (isEcommerce) {
-        modalTagsEl.innerHTML = '';
-        if (dishElement) {
-          const rowTags = dishElement.querySelectorAll('.dish-tag');
-          rowTags.forEach(t => modalTagsEl.appendChild(t.cloneNode(true)));
-        }
-
-        const stockTag = document.createElement('span');
-        stockTag.className = 'dish-tag neutral';
-        stockTag.textContent = 'In Stock';
-        modalTagsEl.appendChild(stockTag);
-      } else if (dishElement) {
+      modalTagsEl.innerHTML = '';
+      if (dishElement) {
         const rowTags = dishElement.querySelectorAll('.dish-tag');
-        if (rowTags.length > 0) {
-          modalTagsEl.innerHTML = '';
-          rowTags.forEach(t => modalTagsEl.appendChild(t.cloneNode(true)));
-        }
+        rowTags.forEach(t => modalTagsEl.appendChild(t.cloneNode(true)));
       }
+      const stockTag = document.createElement('span');
+      stockTag.className = 'dish-tag neutral';
+      stockTag.textContent = 'In Stock';
+      modalTagsEl.appendChild(stockTag);
     }
 
-    // Show existing configuration breakdown in modal
     const modalBreakdownEl = $('modal-item-cart-breakdown');
-    if (modalBreakdownEl) {
-      if (isEcommerce) {
-        modalBreakdownEl.style.display = 'none';
-      } else if (inCart && inCart.quantity > 0) {
-        const breakdownStr = Object.entries(inCart.spices || {}).map(([sp, qty]) => {
-          const icon = sp === 'Hot' ? '🔥' : (sp === 'Mild' ? '🍃' : '🌶️');
-          return `${qty} × ${sp} spice ${icon}`;
-        }).join(', ');
-        modalBreakdownEl.innerHTML = `<span>🛒 In your order (${inCart.quantity} total):</span> <strong>${breakdownStr}</strong>`;
-        modalBreakdownEl.style.display = 'flex';
-      } else {
-        modalBreakdownEl.style.display = 'none';
-      }
-    }
+    if (modalBreakdownEl) modalBreakdownEl.style.display = 'none';
 
     const decImg = modalStepperDecrease ? modalStepperDecrease.querySelector('img') : null;
-    if (decImg) {
-      decImg.src = 'assets/1a3c5.svg';
-    }
+    if (decImg) decImg.src = 'assets/1a3c5.svg';
     if (modalStepperDecrease) {
       modalStepperDecrease.setAttribute('title', 'Decrease quantity');
       modalStepperDecrease.setAttribute('aria-label', 'Decrease quantity');
     }
 
-    document.querySelectorAll('[data-spice]').forEach(card => {
-      card.classList.toggle('selected', card.getAttribute('data-spice') === initialSpice);
-    });
-
-    document.querySelectorAll('[data-extra]').forEach(card => {
-      const extraName = card.getAttribute('data-extra');
-      const isSelected = initialExtras.some(e => e.name === extraName);
-      card.classList.toggle('selected', isSelected);
-    });
-
     updateModalTotal();
-
     setModalOpen(itemDetailModalScrim, true);
   }
 
@@ -1330,44 +1087,16 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateModalTotal() {
-    const extrasTotal = state.activeModalItem.extras.reduce((sum, e) => sum + e.price, 0);
-    const lineTotal = (state.activeModalItem.price + extrasTotal) * state.activeModalItem.quantity;
+    const lineTotal = state.activeModalItem.price * state.activeModalItem.quantity;
     modalCtaTotal.textContent = `$${lineTotal.toFixed(2)}`;
   }
-
-  // Spice radio click handler
-  document.querySelectorAll('[data-spice]').forEach(card => {
-    card.addEventListener('click', () => {
-      document.querySelectorAll('[data-spice]').forEach(c => c.classList.remove('selected'));
-      card.classList.add('selected');
-      state.activeModalItem.spice = card.getAttribute('data-spice');
-    });
-  });
-
-  // Extras checkbox click handler
-  document.querySelectorAll('[data-extra]').forEach(card => {
-    card.addEventListener('click', () => {
-      const extraName = card.getAttribute('data-extra');
-      const extraPrice = parseFloat(card.getAttribute('data-extra-price'));
-      const isSelected = card.classList.toggle('selected');
-
-      if (isSelected) {
-        state.activeModalItem.extras.push({ name: extraName, price: extraPrice });
-      } else {
-        state.activeModalItem.extras = state.activeModalItem.extras.filter(e => e.name !== extraName);
-      }
-      updateModalTotal();
-    });
-  });
 
   // Modal Stepper
   modalStepperIncrease.addEventListener('click', () => {
     state.activeModalItem.quantity += 1;
     modalStepperQty.textContent = state.activeModalItem.quantity;
     const decImg = modalStepperDecrease ? modalStepperDecrease.querySelector('img') : null;
-    if (decImg) {
-      decImg.src = 'assets/1a3c5.svg';
-    }
+    if (decImg) decImg.src = 'assets/1a3c5.svg';
     if (modalStepperDecrease) {
       modalStepperDecrease.setAttribute('title', 'Decrease quantity');
       modalStepperDecrease.setAttribute('aria-label', 'Decrease quantity');
@@ -1387,10 +1116,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Modal Add to Cart
   modalAddToCartBtn.addEventListener('click', () => {
-    const { dishId, name, price, img, isVeg, spice, extras, quantity } = state.activeModalItem;
-    const isEcommerce = isEcommercePage();
-    const chosenSpice = isEcommerce ? '' : (spice || 'Medium');
-    const instructions = modalSpecialInstructions ? sanitizeUserNotes(modalSpecialInstructions.value.trim()) : '';
+    const { dishId, name, price, img, quantity } = state.activeModalItem;
 
     if (!state.cart[dishId]) {
       state.cart[dishId] = {
@@ -1399,30 +1125,10 @@ document.addEventListener('DOMContentLoaded', () => {
         name,
         price,
         quantity,
-        img,
-        isVeg,
-        spices: chosenSpice ? { [chosenSpice]: quantity } : {},
-        spiceHistory: chosenSpice ? Array(quantity).fill(chosenSpice) : [],
-        extras: isEcommerce ? [] : [...(extras || [])],
-        notes: instructions
+        img
       };
     } else {
-      const item = state.cart[dishId];
-      item.quantity += quantity;
-      if (chosenSpice) {
-        item.spices = item.spices || {};
-        item.spices[chosenSpice] = (item.spices[chosenSpice] || 0) + quantity;
-        item.spiceHistory = item.spiceHistory || [];
-        for (let i = 0; i < quantity; i++) {
-          item.spiceHistory.push(chosenSpice);
-        }
-      }
-      if (!isEcommerce && extras && extras.length > 0) {
-        item.extras = [...extras];
-      }
-      if (instructions) {
-        item.notes = instructions;
-      }
+      state.cart[dishId].quantity += quantity;
     }
 
     updateCartUI();
@@ -1431,7 +1137,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   bindScrimDismiss(itemDetailModalScrim, modalItemCloseBtn, closeItemDetailModal);
 
-  // Image-Only Lightbox Popup on Product Detail Image Click (E-Commerce page only)
+  // Image-Only Lightbox Popup on Product Detail Image Click
   const imageLightboxScrim = $('image-lightbox-scrim');
   const imageLightboxImg = $('image-lightbox-img');
   const imageLightboxCloseBtn = $('image-lightbox-close-btn');
@@ -1447,7 +1153,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setModalOpen(imageLightboxScrim, false);
   }
 
-  if (modalItemImg && imageLightboxScrim && isEcommercePage()) {
+  if (modalItemImg && imageLightboxScrim) {
     modalItemImg.addEventListener('click', (e) => {
       e.stopPropagation();
       openImageLightbox(modalItemImg.src, modalItemTitle ? modalItemTitle.textContent : '');
@@ -1468,50 +1174,29 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================================================
-  // Modal 2: Order Method Sheet Logic (Pickup & Delivery)
+  // Modal 2: Order Method Sheet Logic (Delivery & Scheduling)
   // =========================================================================
-  function syncOrderMethodModalUI(mode) {
-    if (isEcommercePage()) mode = 'delivery';
-    state.fulfillment = mode;
-    const isPickup = mode === 'pickup';
-    const pickupLabel = getPickupLabel();
+  function syncOrderMethodModalUI() {
+    state.fulfillment = 'delivery';
+    if (methodCardDelivery) methodCardDelivery.classList.add('selected');
+    if (locationSectionTitle) locationSectionTitle.textContent = 'DELIVER TO';
+    if (locationCardIcon) locationCardIcon.src = 'assets/407be.svg';
 
-    if (isPickup && methodCardPickup) {
-      methodCardPickup.classList.add('selected');
-      if (methodCardDelivery) methodCardDelivery.classList.remove('selected');
-
-      if (locationSectionTitle) locationSectionTitle.textContent = isEcommercePage() ? 'HUB PICKUP FROM' : 'PICK UP FROM';
-      if (locationCardIcon) locationCardIcon.src = 'assets/71e1d.svg';
-      if (locationCardTitle) locationCardTitle.textContent = state.pickupStore;
-      if (locationCardDesc) locationCardDesc.textContent = state.pickupAddress;
-      if (locationCardAction) locationCardAction.textContent = 'Directions';
-
-      if (asapTimePreview) asapTimePreview.textContent = `Ready for ${pickupLabel.toLowerCase()} about 6:45 PM`;
-      if (orderSheetFooterNote) orderSheetFooterNote.textContent = `No fees on ${pickupLabel.toLowerCase()} orders.`;
-      if (orderSheetConfirmBtn) orderSheetConfirmBtn.textContent = `Confirm ${pickupLabel.toLowerCase()}`;
+    if (state.deliveryStreet) {
+      if (locationCardTitle) locationCardTitle.textContent = [state.deliveryStreet, state.deliveryApt].filter(Boolean).join(', ');
+      const stateSuffix = state.deliveryState ? `, ${state.deliveryState}` : '';
+      const countrySuffix = state.deliveryCountry && state.deliveryCountry !== 'India' ? `, ${state.deliveryCountry}` : '';
+      if (locationCardDesc) locationCardDesc.textContent = `${state.deliveryCity}${stateSuffix}${countrySuffix} ${state.deliveryZip} · $3.99 delivery · $25 minimum`;
+      if (locationCardAction) locationCardAction.textContent = 'Edit';
     } else {
-      if (methodCardDelivery) methodCardDelivery.classList.add('selected');
-      if (methodCardPickup) methodCardPickup.classList.remove('selected');
-
-      if (locationSectionTitle) locationSectionTitle.textContent = 'DELIVER TO';
-      if (locationCardIcon) locationCardIcon.src = 'assets/407be.svg';
-
-      if (state.deliveryStreet) {
-        if (locationCardTitle) locationCardTitle.textContent = [state.deliveryStreet, state.deliveryApt].filter(Boolean).join(', ');
-        const stateSuffix = state.deliveryState ? `, ${state.deliveryState}` : '';
-        const countrySuffix = state.deliveryCountry && state.deliveryCountry !== 'India' ? `, ${state.deliveryCountry}` : '';
-        if (locationCardDesc) locationCardDesc.textContent = `${state.deliveryCity}${stateSuffix}${countrySuffix} ${state.deliveryZip} · $3.99 delivery · $25 minimum`;
-        if (locationCardAction) locationCardAction.textContent = 'Edit';
-      } else {
-        if (locationCardTitle) locationCardTitle.textContent = 'Add delivery address';
-        if (locationCardDesc) locationCardDesc.textContent = 'Tap to select location on map or search your address';
-        if (locationCardAction) locationCardAction.textContent = 'Add';
-      }
-
-      if (asapTimePreview) asapTimePreview.textContent = isEcommercePage() ? 'Dispatched in 1–2 Business Days · Express Shipping' : 'Arrives about 7:20 PM';
-      if (orderSheetFooterNote) orderSheetFooterNote.textContent = 'Free delivery over $60.';
-      if (orderSheetConfirmBtn) orderSheetConfirmBtn.textContent = 'Confirm delivery';
+      if (locationCardTitle) locationCardTitle.textContent = 'Add delivery address';
+      if (locationCardDesc) locationCardDesc.textContent = 'Tap to select location on map or search your address';
+      if (locationCardAction) locationCardAction.textContent = 'Add';
     }
+
+    if (asapTimePreview) asapTimePreview.textContent = 'Dispatched in 1–2 Business Days · Express Shipping';
+    if (orderSheetFooterNote) orderSheetFooterNote.textContent = 'Free delivery over $60.';
+    if (orderSheetConfirmBtn) orderSheetConfirmBtn.textContent = 'Confirm delivery';
 
     if (whenCardAsap && whenCardLater) {
       if (state.timingType === 'scheduled') {
@@ -1532,12 +1217,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   let fulfillmentBeforeModal = null;
 
-  function openOrderMethodModal(targetMode) {
+  function openOrderMethodModal() {
     fulfillmentBeforeModal = state.fulfillment;
-    const mode = isEcommercePage() ? 'delivery' : ((typeof targetMode === 'string') ? targetMode : state.fulfillment);
-    setFulfillment(mode);
-    syncOrderMethodModalUI(mode);
-
+    setFulfillment('delivery');
+    syncOrderMethodModalUI();
     setModalOpen(orderMethodModalScrim, true);
   }
 
@@ -1549,17 +1232,10 @@ document.addEventListener('DOMContentLoaded', () => {
     setModalOpen(orderMethodModalScrim, false);
   }
 
-  if (methodCardPickup) {
-    methodCardPickup.addEventListener('click', () => {
-      state.fulfillment = 'pickup';
-      syncOrderMethodModalUI('pickup');
-    });
-  }
-
   if (methodCardDelivery) {
     methodCardDelivery.addEventListener('click', () => {
       state.fulfillment = 'delivery';
-      syncOrderMethodModalUI('delivery');
+      syncOrderMethodModalUI();
     });
   }
 
@@ -1571,44 +1247,31 @@ document.addEventListener('DOMContentLoaded', () => {
       if (laterTimePreview) laterTimePreview.textContent = 'Choose a day and a time slot';
     });
 
-    // Clicking "Schedule for later" directly opens the Schedule Pickup/Delivery Modal!
     whenCardLater.addEventListener('click', () => {
-      const isPickup = !isEcommercePage() && Boolean(methodCardPickup && methodCardPickup.classList.contains('selected'));
-      state.fulfillment = isPickup ? 'pickup' : 'delivery';
+      state.fulfillment = 'delivery';
       state.timingType = 'scheduled';
       closeOrderMethodModal();
       openSchedulePickupModal();
     });
   }
 
-  // Location card action click: Directions for pickup, Edit address for delivery
   if (locationCardAction) {
     locationCardAction.addEventListener('click', (e) => {
       e.stopPropagation();
-      const isPickup = !isEcommercePage() && Boolean(methodCardPickup && methodCardPickup.classList.contains('selected'));
-      if (isPickup) {
-        const query = isEcommercePage() ? '6425+US-150+Edwards+IL' : '412+Marigold+Street+Naperville+IL';
-        window.open(`https://www.google.com/maps/search/?api=1&query=${query}`, '_blank');
-      } else {
-        openAddressEditModal();
-      }
+      openAddressEditModal();
     });
   }
 
   orderSheetConfirmBtn.addEventListener('click', () => {
-    const isPickup = !isEcommercePage() && Boolean(methodCardPickup && methodCardPickup.classList.contains('selected'));
-    const mode = isPickup ? 'pickup' : 'delivery';
     fulfillmentBeforeModal = null;
-    setFulfillment(mode);
+    setFulfillment('delivery');
     closeOrderMethodModal(false);
-    if (mode === 'delivery' && !state.deliveryStreet) openAddressEditModal();
+    if (!state.deliveryStreet) openAddressEditModal();
   });
 
   if (orderSheetCancelBtn) orderSheetCancelBtn.addEventListener('click', () => closeOrderMethodModal(true));
   bindScrimDismiss(orderMethodModalScrim, orderMethodCloseBtn, () => closeOrderMethodModal(true));
 
-  // Triggers for Order Method Modal
-  if (timingChangeBtn) timingChangeBtn.addEventListener('click', openOrderMethodModal);
   if (summaryChangeLink) summaryChangeLink.addEventListener('click', openOrderMethodModal);
   if (orderMethodChipBtn) orderMethodChipBtn.addEventListener('click', openOrderMethodModal);
 
@@ -2081,15 +1744,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (mapSearchClearBtn) mapSearchClearBtn.style.display = mapAddressSearchInput.value.trim() ? 'block' : 'none';
     });
     if (mapSearchClearBtn) {
-      mapSearchClearBtn.addEventListener('click', () => {
-        if (isEcommercePage()) {
-          clearDeliveryAddressFields({ focusSearch: true });
-          return;
-        }
-        resetManualSearchApplyState();
-        mapAddressSearchInput.value = '';
-        mapSearchClearBtn.style.display = 'none';
-      });
+      mapSearchClearBtn.addEventListener('click', () => clearDeliveryAddressFields({ focusSearch: true }));
     }
   }
 
@@ -2291,46 +1946,26 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateScheduleModalLabels() {
-    const isDelivery = state.fulfillment === 'delivery';
-    const pickupLabel = getPickupLabel();
-
-    if (scheduleHeading) {
-      scheduleHeading.textContent = isDelivery ? 'Schedule your delivery' : `Schedule your ${pickupLabel.toLowerCase()}`;
-    }
-
-    if (timeSlotsNoteText) {
-      timeSlotsNoteText.textContent = isDelivery
-        ? 'Greyed slots are already full. Last delivery slot is 9:45 PM.'
-        : `Greyed slots are already full. Last ${pickupLabel.toLowerCase()} slot is 9:45 PM.`;
-    }
+    if (scheduleHeading) scheduleHeading.textContent = 'Schedule your delivery';
+    if (timeSlotsNoteText) timeSlotsNoteText.textContent = 'Greyed slots are already full. Last delivery slot is 9:45 PM.';
+    const asapDeliveryDesc = 'Dispatched in 1–2 Business Days · Express Shipping';
 
     if (state.timingType === 'asap') {
       scheduleAsapCard.classList.add('selected');
       if (datePills) datePills.forEach(p => p.classList.remove('selected'));
       if (timeSlotBtns) timeSlotBtns.forEach(s => s.classList.remove('selected'));
-      const asapDeliveryDesc = isEcommercePage() ? 'Dispatched in 1–2 Business Days · Express Shipping' : 'Arrives about 7:20 PM, roughly 45–60 minutes';
-      scheduleFooterTitle.textContent = isDelivery ? 'Delivery · ASAP' : `${pickupLabel} · ASAP`;
-      scheduleFooterSub.textContent = isDelivery ? asapDeliveryDesc : 'Ready about 6:45 PM, roughly 25 minutes';
-      scheduleConfirmBtn.textContent = isDelivery ? 'Confirm delivery (ASAP)' : 'Confirm ASAP';
-      if (scheduleAsapSub) {
-        scheduleAsapSub.textContent = isDelivery ? asapDeliveryDesc : 'Ready about 6:45 PM, roughly 25 minutes';
-      }
+      scheduleFooterTitle.textContent = 'Delivery · ASAP';
+      scheduleFooterSub.textContent = asapDeliveryDesc;
+      scheduleConfirmBtn.textContent = 'Confirm delivery (ASAP)';
     } else {
       scheduleAsapCard.classList.remove('selected');
-      if (scheduleActiveDateLabel) {
-        scheduleActiveDateLabel.textContent = state.selectedFullDate;
-      }
-      scheduleFooterTitle.textContent = `${isDelivery ? 'Delivery' : pickupLabel} · ${state.selectedDay} ${state.selectedDate} ${state.selectedMonth}`;
-
+      if (scheduleActiveDateLabel) scheduleActiveDateLabel.textContent = state.selectedFullDate;
+      scheduleFooterTitle.textContent = `Delivery · ${state.selectedDay} ${state.selectedDate} ${state.selectedMonth}`;
       const endSlot = getWindowEndSlot(state.selectedTimeSlot);
-      scheduleFooterSub.textContent = isDelivery
-        ? `Estimated delivery between ${state.selectedTimeSlot} and ${endSlot}`
-        : `Collect between ${state.selectedTimeSlot} and ${endSlot}`;
-      scheduleConfirmBtn.textContent = isDelivery ? `Confirm delivery for ${state.selectedTimeSlot}` : `Confirm ${state.selectedTimeSlot}`;
-      if (scheduleAsapSub) {
-        scheduleAsapSub.textContent = isDelivery ? (isEcommercePage() ? 'Dispatched in 1–2 Business Days · Express Shipping' : 'Arrives about 7:20 PM, roughly 45–60 minutes') : 'Ready about 6:45 PM, roughly 25 minutes';
-      }
+      scheduleFooterSub.textContent = `Estimated delivery between ${state.selectedTimeSlot} and ${endSlot}`;
+      scheduleConfirmBtn.textContent = `Confirm delivery for ${state.selectedTimeSlot}`;
     }
+    if (scheduleAsapSub) scheduleAsapSub.textContent = asapDeliveryDesc;
   }
 
   // Back button in schedule modal -> returns to Order Method Sheet
@@ -2384,66 +2019,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Schedule Confirm CTA
   scheduleConfirmBtn.addEventListener('click', () => {
-    const isDelivery = state.fulfillment === 'delivery';
-    const pickupLabel = getPickupLabel();
-    const pickupLocText = isEcommercePage() ? 'Logistics Terminal 4' : 'Marigold Street';
-
-    // Synchronize full app fulfillment mode
-    setFulfillment(state.fulfillment);
+    setFulfillment('delivery');
 
     if (state.timingType === 'asap') {
-      if (isDelivery) {
-        if (isEcommercePage()) {
-          timingTitle.textContent = 'Dispatched in 1–2 Business Days';
-          timingSub.textContent = 'Worldwide Express Shipping';
-          methodChipLabel.textContent = 'Delivery';
-          summaryFulfillmentDesc.textContent = 'Dispatched in 1–2 Business Days';
-          checkoutMethodSubtitle.textContent = 'Delivery';
-        } else {
-          timingTitle.textContent = 'Arrives in 40–55 min';
-          timingSub.textContent = 'Today, as soon as possible';
-          methodChipLabel.textContent = 'Delivery · arrives 7:15 PM';
-          summaryFulfillmentDesc.textContent = `${state.deliveryStreet} · ASAP, arrives about 7:15 PM`;
-          checkoutMethodSubtitle.textContent = `Delivery to ${state.deliveryStreet}, ${state.deliveryApt} · Today, ASAP`;
-        }
-      } else {
-        if (isEcommercePage()) {
-          timingTitle.textContent = 'Ready in 2–4 Business Days';
-          timingSub.textContent = 'Air Freight · Tracked Dispatch';
-          methodChipLabel.textContent = `${pickupLabel} · 2–4 Business Days`;
-          summaryFulfillmentDesc.textContent = 'Ready in 2–4 Business Days';
-          checkoutMethodSubtitle.textContent = `${pickupLabel} from ${pickupLocText} · 2–4 Business Days`;
-        } else {
-          timingTitle.textContent = 'Ready in 20–30 min';
-          timingSub.textContent = 'Today, as soon as possible';
-          methodChipLabel.textContent = `${pickupLabel} · ready 6:45 PM`;
-          summaryFulfillmentDesc.textContent = 'ASAP, ready about 6:45 PM';
-          checkoutMethodSubtitle.textContent = `${pickupLabel} from ${pickupLocText} · Today, ASAP`;
-        }
-      }
+      setText(methodChipLabel, 'Delivery');
+      setText(summaryFulfillmentDesc, 'Dispatched in 1–2 Business Days');
+      setText(checkoutMethodSubtitle, 'Delivery');
     } else {
       const scheduleString = `${state.selectedDay} ${state.selectedDate} ${state.selectedMonth}, ${state.selectedTimeSlot}`;
-      if (isDelivery) {
-        timingTitle.textContent = isEcommercePage() ? `Dispatched on ${state.selectedTimeSlot}` : `Arrives around ${state.selectedTimeSlot}`;
-        timingSub.textContent = `${state.selectedDay} ${state.selectedDate} ${state.selectedMonth}`;
-        methodChipLabel.textContent = `Delivery · ${state.selectedTimeSlot}`;
-        summaryFulfillmentDesc.textContent = state.deliveryStreet ? `${state.deliveryStreet} · ${scheduleString}` : scheduleString;
-        checkoutMethodSubtitle.textContent = state.deliveryStreet ? `Delivery to ${state.deliveryStreet}${state.deliveryApt ? ', ' + state.deliveryApt : ''} · ${scheduleString}` : `Delivery · ${scheduleString}`;
-      } else {
-        timingTitle.textContent = `Ready at ${state.selectedTimeSlot}`;
-        timingSub.textContent = `${state.selectedDay} ${state.selectedDate} ${state.selectedMonth}`;
-        methodChipLabel.textContent = `${pickupLabel} · ${state.selectedTimeSlot}`;
-        summaryFulfillmentDesc.textContent = scheduleString;
-        checkoutMethodSubtitle.textContent = `${pickupLabel} from ${pickupLocText} · ${scheduleString}`;
-      }
+      setText(methodChipLabel, `Delivery · ${state.selectedTimeSlot}`);
+      setText(summaryFulfillmentDesc, state.deliveryStreet ? `${state.deliveryStreet} · ${scheduleString}` : scheduleString);
+      setText(checkoutMethodSubtitle, state.deliveryStreet ? `Delivery to ${state.deliveryStreet}${state.deliveryApt ? ', ' + state.deliveryApt : ''} · ${scheduleString}` : `Delivery · ${scheduleString}`);
     }
 
     if (laterTimePreview) {
-      if (state.timingType === 'scheduled') {
-        laterTimePreview.textContent = `${state.selectedDay} ${state.selectedDate} ${state.selectedMonth} at ${state.selectedTimeSlot}`;
-      } else {
-        laterTimePreview.textContent = 'Choose a day and a time slot';
-      }
+      laterTimePreview.textContent = state.timingType === 'scheduled'
+        ? `${state.selectedDay} ${state.selectedDate} ${state.selectedMonth} at ${state.selectedTimeSlot}`
+        : 'Choose a day and a time slot';
     }
 
     closeSchedulePickupModal();
@@ -2452,272 +2044,46 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // =========================================================================
-  // Fulfillment Toggle Buttons
+  // Fulfillment Sync (Delivery)
   // =========================================================================
-  function setFulfillment(mode) {
-    if (isEcommercePage()) mode = 'delivery';
-    state.fulfillment = mode;
-    const isDelivery = mode === 'delivery';
-    const pickupLabel = getPickupLabel();
-    const pickupLocText = isEcommercePage() ? 'Logistics Terminal 4' : 'Marigold Street';
+  function setFulfillment() {
+    state.fulfillment = 'delivery';
 
     const stickyIcon = document.querySelector('.method-icon-well img');
     const summaryIcon = document.querySelector('.summary-icon-well img');
+    const scheduledDateLabel = `${state.selectedDay} ${state.selectedDate} ${state.selectedMonth}`;
+    const isScheduled = state.timingType === 'scheduled';
 
-    if (!isDelivery) {
-      // PICKUP MODE
-      if (togglePickup) {
-        togglePickup.classList.add('active');
-        togglePickup.setAttribute('aria-selected', 'true');
-      }
-      if (toggleDelivery) {
-        toggleDelivery.classList.remove('active');
-        toggleDelivery.setAttribute('aria-selected', 'false');
-      }
+    setText(methodChipLabel, isScheduled ? `Delivery · ${state.selectedTimeSlot}` : 'Delivery');
+    setText(summaryFulfillmentMode, 'Delivery');
+    setText(summaryFulfillmentDesc, state.deliveryStreet
+      ? `${state.deliveryStreet} · ${isScheduled ? `${scheduledDateLabel}, ${state.selectedTimeSlot}` : 'Dispatched in 1–2 Business Days'}`
+      : (isScheduled ? `${scheduledDateLabel}, ${state.selectedTimeSlot}` : 'Dispatched in 1–2 Business Days'));
+    setText(cartDisclaimer, 'Minimum order $25 for delivery. Free delivery over $60.');
+    setText(checkoutMethodSubtitle, state.deliveryStreet
+      ? `Delivery to ${state.deliveryStreet}${state.deliveryApt ? ', ' + state.deliveryApt : ''} · Dispatched in 1–2 Business Days`
+      : 'Delivery · Dispatched in 1–2 Business Days');
 
-      if (isEcommercePage()) {
-        timingTitle.textContent = state.timingType === 'scheduled' ? `Ready at ${state.selectedTimeSlot}` : 'Ready in 2–4 Business Days';
-        timingSub.textContent = state.timingType === 'scheduled' ? `${state.selectedDay} ${state.selectedDate} ${state.selectedMonth}` : 'Air Freight · Tracked Dispatch';
-        methodChipLabel.textContent = state.timingType === 'scheduled' ? `${pickupLabel} · ${state.selectedTimeSlot}` : `${pickupLabel} · 2–4 Business Days`;
-        summaryFulfillmentMode.textContent = `${pickupLabel} · Air Freight`;
-        summaryFulfillmentDesc.textContent = state.timingType === 'scheduled' ? `${state.selectedDay} ${state.selectedDate} ${state.selectedMonth}, ${state.selectedTimeSlot}` : 'Ready in 2–4 Business Days';
-        cartDisclaimer.textContent = `Minimum order $15 for ${pickupLabel.toLowerCase()}. Taxes shown are estimates.`;
-        checkoutMethodSubtitle.textContent = `${pickupLabel} from ${pickupLocText} · 2–4 Business Days`;
-      } else {
-        timingTitle.textContent = state.timingType === 'scheduled' ? `Ready at ${state.selectedTimeSlot}` : 'Ready in 20–30 min';
-        timingSub.textContent = state.timingType === 'scheduled' ? `${state.selectedDay} ${state.selectedDate} ${state.selectedMonth}` : 'Today, as soon as possible';
-        methodChipLabel.textContent = state.timingType === 'scheduled' ? `${pickupLabel} · ${state.selectedTimeSlot}` : `${pickupLabel} · ready 6:45 PM`;
-        summaryFulfillmentMode.textContent = `${pickupLabel} · Today`;
-        summaryFulfillmentDesc.textContent = state.timingType === 'scheduled' ? `${state.selectedDay} ${state.selectedDate} ${state.selectedMonth}, ${state.selectedTimeSlot}` : 'ASAP, ready about 6:45 PM';
-        cartDisclaimer.textContent = `Minimum order $15 for ${pickupLabel.toLowerCase()}. Taxes shown are estimates.`;
-        checkoutMethodSubtitle.textContent = `${pickupLabel} from ${pickupLocText} · ${timingSub.textContent}`;
-      }
-      if (stickyIcon) stickyIcon.src = 'assets/6e9ab.svg';
-      if (summaryIcon) summaryIcon.src = 'assets/151e5.svg';
-    } else {
-      // DELIVERY MODE
-      if (toggleDelivery) {
-        toggleDelivery.classList.add('active');
-        toggleDelivery.setAttribute('aria-selected', 'true');
-      }
-      if (togglePickup) {
-        togglePickup.classList.remove('active');
-        togglePickup.setAttribute('aria-selected', 'false');
-      }
-
-      if (isEcommercePage()) {
-        timingTitle.textContent = state.timingType === 'scheduled' ? `Dispatched on ${state.selectedTimeSlot}` : 'Dispatched in 1–2 Business Days';
-        timingSub.textContent = state.timingType === 'scheduled' ? `${state.selectedDay} ${state.selectedDate} ${state.selectedMonth}` : 'Worldwide Express Shipping';
-        methodChipLabel.textContent = state.timingType === 'scheduled' ? `Delivery · ${state.selectedTimeSlot}` : 'Delivery';
-        summaryFulfillmentMode.textContent = 'Delivery';
-        summaryFulfillmentDesc.textContent = state.deliveryStreet
-          ? `${state.deliveryStreet} · ${state.timingType === 'scheduled' ? `${state.selectedDay} ${state.selectedDate} ${state.selectedMonth}, ${state.selectedTimeSlot}` : 'Dispatched in 1–2 Business Days'}`
-          : (state.timingType === 'scheduled' ? `${state.selectedDay} ${state.selectedDate} ${state.selectedMonth}, ${state.selectedTimeSlot}` : 'Dispatched in 1–2 Business Days');
-        cartDisclaimer.textContent = 'Minimum order $25 for delivery. Free delivery over $60.';
-        checkoutMethodSubtitle.textContent = state.deliveryStreet
-          ? `Delivery to ${state.deliveryStreet}${state.deliveryApt ? ', ' + state.deliveryApt : ''} · Dispatched in 1–2 Business Days`
-          : 'Delivery · Dispatched in 1–2 Business Days';
-      } else {
-        timingTitle.textContent = state.timingType === 'scheduled' ? `Arrives around ${state.selectedTimeSlot}` : 'Arrives in 40–55 min';
-        timingSub.textContent = state.timingType === 'scheduled' ? `${state.selectedDay} ${state.selectedDate} ${state.selectedMonth}` : 'Today, as soon as possible';
-        methodChipLabel.textContent = state.timingType === 'scheduled' ? `Delivery · ${state.selectedTimeSlot}` : 'Delivery · arrives 7:15 PM';
-        summaryFulfillmentMode.textContent = 'Delivery · Today';
-        if (state.deliveryStreet) {
-          summaryFulfillmentDesc.textContent = `${state.deliveryStreet} · ${state.timingType === 'scheduled' ? `${state.selectedDay} ${state.selectedDate} ${state.selectedMonth}, ${state.selectedTimeSlot}` : 'ASAP, arrives about 7:15 PM'}`;
-          checkoutMethodSubtitle.textContent = `Delivery to ${state.deliveryStreet}${state.deliveryApt ? ', ' + state.deliveryApt : ''} · ${timingSub.textContent}`;
-        } else {
-          summaryFulfillmentDesc.textContent = 'Tap to select delivery address';
-          checkoutMethodSubtitle.textContent = `Delivery · Please select address`;
-        }
-        cartDisclaimer.textContent = 'Minimum order $25 for delivery. Free delivery over $60.';
-      }
-      if (stickyIcon) stickyIcon.src = isEcommercePage() ? 'assets/truck_white.svg' : 'assets/scooter_white.svg';
-      if (summaryIcon) summaryIcon.src = isEcommercePage() ? 'assets/truck.svg' : 'assets/0d539.svg';
-    }
+    if (stickyIcon) stickyIcon.src = 'assets/truck_white.svg';
+    if (summaryIcon) summaryIcon.src = 'assets/truck.svg';
 
     const step2TitleEl = $('step-2-summary-title');
     const step2DescEl = $('step-2-summary-desc');
     if (step2TitleEl && step2DescEl) {
-      const timingText = state.timingType === 'scheduled'
-        ? `${state.selectedDay} ${state.selectedDate} ${state.selectedMonth}, ${state.selectedTimeSlot}`
-        : (isEcommercePage() ? '1–2 Business Days' : 'Today, ASAP');
-      const addressText = isDelivery
-        ? (state.deliveryStreet ? `${state.deliveryStreet}, ${state.deliveryCity || 'Naperville'}` : 'Delivery address')
-        : (isEcommercePage() ? 'Logistics Terminal 4' : '412 Marigold Street');
-      step2TitleEl.textContent = `2. ${isDelivery ? 'Delivery' : pickupLabel} & time`;
-      step2DescEl.textContent = `${isDelivery ? 'Delivery' : pickupLabel} · ${addressText} · ${timingText}`;
+      const timingText = isScheduled
+        ? `${scheduledDateLabel}, ${state.selectedTimeSlot}`
+        : '1–2 Business Days';
+      const addressText = state.deliveryStreet ? `${state.deliveryStreet}, ${state.deliveryCity || 'Naperville'}` : 'Delivery address';
+      step2TitleEl.textContent = '2. Delivery & time';
+      step2DescEl.textContent = `Delivery · ${addressText} · ${timingText}`;
     }
 
     updateCartUI();
     updateCheckoutSummary();
   }
 
-  if (togglePickup) togglePickup.addEventListener('click', () => setFulfillment('pickup'));
-  if (toggleDelivery) {
-    toggleDelivery.addEventListener('click', () => {
-      openOrderMethodModal('delivery');
-    });
-  }
-
-  // =========================================================================
-
-  // =========================================================================
-  // Checkout Add-on Option: Complete Your Meal / Order
-  // =========================================================================
-  const CHECKOUT_ADDONS_FOOD = {
-    popular: [
-      { id: 'gn-1', name: 'Garlic Naan', price: 5.00, img: 'assets/2a1f8.png', isVeg: true },
-      { id: 'dessert-gulab', name: 'Warm Gulab Jamun (3 pcs)', price: 6.00, img: 'assets/88d48.png', isVeg: true },
-      { id: 'drink-mango-lassi', name: 'Alphonso Mango Lassi', price: 5.50, img: 'assets/9427f.png', isVeg: true },
-      { id: 'app-samosa', name: 'Crispy Potato Samosa (2 pcs)', price: 6.50, img: 'assets/88d48.png', isVeg: true },
-      { id: 'bn-1', name: 'Butter Naan', price: 4.50, img: 'assets/2a1f8.png', isVeg: true },
-      { id: 'rice-jeera', name: 'Flavourful Jeera Rice', price: 5.00, img: 'assets/db4b8.png', isVeg: true },
-      { id: 'raita-side', name: 'Cucumber Mint Raita', price: 3.00, img: 'assets/9427f.png', isVeg: true }
-    ],
-    beverages: [
-      { id: 'drink-mango-lassi', name: 'Alphonso Mango Lassi', price: 5.50, img: 'assets/9427f.png', isVeg: true },
-      { id: 'drink-masala-chai', name: 'Masala Chai (Hot)', price: 3.50, img: 'assets/9427f.png', isVeg: true },
-      { id: 'drink-rose-lassi', name: 'Sweet Rose Lassi', price: 5.00, img: 'assets/9427f.png', isVeg: true },
-      { id: 'drink-coca-cola', name: 'Coca-Cola Bottle', price: 3.00, img: 'assets/9427f.png', isVeg: true },
-      { id: 'drink-mineral-water', name: 'Sparkling Mineral Water', price: 2.50, img: 'assets/9427f.png', isVeg: true }
-    ],
-    desserts: [
-      { id: 'dessert-gulab', name: 'Warm Gulab Jamun (3 pcs)', price: 6.00, img: 'assets/88d48.png', isVeg: true },
-      { id: 'dessert-rasmalai', name: 'Royal Rasmalai (2 pcs)', price: 6.50, img: 'assets/88d48.png', isVeg: true },
-      { id: 'dessert-gajar-halwa', name: 'Gajar Ka Halwa', price: 5.50, img: 'assets/88d48.png', isVeg: true },
-      { id: 'dessert-kulfi', name: 'Pistachio Kulfi', price: 5.00, img: 'assets/88d48.png', isVeg: true }
-    ]
-  };
-
-  const CHECKOUT_ADDONS_ROBOTICS = {
-    popular: [
-      { id: 'robo-servo-driver', name: '16-Channel PWM Servo Driver', price: 18.50, img: 'assets/0486b.png', isVeg: true },
-      { id: 'power-pdb', name: 'Robotics Power Distribution Board', price: 38.00, img: 'assets/18388.png', isVeg: true },
-      { id: 'robo-sonar-sensor', name: 'Industrial Waterproof Ultrasonic Sensor', price: 24.00, img: 'assets/db4b8.png', isVeg: true },
-      { id: 'power-emergency-stop', name: 'Industrial Push-Lock E-Stop Switch', price: 18.00, img: 'assets/2a1f8.png', isVeg: true },
-      { id: 'power-xt90-spark', name: 'Anti-Spark XT90 Connector Harness Set', price: 12.00, img: 'assets/5cd59.png', isVeg: true },
-      { id: 'sensor-tof-array', name: '8x8 Multizone Time-of-Flight Sensor', price: 22.00, img: 'assets/2a1f8.png', isVeg: true }
-    ],
-    beverages: [
-      { id: 'power-xt90-spark', name: 'Anti-Spark XT90 Connector Harness Set', price: 12.00, img: 'assets/5cd59.png', isVeg: true },
-      { id: 'power-buck-sync', name: '300W 20A Synchronous Buck Converter', price: 26.00, img: 'assets/9427f.png', isVeg: true },
-      { id: 'power-ups-module', name: '18650 Uninterruptible Power Supply Hat', price: 29.00, img: 'assets/db4b8.png', isVeg: true },
-      { id: 'robo-can-driver', name: 'Dual CAN-FD Motor Driver & Micro-ROS Hub', price: 58.00, img: 'assets/5cd59.png', isVeg: true }
-    ],
-    desserts: [
-      { id: 'chassis-bearing-flange', name: 'Precision Flanged Bearings Set (10-Pack)', price: 19.00, img: 'assets/0486b.png', isVeg: true },
-      { id: 'chassis-hardware-kit', name: 'Stainless Hex Socket Fastener Kit', price: 24.00, img: 'assets/db4b8.png', isVeg: true },
-      { id: 'chassis-shock-absorbers', name: 'Oil-Filled Spring Shock Absorbers', price: 28.00, img: 'assets/9427f.png', isVeg: true },
-      { id: 'motor-micro-metal', name: 'Micro Metal Gearmotor with Encoder', price: 16.00, img: 'assets/db4b8.png', isVeg: true }
-    ]
-  };
-
-  function getActiveCheckoutAddons() {
-    const isEcommerce = isEcommercePage();
-    return isEcommerce ? CHECKOUT_ADDONS_ROBOTICS : CHECKOUT_ADDONS_FOOD;
-  }
-
-  let currentAddonsTab = 'popular';
-  const checkoutAddonsTrack = $('checkout-addons-track');
-  const checkoutAddonsTabs = $('checkout-addons-tabs');
-
-  function renderCheckoutAddons(category = 'popular') {
-    if (!checkoutAddonsTrack) return;
-    currentAddonsTab = category;
-    const addonsSource = getActiveCheckoutAddons();
-    const items = addonsSource[category] || addonsSource.popular;
-    checkoutAddonsTrack.innerHTML = '';
-
-    items.forEach(addon => {
-      const inCartItem = state.cart[addon.id];
-      const inCartQty = inCartItem ? inCartItem.quantity : 0;
-      const inCart = inCartQty > 0;
-
-      const isEcommerce = isEcommercePage();
-      const card = document.createElement('div');
-      card.className = 'addon-card';
-      card.setAttribute('data-id', addon.id);
-
-      card.innerHTML = `
-        <div class="addon-img-wrap">
-          <img src="${addon.img}" alt="${addon.name}" loading="lazy">
-          <button type="button" class="addon-add-btn ${inCart ? 'in-cart' : ''}" data-addon-id="${addon.id}" aria-label="Add ${addon.name}">
-            ${inCart ? `✓${inCartQty}` : '+'}
-          </button>
-        </div>
-        <div class="addon-info">
-          <div class="addon-name-row">
-            ${isEcommerce ? '' : `<img src="${addon.isVeg ? 'assets/65d78.svg' : 'assets/97d54.svg'}" alt="${addon.isVeg ? 'Hardware' : 'Standard'}" class="addon-diet-icon">`}
-            <span class="addon-name" title="${addon.name}">${addon.name}</span>
-          </div>
-          <span class="addon-price">${addon.price.toFixed(2)}</span>
-        </div>
-      `;
-
-      card.addEventListener('click', (e) => {
-        e.stopPropagation();
-        handleAddonToCart(addon.id);
-      });
-
-      checkoutAddonsTrack.appendChild(card);
-    });
-
-    if (checkoutAddonsTabs) {
-      checkoutAddonsTabs.querySelectorAll('.addons-tab-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-category') === category);
-      });
-    }
-  }
-
-  function handleAddonToCart(addonId) {
-    let addon = null;
-    const addonsSource = getActiveCheckoutAddons();
-    for (const list of Object.values(addonsSource)) {
-      addon = list.find(a => a.id === addonId);
-      if (addon) break;
-    }
-    if (!addon) return;
-
-    const isEcommerce = isEcommercePage();
-    const defaultTag = isEcommerce ? 'Standard Pre-flashed' : 'Mild';
-
-    if (!state.cart[addon.id]) {
-      state.cart[addon.id] = {
-        dishId: addon.id,
-        id: addon.id,
-        name: addon.name,
-        price: addon.price,
-        quantity: 1,
-        img: addon.img,
-        isVeg: addon.isVeg,
-        spices: { [defaultTag]: 1 },
-        spiceHistory: [defaultTag],
-        extras: [],
-        notes: ''
-      };
-    } else {
-      state.cart[addon.id].quantity += 1;
-      if (state.cart[addon.id].spices) {
-        state.cart[addon.id].spices[defaultTag] = (state.cart[addon.id].spices[defaultTag] || 0) + 1;
-      }
-    }
-
-    updateCartUI();
-    renderCheckoutAddons(currentAddonsTab);
-  }
-
-  if (checkoutAddonsTabs) {
-    checkoutAddonsTabs.querySelectorAll('.addons-tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const cat = btn.getAttribute('data-category');
-        renderCheckoutAddons(cat);
-      });
-    });
-  }
-
   function updateCheckoutSummary() {
     const totals = calculateTotals();
-    renderCheckoutAddons(currentAddonsTab);
 
     // 1. Populate checkout items list
     if (checkoutItemsList) {
@@ -2747,13 +2113,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 3. Checkout coupon / promo code row
     if (checkoutCouponRow) {
-      const offersSparkleHtml = isEcommercePage()
-        ? ''
-        : '<img src="assets/04772.svg" alt="" class="offers-sparkle-icon">';
       const checkoutOffersTriggerHtml = `
           <div class="cart-offers-trigger-row" style="margin-top: 10px;">
             <button type="button" class="view-offers-btn" id="checkout-view-offers-btn">
-              ${offersSparkleHtml}
               <span>View all offers</span>
               <img src="assets/87d82.svg" alt="" class="offers-arrow-icon">
             </button>
@@ -2807,7 +2169,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      // Wire "View all offers" button in checkout to open the offers modal
       const checkoutViewOffersBtn = $('checkout-view-offers-btn');
       if (checkoutViewOffersBtn) {
         checkoutViewOffersBtn.addEventListener('click', openOffersModal);
@@ -2818,124 +2179,68 @@ document.addEventListener('DOMContentLoaded', () => {
     if (checkoutSubtotal) checkoutSubtotal.textContent = `$${totals.subtotal.toFixed(2)}`;
 
     if (checkoutDiscountRow) {
-      if (isEcommercePage()) {
-        checkoutDiscountRow.style.display = 'flex';
-        if (checkoutDiscountLabel) checkoutDiscountLabel.textContent = totals.discount > 0 ? totals.discountLabel : 'Offer discount';
-        if (checkoutDiscount) checkoutDiscount.textContent = totals.discount > 0 ? `−$${totals.discount.toFixed(2)}` : '$0.00';
-      } else if (totals.discount > 0) {
-        checkoutDiscountRow.style.display = 'flex';
-        if (checkoutDiscountLabel) checkoutDiscountLabel.textContent = totals.discountLabel;
-        if (checkoutDiscount) checkoutDiscount.textContent = `-$${totals.discount.toFixed(2)}`;
-      } else {
-        checkoutDiscountRow.style.display = 'none';
-      }
+      checkoutDiscountRow.style.display = 'flex';
+      if (checkoutDiscountLabel) checkoutDiscountLabel.textContent = totals.discount > 0 ? totals.discountLabel : 'Offer discount';
+      if (checkoutDiscount) checkoutDiscount.textContent = totals.discount > 0 ? `−$${totals.discount.toFixed(2)}` : '$0.00';
     }
 
     if (checkoutTax) checkoutTax.textContent = `$${totals.tax.toFixed(2)}`;
 
-    const isDelivery = state.fulfillment === 'delivery';
     const checkoutAdditionalLabel = $('checkout-additional-label');
-    if (checkoutAdditionalLabel && isEcommercePage()) {
-      checkoutAdditionalLabel.textContent = 'Delivery fee';
-    }
+    if (checkoutAdditionalLabel) checkoutAdditionalLabel.textContent = 'Delivery fee';
     if (checkoutAdditionalCharges) {
-      if (isDelivery) {
-        if (isEcommercePage()) {
-          if (totals.isFreeDelivery) {
-            checkoutAdditionalCharges.innerHTML = '<span style="text-decoration:line-through;color:var(--text-tertiary);margin-right:6px;">$3.99</span><span style="color:var(--success-text);font-weight:600;">FREE</span>';
-          } else {
-            checkoutAdditionalCharges.textContent = `$${totals.deliveryFee.toFixed(2)}`;
-          }
-        } else {
-          checkoutAdditionalCharges.textContent = totals.isFreeDelivery ? 'Free' : `$${totals.deliveryFee.toFixed(2)}`;
-        }
+      if (totals.isFreeDelivery) {
+        checkoutAdditionalCharges.innerHTML = '<span style="text-decoration:line-through;color:var(--text-tertiary);margin-right:6px;">$3.99</span><span style="color:var(--success-text);font-weight:600;">FREE</span>';
       } else {
-        checkoutAdditionalCharges.textContent = 'Free';
+        checkoutAdditionalCharges.textContent = `$${totals.deliveryFee.toFixed(2)}`;
       }
     }
 
-    // Grand total matching exact formula: subtotal - discount + tax + (deliveryFee if delivery)
-    const finalTotal = Math.max(0, totals.subtotal - totals.discount + totals.tax + (isDelivery ? totals.deliveryFee : 0));
+    const finalTotal = Math.max(0, totals.subtotal - totals.discount + totals.tax + totals.deliveryFee);
     if (checkoutGrandTotal) checkoutGrandTotal.textContent = `$${finalTotal.toFixed(2)}`;
     if (placeOrderBtnTotal) placeOrderBtnTotal.textContent = `$${finalTotal.toFixed(2)}`;
 
-    // 5. Dynamic fulfillment tabs, subtitles & Card 2 tiles
+    // 5. Dynamic delivery subtitles & Card 2 tiles
     const isScheduled = state.timingType === 'scheduled';
-    let timingTitle = isScheduled
+    const timingTitle = isScheduled
       ? `${state.selectedDay ? state.selectedFullDate : 'Thursday 11 Sep'}, ${state.selectedTimeSlot || '7:30 PM'}`
-      : (isEcommercePage() ? 'Express Shipping' : 'Today, ASAP');
-    let timingDesc = isScheduled
-      ? `${isDelivery ? 'Estimated arrival' : 'Collect between'} ${state.selectedTimeSlot || '7:30 PM'} and ${getWindowEndSlot(state.selectedTimeSlot || '7:30 PM')}`
-      : (isEcommercePage()
-        ? (isDelivery ? 'Dispatched in 1–2 Business Days' : 'Ready in 2–4 Business Days · Air Freight')
-        : (isDelivery ? 'Arrives in 40–55 min (around 7:15 PM)' : 'Ready in 20–30 min (around 6:45 PM)'));
+      : 'Express Shipping';
+    const timingDesc = isScheduled
+      ? `Estimated arrival ${state.selectedTimeSlot || '7:30 PM'} and ${getWindowEndSlot(state.selectedTimeSlot || '7:30 PM')}`
+      : 'Dispatched in 1–2 Business Days';
 
-    // Update Pickup / Delivery tabs directly on checkout page
-    if (checkoutTabPickup && checkoutTabDelivery) {
-      if (isDelivery) {
-        checkoutTabDelivery.classList.add('active');
-        checkoutTabPickup.classList.remove('active');
-        if (checkoutDeliveryNotesGroup) checkoutDeliveryNotesGroup.style.display = 'flex';
-      } else {
-        checkoutTabPickup.classList.add('active');
-        checkoutTabDelivery.classList.remove('active');
-        if (checkoutDeliveryNotesGroup) checkoutDeliveryNotesGroup.style.display = 'none';
-      }
-    } else if (checkoutTabDelivery) {
+    if (checkoutTabDelivery) {
       checkoutTabDelivery.classList.add('active');
-      if (checkoutDeliveryNotesGroup) checkoutDeliveryNotesGroup.style.display = isDelivery ? 'flex' : 'none';
+      if (checkoutDeliveryNotesGroup) checkoutDeliveryNotesGroup.style.display = 'flex';
     }
 
-    if (isDelivery) {
-      if (checkoutMethodSubtitle) {
-        checkoutMethodSubtitle.textContent = isEcommercePage() && !state.deliveryStreet
-          ? 'Delivery · Dispatched in 1–2 Business Days'
-          : `Delivery to ${state.deliveryStreet || 'Naperville'} · ${timingTitle}`;
-      }
-      if (checkoutMethodCardTitle) checkoutMethodCardTitle.textContent = 'Delivery & time';
-      if (checkoutMethodCardSub) checkoutMethodCardSub.textContent = 'Deliver to your address without losing your cart';
-      if (checkoutTileModeTitle) checkoutTileModeTitle.textContent = 'Delivery address';
-      if (checkoutTileModeDesc) {
-        checkoutTileModeDesc.textContent = state.deliveryStreet
-          ? [state.deliveryStreet, state.deliveryApt, state.deliveryCity].filter(Boolean).join(', ')
-          : 'Tap to add delivery address';
-      }
-      if (checkoutChangeModeBtn) checkoutChangeModeBtn.textContent = state.deliveryStreet ? 'Change' : 'Add';
-      if (checkoutMethodIconWrap) {
-        checkoutMethodIconWrap.innerHTML = `
-          <svg class="checkout-tile-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"></path>
-            <circle cx="12" cy="9" r="2.5"></circle>
-          </svg>
-        `;
-      }
-      if (placeOrderBtnLabel) placeOrderBtnLabel.textContent = 'Place delivery order';
-    } else {
-      const pickupLabel = getPickupLabel();
-      const pickupLocText = isEcommercePage() ? 'Logistics Terminal 4' : 'Marigold Street';
-      if (checkoutMethodSubtitle) {
-        checkoutMethodSubtitle.textContent = `${pickupLabel} from ${pickupLocText} · ${timingTitle}`;
-      }
-      if (checkoutMethodCardTitle) checkoutMethodCardTitle.textContent = `${pickupLabel} & time`;
-      if (checkoutMethodCardSub) checkoutMethodCardSub.textContent = isEcommercePage() ? 'Collect at the terminal dispatch' : 'Collect at the restaurant counter';
-      if (checkoutTileModeTitle) checkoutTileModeTitle.textContent = `${pickupLabel} location`;
-      if (checkoutTileModeDesc) checkoutTileModeDesc.textContent = isEcommercePage() ? '6425 US-150, Edwards, IL' : '412 Marigold Street, Naperville';
-      if (checkoutChangeModeBtn) checkoutChangeModeBtn.textContent = 'Change';
-      if (checkoutMethodIconWrap) {
-        checkoutMethodIconWrap.innerHTML = `
-          <svg class="checkout-tile-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-            <polyline points="9 22 9 12 15 12 15 22"></polyline>
-          </svg>
-        `;
-      }
-      if (placeOrderBtnLabel) placeOrderBtnLabel.textContent = `Place ${pickupLabel.toLowerCase()} order`;
+    if (checkoutMethodSubtitle) {
+      checkoutMethodSubtitle.textContent = !state.deliveryStreet
+        ? 'Delivery · Dispatched in 1–2 Business Days'
+        : `Delivery to ${state.deliveryStreet} · ${timingTitle}`;
     }
+    if (checkoutMethodCardTitle) checkoutMethodCardTitle.textContent = 'Delivery & time';
+    if (checkoutMethodCardSub) checkoutMethodCardSub.textContent = 'Deliver to your address without losing your cart';
+    if (checkoutTileModeTitle) checkoutTileModeTitle.textContent = 'Delivery address';
+    if (checkoutTileModeDesc) {
+      checkoutTileModeDesc.textContent = state.deliveryStreet
+        ? [state.deliveryStreet, state.deliveryApt, state.deliveryCity].filter(Boolean).join(', ')
+        : 'Tap to add delivery address';
+    }
+    if (checkoutChangeModeBtn) checkoutChangeModeBtn.textContent = state.deliveryStreet ? 'Change' : 'Add';
+    if (checkoutMethodIconWrap) {
+      checkoutMethodIconWrap.innerHTML = `
+        <svg class="checkout-tile-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"></path>
+          <circle cx="12" cy="9" r="2.5"></circle>
+        </svg>
+      `;
+    }
+    if (placeOrderBtnLabel) placeOrderBtnLabel.textContent = 'Place delivery order';
 
     if (checkoutTileTimeTitle) checkoutTileTimeTitle.textContent = timingTitle;
     if (checkoutTileTimeDesc) checkoutTileTimeDesc.textContent = timingDesc;
 
-    // Enable / disable checkout CTA buttons based on cart items
     const hasItems = totals.itemCount > 0;
     if (placeOrderBtn) {
       placeOrderBtn.disabled = !hasItems;
@@ -2951,19 +2256,6 @@ document.addEventListener('DOMContentLoaded', () => {
       step2ContinueBtn.disabled = !hasItems;
       step2ContinueBtn.classList.toggle('disabled', !hasItems);
     }
-  }
-
-  // Pickup and Delivery direct tabs in checkout page
-  if (checkoutTabPickup && checkoutTabDelivery) {
-    checkoutTabPickup.addEventListener('click', () => {
-      setFulfillment('pickup');
-    });
-    checkoutTabDelivery.addEventListener('click', () => {
-      setFulfillment('delivery');
-      if (!state.deliveryStreet) {
-        openAddressEditModal();
-      }
-    });
   }
 
   // Payment Method Selection Toggle
@@ -3096,22 +2388,10 @@ document.addEventListener('DOMContentLoaded', () => {
     checkoutSummaryEditBtn.addEventListener('click', closeCheckoutView);
   }
 
-  // Change method / timing buttons in Card 2
+  // Change delivery address button in Card 2
   const checkoutFulfillmentTile = $('checkout-fulfillment-tile');
-  const checkoutTimingTile = $('checkout-timing-tile');
-
   if (checkoutFulfillmentTile) {
-    checkoutFulfillmentTile.addEventListener('click', () => {
-      if (state.fulfillment === 'delivery') {
-        openAddressEditModal();
-      } else {
-        openOrderMethodModal();
-      }
-    });
-  }
-
-  if (checkoutTimingTile && !isEcommercePage()) {
-    checkoutTimingTile.addEventListener('click', openSchedulePickupModal);
+    checkoutFulfillmentTile.addEventListener('click', () => openAddressEditModal());
   }
 
   function proceedToCheckout() {
@@ -3216,18 +2496,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 2. Update Step 2 Summary card details
-    const isDelivery = state.fulfillment === 'delivery';
-    const pickupLabel = getPickupLabel();
-    const methodLabel = isDelivery ? 'Delivery' : pickupLabel;
     const timingText = state.timingType === 'scheduled'
       ? `${state.selectedDay} ${state.selectedDate} ${state.selectedMonth}, ${state.selectedTimeSlot}`
-      : (isEcommercePage() ? '1–2 Business Days' : 'Today, ASAP');
-    const addressText = isDelivery
-      ? (state.deliveryStreet ? `${state.deliveryStreet}, ${state.deliveryCity || 'Naperville'}` : 'Delivery address')
-      : (isEcommercePage() ? 'Logistics Terminal 4' : '412 Marigold Street');
+      : '1–2 Business Days';
+    const addressText = state.deliveryStreet ? `${state.deliveryStreet}, ${state.deliveryCity || 'Naperville'}` : 'Delivery address';
 
-    if (step2Title) step2Title.textContent = `2. ${methodLabel} & time`;
-    if (step2Desc) step2Desc.textContent = `${methodLabel} · ${addressText} · ${timingText}`;
+    if (step2Title) step2Title.textContent = '2. Delivery & time';
+    if (step2Desc) step2Desc.textContent = `Delivery · ${addressText} · ${timingText}`;
 
     // 3. Show/Hide Cards and Summaries
     setDisplay(step1Summary, stepNumber > 1 ? 'flex' : 'none');
@@ -3312,37 +2587,34 @@ document.addEventListener('DOMContentLoaded', () => {
   // Place Order CTA
   placeOrderBtn.addEventListener('click', () => {
     const totals = calculateTotals();
-    if (totals.itemCount === 0) {
-      return;
-    }
+    if (totals.itemCount === 0) return;
 
-    if (state.fulfillment === 'delivery' && !state.deliveryStreet) {
+    if (!state.deliveryStreet) {
       openAddressEditModal();
       return;
     }
 
-    showPreloader('Securing order with kitchen...', 550);
+    showPreloader('Confirming order...', 550);
     setTimeout(() => {
       checkoutView.classList.remove('active');
       checkoutView.setAttribute('aria-hidden', 'true');
 
-      // Show order confirmed
       const randomOrderNum = Math.floor(10000 + Math.random() * 90000);
       const orderCode = `#SS-${randomOrderNum}`;
       const codeEl = document.querySelector('.confirmed-order-code');
       if (codeEl) codeEl.textContent = orderCode;
 
-      const isDelivery = state.fulfillment === 'delivery';
-      const pickupLabel = getPickupLabel();
-      const readyString = state.timingType === 'scheduled' ? `${state.selectedDay} ${state.selectedDate} ${state.selectedMonth}, ${state.selectedTimeSlot}` : (isEcommercePage() ? '1–2 Business Days (Express Shipping)' : (isDelivery ? 'Today, 7:20 PM' : 'Today, 6:45 PM'));
-      const readyHtml = `Estimated ${isDelivery ? 'delivery' : pickupLabel.toLowerCase()} time: <strong>${readyString}</strong>`;
+      const readyString = state.timingType === 'scheduled'
+        ? `${state.selectedDay} ${state.selectedDate} ${state.selectedMonth}, ${state.selectedTimeSlot}`
+        : '1–2 Business Days (Express Shipping)';
+      const readyHtml = `Estimated delivery time: <strong>${readyString}</strong>`;
       confirmedEstimatedReady.innerHTML = readyHtml;
 
       let destText = '';
       const destDiv = $('confirmed-dest-text');
       if (destDiv) {
         const stateSuffix = (state.deliveryCity === 'Naperville' || state.deliveryState === 'IL') ? ', IL' : (state.deliveryState ? `, ${state.deliveryState}` : '');
-        destText = isDelivery ? `Delivering to ${state.deliveryStreet}, ${state.deliveryApt}, ${state.deliveryCity}${stateSuffix} ${state.deliveryZip}` : (isEcommercePage() ? `Collect from ${state.pickupStore}` : `Pick up from ${state.pickupStore}`);
+        destText = `Delivering to ${state.deliveryStreet}, ${state.deliveryApt}, ${state.deliveryCity}${stateSuffix} ${state.deliveryZip}`;
         destDiv.textContent = destText;
       }
 
@@ -3475,7 +2747,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.style.overflow = '';
         sessionStorage.setItem('saffron_active_view', 'menu');
 
-        // If category hash on menu page, scroll to it, then clean URL to keep strictly /index.html
+        // If category hash present, scroll to it, then clean URL
         if (hash && hash !== '#' && hash !== '#menu') {
           const targetId = hash.replace('#', '');
           const targetElement = $(targetId);
@@ -3501,26 +2773,16 @@ document.addEventListener('DOMContentLoaded', () => {
   // Clear Cart Button
   // =========================================================================
   cartClearBtn.addEventListener('click', () => {
-    const isEcommerce = isEcommercePage();
     const hasCartItems = Object.keys(state.cart).length > 0;
     const hasDeliveryAddress = Boolean(
       state.deliveryStreet || state.deliveryCity || state.deliveryZip || state.deliveryApt || state.deliveryInstructions
     );
 
-    if (isEcommerce) {
-      if (!hasCartItems && !hasDeliveryAddress && !state.appliedCoupon) return;
-      state.cart = {};
-      state.appliedCoupon = null;
-      if (couponCodeInput) couponCodeInput.value = '';
-      clearDeliveryAddressFields();
-      return;
-    }
-
-    if (!hasCartItems) return;
+    if (!hasCartItems && !hasDeliveryAddress && !state.appliedCoupon) return;
     state.cart = {};
     state.appliedCoupon = null;
     if (couponCodeInput) couponCodeInput.value = '';
-    updateCartUI();
+    clearDeliveryAddressFields();
   });
 
   // Sticky Cart Button Scroll
@@ -3532,7 +2794,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Category Rail Navigation & Native Smooth Scroll
   // =========================================================================
   const categoryNavItems = document.querySelectorAll('.category-nav-item');
-  const sections = document.querySelectorAll('section.menu-section:not(#search-results-section), section.promotions-section');
+  const sections = document.querySelectorAll('section.menu-section:not(#search-results-section)');
 
   let isManualNavClick = false;
   let manualNavClickTimeout = null;
@@ -3581,7 +2843,6 @@ document.addEventListener('DOMContentLoaded', () => {
       let current = '';
 
       if (isAtBottom) {
-        // Scrolled to bottom: pick the lowest section currently visible
         for (let i = sections.length - 1; i >= 0; i--) {
           const rect = sections[i].getBoundingClientRect();
           if (rect.top < viewportHeight - 60 && rect.bottom > 40) {
@@ -3590,7 +2851,6 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
       } else {
-        // Normal scroll: check which section covers the reading offset line (~140px)
         sections.forEach(section => {
           const rect = section.getBoundingClientRect();
           if (rect.top <= 160 && rect.bottom >= 100) {
@@ -3598,7 +2858,6 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
 
-        // Fallback: find the section closest to top offset
         if (!current) {
           let closestDist = Infinity;
           sections.forEach(section => {
@@ -3620,25 +2879,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { passive: true });
 
   // =========================================================================
-  // Vegetarian-Only Filter
-  // =========================================================================
-  if (vegFilterBtn) {
-    vegFilterBtn.addEventListener('click', () => {
-      state.isVegOnly = !state.isVegOnly;
-      vegFilterBtn.classList.toggle('active', state.isVegOnly);
-      vegFilterBtn.setAttribute('aria-pressed', state.isVegOnly ? 'true' : 'false');
-
-      const filterStockEl = $('filter-stock');
-      if (filterStockEl) {
-        filterStockEl.value = state.isVegOnly ? 'in-stock' : 'all';
-        filterStockEl.dispatchEvent(new Event('change'));
-        return;
-      }
-      applyFilters();
-    });
-  }
-
-  // =========================================================================
   // Search Filter & Results On Top Logic
   // =========================================================================
   function clearSearch() {
@@ -3657,103 +2897,58 @@ document.addEventListener('DOMContentLoaded', () => {
     const isSearching = state.searchQuery.length > 0;
     const query = state.searchQuery.toLowerCase();
 
-    // Toggle clear '✕' button in search box
     if (searchInputClearBtn) {
       searchInputClearBtn.style.display = isSearching ? 'flex' : 'none';
     }
 
-    const offersSection = $('section-offers');
     const standardSections = document.querySelectorAll('.menu-content > .menu-section:not(#search-results-section)');
 
     if (!isSearching) {
-      // 1. Not searching: Hide search results view & restore standard menu
       if (searchResultsSection) searchResultsSection.style.display = 'none';
       if (searchResultsList) searchResultsList.innerHTML = '';
       if (searchEmptyState) searchEmptyState.style.display = 'none';
 
-      if (isEcommercePage() && typeof reapplyCatalogFilters === 'function') {
+      if (typeof reapplyCatalogFilters === 'function') {
         reapplyCatalogFilters();
         return;
       }
 
-      if (offersSection) offersSection.style.display = '';
-      standardSections.forEach(section => {
-        section.style.display = '';
-      });
-
-      // Filter dishes in standard sections based on vegetarian toggle
-      const dishRows = document.querySelectorAll('.menu-content > .menu-section:not(#search-results-section) .menu-item-row');
-      dishRows.forEach(row => {
-        const isVeg = row.getAttribute('data-is-veg') === 'true';
-        row.style.display = (state.isVegOnly && !isVeg) ? 'none' : 'flex';
-      });
-
+      standardSections.forEach(section => { section.style.display = ''; });
       return;
     }
 
-    // 2. Search is ACTIVE:
-    // Hide standard sections so matched products appear immediately at the very top!
-    if (offersSection) offersSection.style.display = 'none';
-    standardSections.forEach(section => {
-      section.style.display = 'none';
-    });
+    standardSections.forEach(section => { section.style.display = 'none'; });
 
-    // Find all matching items/products across the menu
     const originalDishes = document.querySelectorAll('.menu-content > .menu-section:not(#search-results-section) .menu-item-row');
     const matchedDishes = [];
-    let hiddenByVegCount = 0;
-    const isEcommerce = isEcommercePage();
     const normalizedQuery = query.replace(/\s+/g, ' ').trim();
     const queryTokens = normalizedQuery.split(' ').filter(Boolean);
 
     originalDishes.forEach(row => {
-      const isVeg = row.getAttribute('data-is-veg') === 'true';
-      let textMatches = false;
+      const parentSec = row.closest('.menu-section');
+      const sectionTitle = parentSec ? (parentSec.querySelector('.section-title')?.textContent || '') : '';
+      const itemContentText = row.querySelector('.item-content')?.textContent || '';
+      const rawCompat = row.getAttribute('data-compatible') || '';
+      const rawName = row.getAttribute('data-name') || '';
+      const rawPrice = row.getAttribute('data-price') || '';
+      const searchable = `${rawName} ${itemContentText} ${rawCompat} ${sectionTitle} ${rawPrice}`
+        .replace(/\s+/g, ' ')
+        .toLowerCase();
 
-      if (isEcommerce) {
-        const parentSec = row.closest('.menu-section');
-        const sectionTitle = parentSec ? (parentSec.querySelector('.section-title')?.textContent || '') : '';
-        const itemContentText = row.querySelector('.item-content')?.textContent || '';
-        const rawCompat = row.getAttribute('data-compatible') || '';
-        const rawName = row.getAttribute('data-name') || '';
-        const rawPrice = row.getAttribute('data-price') || '';
-        const searchable = `${rawName} ${itemContentText} ${rawCompat} ${sectionTitle} ${rawPrice}`
-          .replace(/\s+/g, ' ')
-          .toLowerCase();
+      const textMatches = searchable.includes(normalizedQuery) ||
+        (queryTokens.length > 1 && queryTokens.every(tok => searchable.includes(tok)));
 
-        textMatches = searchable.includes(normalizedQuery) ||
-          (queryTokens.length > 1 && queryTokens.every(tok => searchable.includes(tok)));
-      } else {
-        const name = (row.getAttribute('data-name') || '').toLowerCase();
-        const desc = (row.querySelector('.item-desc')?.textContent || '').toLowerCase();
-        const tag = (row.querySelector('.dish-tag')?.textContent || '').toLowerCase();
-        textMatches = name.includes(normalizedQuery) || desc.includes(normalizedQuery) || tag.includes(normalizedQuery);
-      }
-
-      if (textMatches) {
-        if (!isEcommerce && state.isVegOnly && !isVeg) {
-          hiddenByVegCount++;
-        } else {
-          matchedDishes.push(row);
-        }
-      }
+      if (textMatches) matchedDishes.push(row);
     });
 
-    // Show the search results section on top
     searchResultsSection.style.display = 'block';
 
-    const itemNoun = isEcommerce ? 'product' : 'dish';
-    const itemNounPlural = isEcommerce ? 'products' : 'dishes';
-    const headingNoun = isEcommerce ? 'Products' : 'Dishes';
-
     if (matchedDishes.length > 0) {
-      // Products found: display them on top with active controls
-      searchResultsTitle.textContent = `${headingNoun} matching "${state.searchQuery}"`;
-      searchResultsCount.textContent = `${matchedDishes.length} ${matchedDishes.length === 1 ? itemNoun : itemNounPlural} found`;
+      searchResultsTitle.textContent = `Products matching "${state.searchQuery}"`;
+      searchResultsCount.textContent = `${matchedDishes.length} ${matchedDishes.length === 1 ? 'product' : 'products'} found`;
       searchResultsList.style.display = 'flex';
       searchEmptyState.style.display = 'none';
 
-      // Clear and clone matched dishes into search results container
       searchResultsList.innerHTML = '';
       matchedDishes.forEach(dish => {
         const clone = dish.cloneNode(true);
@@ -3761,23 +2956,16 @@ document.addEventListener('DOMContentLoaded', () => {
         searchResultsList.appendChild(clone);
       });
 
-      // Sync Add / Stepper controls for the cloned search items
       updateMenuControls();
     } else {
-      // Product is NOT listed: show "We don't have that item" empty state
       searchResultsTitle.textContent = `Search results for "${state.searchQuery}"`;
-      searchResultsCount.textContent = `0 ${itemNounPlural} found`;
+      searchResultsCount.textContent = '0 products found';
       searchResultsList.style.display = 'none';
       searchResultsList.innerHTML = '';
       searchEmptyState.style.display = 'flex';
 
       emptyQueryText.textContent = state.searchQuery;
-
-      if (!isEcommerce && state.isVegOnly && hiddenByVegCount > 0) {
-        emptyVegNotice.style.display = 'flex';
-      } else {
-        emptyVegNotice.style.display = 'none';
-      }
+      if (emptyVegNotice) emptyVegNotice.style.display = 'none';
     }
   }
 
@@ -3788,18 +2976,7 @@ document.addEventListener('DOMContentLoaded', () => {
     menuSearchInput.focus();
   });
   if (emptyFullMenuBtn) emptyFullMenuBtn.addEventListener('click', clearSearch);
-
-  // Reset veg filter from empty state notice
-  if (emptyVegResetBtn) {
-    emptyVegResetBtn.addEventListener('click', () => {
-      state.isVegOnly = false;
-      if (vegFilterBtn) {
-        vegFilterBtn.classList.remove('active');
-        vegFilterBtn.setAttribute('aria-pressed', 'false');
-      }
-      applyFilters();
-    });
-  }
+  if (emptyVegResetBtn) emptyVegResetBtn.addEventListener('click', applyFilters);
 
   // Suggestion chips click handler
   document.querySelectorAll('.suggestion-chip').forEach(chip => {
@@ -3810,25 +2987,6 @@ document.addEventListener('DOMContentLoaded', () => {
       applyFilters();
       menuSearchInput.focus();
     });
-  });
-
-  // Promotional Carousel Controls & Card Links
-  if (promoNextBtn && offersTrack) {
-    promoNextBtn.addEventListener('click', () => {
-      offersTrack.scrollBy({ left: 320, behavior: 'smooth' });
-    });
-  }
-
-  if (promoPrevBtn && offersTrack) {
-    promoPrevBtn.addEventListener('click', () => {
-      offersTrack.scrollBy({ left: -320, behavior: 'smooth' });
-    });
-  }
-
-  const promoTargets = ['section-biryani', 'section-family', 'section-combos', 'section-most-ordered', 'section-appetizers', 'section-curries'];
-
-  document.querySelectorAll('.promo-card').forEach((card, idx) => {
-    card.addEventListener('click', () => scrollToSectionLocked(card.getAttribute('data-target') || promoTargets[idx]));
   });
 
   // Coupon Code & Offers Event Listeners
@@ -3871,7 +3029,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // =========================================================================
   // Catalog Filters: Sort Order, Categories, Compatible, Stock Status
-  // (Active on E-Commerce page; Home page is completely untouched)
   // =========================================================================
   let reapplyCatalogFilters = null;
 
@@ -3883,7 +3040,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const filterResetBtn = $('filter-reset-btn');
     const filterResultsCount = $('filter-results-count');
 
-    // If these dropdowns are not on the page (e.g. index.html), exit immediately
     if (!filterSort || !filterCategory || !filterCompatible || !filterStock) {
       return;
     }
@@ -3892,7 +3048,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const dishRows = document.querySelectorAll('.menu-content > .menu-section:not(#search-results-section) .menu-item-row');
     const sections = document.querySelectorAll('.menu-content > .menu-section:not(#search-results-section)');
-    const offersSection = $('section-offers');
 
     // Dynamically sync total category & product counts from actual DOM elements
     const summaryCountEl = document.querySelector('.menu-summary-count');
@@ -3998,24 +3153,6 @@ document.addEventListener('DOMContentLoaded', () => {
           itemsArr.forEach(item => dishList.appendChild(item));
         }
       });
-
-      // Offers section visibility
-      if (offersSection) {
-        offersSection.style.display = '';
-      }
-
-      // Sync "In stock only" toggle button active state
-      if (vegFilterBtn) {
-        if (stockVal === 'in-stock') {
-          vegFilterBtn.classList.add('active');
-          vegFilterBtn.setAttribute('aria-pressed', 'true');
-          state.isVegOnly = true;
-        } else {
-          vegFilterBtn.classList.remove('active');
-          vegFilterBtn.setAttribute('aria-pressed', 'false');
-          state.isVegOnly = false;
-        }
-      }
 
       // Update count badge
       if (filterResultsCount) {
@@ -4840,14 +3977,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const order = (extras.orders || []).find(o => o.id === orderId);
     if (!order || !Array.isArray(order.items)) return;
 
-    const isEcommerce = isEcommercePage();
     order.items.forEach(it => {
       const id = it.id;
       const qty = Math.max(1, Number(it.quantity) || 1);
       const rowEl = document.querySelector(`.menu-item-row[data-id="${id}"]`);
       const img = it.img || (rowEl && rowEl.getAttribute('data-img')) || '';
-      const isVeg = typeof it.isVeg === 'boolean' ? it.isVeg : (rowEl ? rowEl.getAttribute('data-is-veg') === 'true' : true);
-      const chosenSpice = isEcommerce ? '' : (it.spice || 'Medium');
 
       if (!state.cart[id]) {
         state.cart[id] = {
@@ -4856,22 +3990,10 @@ document.addEventListener('DOMContentLoaded', () => {
           name: it.name,
           price: Number(it.price) || 0,
           quantity: qty,
-          img,
-          isVeg,
-          spices: chosenSpice ? { [chosenSpice]: qty } : {},
-          spiceHistory: chosenSpice ? Array(qty).fill(chosenSpice) : [],
-          extras: [],
-          notes: ''
+          img
         };
       } else {
-        const cur = state.cart[id];
-        cur.quantity += qty;
-        if (chosenSpice) {
-          cur.spices = cur.spices || {};
-          cur.spices[chosenSpice] = (cur.spices[chosenSpice] || 0) + qty;
-          cur.spiceHistory = cur.spiceHistory || [];
-          for (let i = 0; i < qty; i++) cur.spiceHistory.push(chosenSpice);
-        }
+        state.cart[id].quantity += qty;
       }
     });
 
