@@ -69,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function loadCartFromStorage() {
     try {
-      const saved = readSafeStorage('local', 'saffron_smoke_cart');
+      const saved = readSafeStorage('local', 'pringle_ecommerce_cart');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && typeof parsed === 'object') {
@@ -103,9 +103,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function saveCartToStorage() {
     if (state && state.cart && Object.keys(state.cart).length > 0) {
-      writeSafeStorage('local', 'saffron_smoke_cart', JSON.stringify(state.cart));
+      writeSafeStorage('local', 'pringle_ecommerce_cart', JSON.stringify(state.cart));
     } else {
-      removeSafeStorage('local', 'saffron_smoke_cart');
+      removeSafeStorage('local', 'pringle_ecommerce_cart');
     }
   }
 
@@ -114,7 +114,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   function loadUserFromStorage() {
     try {
-      const saved = readSafeStorage('local', 'saffron_auth_user');
+      const saved = readSafeStorage('local', 'ecommerc_auth_user');
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed && parsed.isLoggedIn) return parsed;
@@ -132,9 +132,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function saveUserToStorage() {
     if (state.user && state.user.isLoggedIn) {
-      writeSafeStorage('local', 'saffron_auth_user', JSON.stringify(state.user));
+      writeSafeStorage('local', 'ecommerc_auth_user', JSON.stringify(state.user));
     } else {
-      removeSafeStorage('local', 'saffron_auth_user');
+      removeSafeStorage('local', 'ecommerc_auth_user');
     }
   }
 
@@ -277,7 +277,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   const setModalOpen = (el, open, manageScroll = true) => {
     if (!el) return;
-    el.classList.toggle('active', open);
+    el.classList.toggle('pringle-active', open);
     el.setAttribute('aria-hidden', open ? 'false' : 'true');
     if (!manageScroll) return;
     if (open) {
@@ -286,8 +286,8 @@ document.addEventListener('DOMContentLoaded', () => {
       const hasActive = [
         itemDetailModalScrim, imageLightboxScrim, orderMethodModalScrim,
         schedulePickupModalScrim, offersModalScrim, authModalScrim,
-        $('mobile-filters-modal-scrim'), checkoutView, orderConfirmedView
-      ].some(m => m && m.classList.contains('active'));
+        $('pringle-mobile-filters-modal-scrim'), checkoutView, orderConfirmedView
+      ].some(m => m && m.classList.contains('pringle-active'));
       document.body.style.overflow = hasActive ? 'hidden' : '';
     }
   };
@@ -297,160 +297,160 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // Main Cart Panel
-  const cartItemsContainer = $('cart-items-container');
-  const cartTotalBadge = $('cart-total-badge');
-  const stickyCartCount = $('sticky-cart-count');
-  const stickyCartTotal = $('sticky-cart-total');
-  const summarySubtotal = $('summary-subtotal');
-  const summaryDiscount = $('summary-discount');
-  const summaryDiscountLabel = $('summary-discount-label');
-  const summaryTax = $('summary-tax');
-  const summaryTotal = $('summary-total');
-  const checkoutBtnTotal = $('checkout-btn-total');
-  const cartClearBtn = $('cart-clear-btn');
-  const checkoutCtaBtn = $('checkout-cta-btn');
-  const cartDisclaimer = $('cart-disclaimer');
+  const cartItemsContainer = $('pringle-cart-items-container');
+  const cartTotalBadge = $('pringle-cart-total-badge');
+  const stickyCartCount = $('pringle-sticky-cart-count');
+  const stickyCartTotal = $('pringle-sticky-cart-total');
+  const summarySubtotal = $('pringle-summary-subtotal');
+  const summaryDiscount = $('pringle-summary-discount');
+  const summaryDiscountLabel = $('pringle-summary-discount-label');
+  const summaryTax = $('pringle-summary-tax');
+  const summaryTotal = $('pringle-summary-total');
+  const checkoutBtnTotal = $('pringle-checkout-btn-total');
+  const cartClearBtn = $('pringle-cart-clear-btn');
+  const checkoutCtaBtn = $('pringle-checkout-cta-btn');
+  const cartDisclaimer = $('pringle-cart-disclaimer');
 
   // Coupon Code & Offers (Cart Panel)
-  const couponInputBox = $('coupon-input-box');
-  const couponCodeInput = $('coupon-code-input');
-  const couponApplyBtn = $('coupon-apply-btn');
-  const couponAppliedBox = $('coupon-applied-box');
-  const couponAppliedName = $('coupon-applied-name');
-  const couponAppliedDiscount = $('coupon-applied-discount');
-  const couponRemoveBtn = $('coupon-remove-btn');
-  const viewOffersBtn = $('view-offers-btn');
+  const couponInputBox = $('pringle-coupon-input-box');
+  const couponCodeInput = $('pringle-coupon-code-input');
+  const couponApplyBtn = $('pringle-coupon-apply-btn');
+  const couponAppliedBox = $('pringle-coupon-applied-box');
+  const couponAppliedName = $('pringle-coupon-applied-name');
+  const couponAppliedDiscount = $('pringle-coupon-applied-discount');
+  const couponRemoveBtn = $('pringle-coupon-remove-btn');
+  const viewOffersBtn = $('pringle-view-offers-btn');
 
   // Fulfillment Header / Action Chip
-  const methodChipLabel = $('method-chip-label');
-  const summaryFulfillmentMode = $('summary-fulfillment-mode');
-  const summaryFulfillmentDesc = $('summary-fulfillment-desc');
-  const summaryChangeLink = $('summary-change-link');
-  const orderMethodChipBtn = $('order-method-chip-btn');
+  const methodChipLabel = $('pringle-method-chip-label');
+  const summaryFulfillmentMode = $('pringle-summary-fulfillment-mode');
+  const summaryFulfillmentDesc = $('pringle-summary-fulfillment-desc');
+  const summaryChangeLink = $('pringle-summary-change-link');
+  const orderMethodChipBtn = $('pringle-order-method-chip-btn');
 
   // Search Controls
-  const menuSearchInput = $('menu-search-input');
-  const searchInputClearBtn = $('search-input-clear-btn');
-  const searchResultsSection = $('search-results-section');
-  const searchResultsTitle = $('search-results-title');
-  const searchResultsCount = $('search-results-count');
-  const searchResultsList = $('search-results-list');
-  const searchEmptyState = $('search-empty-state');
-  const emptyQueryText = $('empty-query-text');
-  const emptyVegNotice = $('empty-veg-notice');
-  const emptyVegResetBtn = $('empty-veg-reset-btn');
-  const clearSearchPillBtn = $('clear-search-pill-btn');
-  const emptyFullMenuBtn = $('empty-full-menu-btn');
+  const menuSearchInput = $('pringle-menu-search-input');
+  const searchInputClearBtn = $('pringle-search-input-clear-btn');
+  const searchResultsSection = $('pringle-search-results-section');
+  const searchResultsTitle = $('pringle-search-results-title');
+  const searchResultsCount = $('pringle-search-results-count');
+  const searchResultsList = $('pringle-search-results-list');
+  const searchEmptyState = $('pringle-search-empty-state');
+  const emptyQueryText = $('pringle-empty-query-text');
+  const emptyVegNotice = $('pringle-empty-veg-notice');
+  const emptyVegResetBtn = $('pringle-empty-veg-reset-btn');
+  const clearSearchPillBtn = $('pringle-clear-search-pill-btn');
+  const emptyFullMenuBtn = $('pringle-empty-full-menu-btn');
 
   // Modal 1: Item Detail Sheet
-  const itemDetailModalScrim = $('item-detail-modal-scrim');
-  const modalItemCloseBtn = $('modal-item-close-btn');
-  const modalItemImg = $('modal-item-img');
-  const modalItemTitle = $('modal-item-title');
-  const modalItemDesc = $('modal-item-desc');
-  const modalItemPrice = $('modal-item-price');
-  const modalStepperDecrease = $('modal-stepper-decrease');
-  const modalStepperIncrease = $('modal-stepper-increase');
-  const modalStepperQty = $('modal-stepper-qty');
-  const modalAddToCartBtn = $('modal-add-to-cart-btn');
-  const modalCtaTotal = $('modal-cta-total');
+  const itemDetailModalScrim = $('pringle-item-detail-modal-scrim');
+  const modalItemCloseBtn = $('pringle-modal-item-close-btn');
+  const modalItemImg = $('pringle-modal-item-img');
+  const modalItemTitle = $('pringle-modal-item-title');
+  const modalItemDesc = $('pringle-modal-item-desc');
+  const modalItemPrice = $('pringle-modal-item-price');
+  const modalStepperDecrease = $('pringle-modal-stepper-decrease');
+  const modalStepperIncrease = $('pringle-modal-stepper-increase');
+  const modalStepperQty = $('pringle-modal-stepper-qty');
+  const modalAddToCartBtn = $('pringle-modal-add-to-cart-btn');
+  const modalCtaTotal = $('pringle-modal-cta-total');
 
   // Modal 2: Order Method Sheet
-  const orderMethodModalScrim = $('order-method-modal-scrim');
-  const orderMethodCloseBtn = $('order-method-close-btn');
-  const methodCardDelivery = $('method-card-delivery');
-  const orderSheetCancelBtn = $('order-sheet-cancel-btn');
-  const orderSheetConfirmBtn = $('order-sheet-confirm-btn');
-  const orderSheetFooterNote = $('order-sheet-footer-note');
-  const locationSectionTitle = $('location-section-title');
-  const locationCardIcon = $('location-card-icon');
-  const locationCardTitle = $('location-card-title');
-  const locationCardDesc = $('location-card-desc');
-  const locationCardAction = $('location-card-action');
+  const orderMethodModalScrim = $('pringle-order-method-modal-scrim');
+  const orderMethodCloseBtn = $('pringle-order-method-close-btn');
+  const methodCardDelivery = $('pringle-method-card-delivery');
+  const orderSheetCancelBtn = $('pringle-order-sheet-cancel-btn');
+  const orderSheetConfirmBtn = $('pringle-order-sheet-confirm-btn');
+  const orderSheetFooterNote = $('pringle-order-sheet-footer-note');
+  const locationSectionTitle = $('pringle-location-section-title');
+  const locationCardIcon = $('pringle-location-card-icon');
+  const locationCardTitle = $('pringle-location-card-title');
+  const locationCardDesc = $('pringle-location-card-desc');
+  const locationCardAction = $('pringle-location-card-action');
 
   // Sidebar Delivery Row
-  const summaryDeliveryRow = $('summary-delivery-row');
-  const summaryDeliveryFee = $('summary-delivery-fee');
+  const summaryDeliveryRow = $('pringle-summary-delivery-row');
+  const summaryDeliveryFee = $('pringle-summary-delivery-fee');
 
   // Modal 3: Schedule Delivery Sheet
-  const schedulePickupModalScrim = $('schedule-pickup-modal-scrim');
-  const scheduleHeading = $('schedule-heading');
-  const scheduleBackBtn = $('schedule-back-btn');
-  const scheduleCloseBtn = $('schedule-close-btn');
-  const scheduleCancelBtn = $('schedule-cancel-btn');
-  const scheduleConfirmBtn = $('schedule-confirm-btn');
-  const scheduleAsapCard = $('schedule-asap-card');
-  const scheduleAsapSub = $('schedule-asap-sub');
-  const datePills = document.querySelectorAll('.date-pill:not(.disabled)');
-  const timeSlotBtns = document.querySelectorAll('.time-slot-btn:not(.unavailable)');
-  const scheduleActiveDateLabel = $('schedule-active-date-label');
-  const scheduleFooterTitle = $('schedule-footer-title');
-  const scheduleFooterSub = $('schedule-footer-sub');
-  const timeSlotsNoteText = $('time-slots-note-text');
+  const schedulePickupModalScrim = $('pringle-schedule-pickup-modal-scrim');
+  const scheduleHeading = $('pringle-schedule-heading');
+  const scheduleBackBtn = $('pringle-schedule-back-btn');
+  const scheduleCloseBtn = $('pringle-schedule-close-btn');
+  const scheduleCancelBtn = $('pringle-schedule-cancel-btn');
+  const scheduleConfirmBtn = $('pringle-schedule-confirm-btn');
+  const scheduleAsapCard = $('pringle-schedule-asap-card');
+  const scheduleAsapSub = $('pringle-schedule-asap-sub');
+  const datePills = document.querySelectorAll('.pringle-date-pill:not(.pringle-disabled)');
+  const timeSlotBtns = document.querySelectorAll('.pringle-time-slot-btn:not(.pringle-unavailable)');
+  const scheduleActiveDateLabel = $('pringle-schedule-active-date-label');
+  const scheduleFooterTitle = $('pringle-schedule-footer-title');
+  const scheduleFooterSub = $('pringle-schedule-footer-sub');
+  const timeSlotsNoteText = $('pringle-time-slots-note-text');
 
   // Modal 4: Edit Delivery Address Sheet
-  const addressEditModalScrim = $('address-edit-modal-scrim');
-  const addressEditCloseBtn = $('address-edit-close-btn');
-  const addressEditCancelBtn = $('address-edit-cancel-btn');
-  const addressEditSaveBtn = $('address-edit-save-btn');
-  const addressStreet = $('address-street');
-  const addressApt = $('address-apt');
-  const addressCountry = $('address-country');
-  const addressCity = $('address-city');
-  const addressZip = $('address-zip');
-  const addressZipLabel = $('address-zip-label');
-  const addressInstructions = $('address-instructions');
+  const addressEditModalScrim = $('pringle-address-edit-modal-scrim');
+  const addressEditCloseBtn = $('pringle-address-edit-close-btn');
+  const addressEditCancelBtn = $('pringle-address-edit-cancel-btn');
+  const addressEditSaveBtn = $('pringle-address-edit-save-btn');
+  const addressStreet = $('pringle-address-street');
+  const addressApt = $('pringle-address-apt');
+  const addressCountry = $('pringle-address-country');
+  const addressCity = $('pringle-address-city');
+  const addressZip = $('pringle-address-zip');
+  const addressZipLabel = $('pringle-address-zip-label');
+  const addressInstructions = $('pringle-address-instructions');
 
   // Modal 5: Available Offers Sheet
-  const offersModalScrim = $('offers-modal-scrim');
-  const offersModalCloseBtn = $('offers-modal-close-btn');
-  const offersModalList = $('offers-modal-list');
+  const offersModalScrim = $('pringle-offers-modal-scrim');
+  const offersModalCloseBtn = $('pringle-offers-modal-close-btn');
+  const offersModalList = $('pringle-offers-modal-list');
 
   // Fullscreen View 1: Checkout View
-  const checkoutView = $('checkout-view');
-  const checkoutBackBtn = $('checkout-back-btn');
-  const checkoutSummaryEditBtn = $('checkout-summary-edit-btn');
-  const checkoutItemsList = $('checkout-items-list');
-  const checkoutSummaryItemCount = $('checkout-summary-item-count');
-  const checkoutCouponRow = $('checkout-coupon-row');
-  const checkoutSubtotal = $('checkout-subtotal');
-  const checkoutDiscountRow = $('checkout-discount-row');
-  const checkoutDiscount = $('checkout-discount');
-  const checkoutDiscountLabel = $('checkout-discount-label');
-  const checkoutTax = $('checkout-tax');
-  const checkoutAdditionalCharges = $('checkout-additional-charges');
-  const checkoutGrandTotal = $('checkout-grand-total');
-  const placeOrderBtn = $('place-order-btn');
-  const placeOrderBtnLabel = $('place-order-btn-label');
-  const placeOrderBtnTotal = $('place-order-btn-total');
-  const checkoutMethodSubtitle = $('checkout-method-subtitle');
-  const checkoutMethodCardTitle = $('checkout-method-card-title');
-  const checkoutMethodCardSub = $('checkout-method-card-sub');
-  const checkoutTabDelivery = $('checkout-tab-delivery');
-  const checkoutDeliveryNotesGroup = $('checkout-delivery-notes-group');
-  const checkoutTileModeTitle = $('checkout-tile-mode-title');
-  const checkoutTileModeDesc = $('checkout-tile-mode-desc');
-  const checkoutChangeModeBtn = $('checkout-change-mode-btn');
-  const checkoutFulfillmentTile = $('checkout-fulfillment-tile');
-  const checkoutAddressError = $('checkout-address-error');
-  const checkoutMethodIconWrap = $('checkout-method-icon-wrap');
+  const checkoutView = $('pringle-checkout-view');
+  const checkoutBackBtn = $('pringle-checkout-back-btn');
+  const checkoutSummaryEditBtn = $('pringle-checkout-summary-edit-btn');
+  const checkoutItemsList = $('pringle-checkout-items-list');
+  const checkoutSummaryItemCount = $('pringle-checkout-summary-item-count');
+  const checkoutCouponRow = $('pringle-checkout-coupon-row');
+  const checkoutSubtotal = $('pringle-checkout-subtotal');
+  const checkoutDiscountRow = $('pringle-checkout-discount-row');
+  const checkoutDiscount = $('pringle-checkout-discount');
+  const checkoutDiscountLabel = $('pringle-checkout-discount-label');
+  const checkoutTax = $('pringle-checkout-tax');
+  const checkoutAdditionalCharges = $('pringle-checkout-additional-charges');
+  const checkoutGrandTotal = $('pringle-checkout-grand-total');
+  const placeOrderBtn = $('pringle-place-order-btn');
+  const placeOrderBtnLabel = $('pringle-place-order-btn-label');
+  const placeOrderBtnTotal = $('pringle-place-order-btn-total');
+  const checkoutMethodSubtitle = $('pringle-checkout-method-subtitle');
+  const checkoutMethodCardTitle = $('pringle-checkout-method-card-title');
+  const checkoutMethodCardSub = $('pringle-checkout-method-card-sub');
+  const checkoutTabDelivery = $('pringle-checkout-tab-delivery');
+  const checkoutDeliveryNotesGroup = $('pringle-checkout-delivery-notes-group');
+  const checkoutTileModeTitle = $('pringle-checkout-tile-mode-title');
+  const checkoutTileModeDesc = $('pringle-checkout-tile-mode-desc');
+  const checkoutChangeModeBtn = $('pringle-checkout-change-mode-btn');
+  const checkoutFulfillmentTile = $('pringle-checkout-fulfillment-tile');
+  const checkoutAddressError = $('pringle-checkout-address-error');
+  const checkoutMethodIconWrap = $('pringle-checkout-method-icon-wrap');
 
   const hasDeliveryAddress = () => Boolean((state.deliveryStreet || '').trim() || (state.deliveryCity || '').trim());
   const setCheckoutAddressError = (show) => {
-    if (checkoutFulfillmentTile) checkoutFulfillmentTile.classList.toggle('is-error', show);
-    if (checkoutAddressError) checkoutAddressError.classList.toggle('is-visible', show);
+    if (checkoutFulfillmentTile) checkoutFulfillmentTile.classList.toggle('pringle-is-error', show);
+    if (checkoutAddressError) checkoutAddressError.classList.toggle('pringle-is-visible', show);
   };
-  const payMethodCard = $('pay-method-card');
-  const payMethodWallet = $('pay-method-wallet');
-  const payMethodCardLabel = $('pay-method-card-label');
-  const payMethodWalletLabel = $('pay-method-wallet-label');
-  const cardInputsWrap = $('card-inputs-wrap');
-  const walletInputsWrap = $('wallet-inputs-wrap');
+  const payMethodCard = $('pringle-pay-method-card');
+  const payMethodWallet = $('pringle-pay-method-wallet');
+  const payMethodCardLabel = $('pringle-pay-method-card-label');
+  const payMethodWalletLabel = $('pringle-pay-method-wallet-label');
+  const cardInputsWrap = $('pringle-card-inputs-wrap');
+  const walletInputsWrap = $('pringle-wallet-inputs-wrap');
 
   // Fullscreen View 2: Order Confirmed
-  const orderConfirmedView = $('order-confirmed-view');
-  const confirmedBackMenuBtn = $('confirmed-back-menu-btn');
-  const confirmedEstimatedReady = $('confirmed-estimated-ready');
+  const orderConfirmedView = $('pringle-order-confirmed-view');
+  const confirmedBackMenuBtn = $('pringle-confirmed-back-menu-btn');
+  const confirmedEstimatedReady = $('pringle-confirmed-estimated-ready');
 
   // =========================================================================
   // Available Offers Catalog & Coupon Management
@@ -704,23 +704,23 @@ document.addEventListener('DOMContentLoaded', () => {
     AVAILABLE_OFFERS.forEach(offer => {
       const isApplied = state.appliedCoupon && state.appliedCoupon.code === offer.code;
       const card = document.createElement('div');
-      card.className = `offer-modal-card ${isApplied ? 'applied' : ''}`;
+      card.className = `pringle-offer-modal-card ${isApplied ? 'pringle-applied' : ''}`;
       card.setAttribute('data-code', offer.code);
 
       card.innerHTML = `
-        <div class="offer-modal-card-top">
-          <span class="offer-modal-badge">${offer.badge}</span>
-          <div class="offer-modal-code-wrap">
-            <span class="offer-modal-code">${offer.code}</span>
+        <div class="pringle-offer-modal-card-top">
+          <span class="pringle-offer-modal-badge">${offer.badge}</span>
+          <div class="pringle-offer-modal-code-wrap">
+            <span class="pringle-offer-modal-code">${offer.code}</span>
           </div>
         </div>
-        <div class="offer-modal-card-body">
-          <h4 class="offer-modal-title">${offer.name}</h4>
-          <p class="offer-modal-desc">${offer.desc}</p>
-          <span class="offer-modal-terms">${offer.terms}</span>
+        <div class="pringle-offer-modal-card-body">
+          <h4 class="pringle-offer-modal-title">${offer.name}</h4>
+          <p class="pringle-offer-modal-desc">${offer.desc}</p>
+          <span class="pringle-offer-modal-terms">${offer.terms}</span>
         </div>
-        <div class="offer-modal-card-foot">
-          <button type="button" class="offer-apply-btn ${isApplied ? 'is-active' : ''}" data-code="${offer.code}">
+        <div class="pringle-offer-modal-card-foot">
+          <button type="button" class="pringle-offer-apply-btn ${isApplied ? 'pringle-is-active' : ''}" data-code="${offer.code}">
             ${isApplied ? '✓ Applied' : 'Apply Code'}
           </button>
         </div>
@@ -811,41 +811,41 @@ document.addEventListener('DOMContentLoaded', () => {
     const linePrice = item.price * item.quantity;
 
     const row = document.createElement('div');
-    row.className = isCheckout ? 'checkout-item-row cart-item-row' : 'cart-item-row';
+    row.className = isCheckout ? 'pringle-checkout-item-row pringle-cart-item-row' : 'pringle-cart-item-row';
     if (isCheckout) row.setAttribute('data-id', dishId);
 
-    const imgCls = isCheckout ? 'checkout-item-img cart-item-img' : 'cart-item-img checkout-item-img';
-    const nameCls = isCheckout ? 'checkout-item-name cart-item-name' : 'cart-item-name checkout-item-name';
-    const subCls = isCheckout ? 'checkout-item-sub cart-item-spice-row' : 'cart-item-spice-row checkout-item-sub';
-    const priceCls = isCheckout ? 'checkout-item-price cart-item-price' : 'cart-item-price checkout-item-price';
+    const imgCls = isCheckout ? 'pringle-checkout-item-img pringle-cart-item-img' : 'pringle-cart-item-img pringle-checkout-item-img';
+    const nameCls = isCheckout ? 'pringle-checkout-item-name pringle-cart-item-name' : 'pringle-cart-item-name pringle-checkout-item-name';
+    const subCls = isCheckout ? 'pringle-checkout-item-sub pringle-cart-item-spice-row' : 'pringle-cart-item-spice-row pringle-checkout-item-sub';
+    const priceCls = isCheckout ? 'pringle-checkout-item-price pringle-cart-item-price' : 'pringle-cart-item-price pringle-checkout-item-price';
     const imgSrc = item.img || (isCheckout ? 'assets/Product-Image-Coming-Soon.webp' : '');
     const decIcon = item.quantity === 1
-      ? TRASH_ICON_SVG.replace('<svg ', '<svg class="stepper-trash-icon" ')
+      ? TRASH_ICON_SVG.replace('<svg ', '<svg class="pringle-stepper-trash-icon" ')
       : '<img src="assets/1a3c5.svg" alt="Minus">';
 
     row.innerHTML = `
       <div class="${imgCls}" title="View ${escapeHtml(item.name)}">
         <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.name)}">
       </div>
-      <div class="${isCheckout ? 'checkout-item-details cart-item-details' : 'cart-item-details checkout-item-details'}">
+      <div class="${isCheckout ? 'pringle-checkout-item-details pringle-cart-item-details' : 'pringle-cart-item-details pringle-checkout-item-details'}">
         <div class="${nameCls}" title="View ${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>
         <div class="${subCls}"></div>
-        <div class="checkout-item-actions-row">
-          <div class="quantity-stepper cart-item-stepper">
-            <button type="button" class="stepper-btn" data-action="decrease" data-id="${escapeHtml(dishId)}" aria-label="Decrease quantity" title="${item.quantity === 1 ? 'Remove item' : 'Decrease quantity'}">${decIcon}</button>
-            <div class="stepper-rule"></div>
-            <span class="stepper-qty">${item.quantity}</span>
-            <div class="stepper-rule"></div>
-            <button type="button" class="stepper-btn" data-action="increase" data-id="${escapeHtml(dishId)}" aria-label="Increase quantity" title="Increase quantity"><img src="assets/ceb07.svg" alt="Plus"></button>
+        <div class="pringle-checkout-item-actions-row">
+          <div class="pringle-quantity-stepper pringle-cart-item-stepper">
+            <button type="button" class="pringle-stepper-btn" data-action="decrease" data-id="${escapeHtml(dishId)}" aria-label="Decrease quantity" title="${item.quantity === 1 ? 'Remove item' : 'Decrease quantity'}">${decIcon}</button>
+            <div class="pringle-stepper-rule"></div>
+            <span class="pringle-stepper-qty">${item.quantity}</span>
+            <div class="pringle-stepper-rule"></div>
+            <button type="button" class="pringle-stepper-btn" data-action="increase" data-id="${escapeHtml(dishId)}" aria-label="Increase quantity" title="Increase quantity"><img src="assets/ceb07.svg" alt="Plus"></button>
           </div>
-          <button type="button" class="checkout-item-delete-btn" data-action="delete" data-id="${escapeHtml(dishId)}" aria-label="Delete ${escapeHtml(item.name)}" title="Delete ${escapeHtml(item.name)}">${TRASH_ICON_SVG}<span>Delete</span></button>
+          <button type="button" class="pringle-checkout-item-delete-btn" data-action="delete" data-id="${escapeHtml(dishId)}" aria-label="Delete ${escapeHtml(item.name)}" title="Delete ${escapeHtml(item.name)}">${TRASH_ICON_SVG}<span>Delete</span></button>
         </div>
       </div>
       <div class="${priceCls}">$${linePrice.toFixed(2)}</div>
     `;
 
-    const imgSel = isCheckout ? '.checkout-item-img' : '.cart-item-img';
-    const nameSel = isCheckout ? '.checkout-item-name' : '.cart-item-name';
+    const imgSel = isCheckout ? '.pringle-checkout-item-img' : '.pringle-cart-item-img';
+    const nameSel = isCheckout ? '.pringle-checkout-item-name' : '.pringle-cart-item-name';
     [row.querySelector(imgSel), row.querySelector(nameSel)].forEach(el => {
       if (el) el.addEventListener('click', () => openItemDetailModal(dishId));
     });
@@ -905,9 +905,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (items.length === 0) {
       cartItemsContainer.innerHTML = `
-        <div class="empty-cart-view">
-          <img src="assets/ce27c.svg" alt="" class="empty-cart-icon">
-          <p class="empty-cart-msg">Your bag is empty</p>
+        <div class="pringle-empty-cart-view">
+          <img src="assets/ce27c.svg" alt="" class="pringle-empty-cart-icon">
+          <p class="pringle-empty-cart-msg">Your bag is empty</p>
         </div>
       `;
       checkoutCtaBtn.disabled = true;
@@ -922,7 +922,7 @@ document.addEventListener('DOMContentLoaded', () => {
         cartItemsContainer.appendChild(createOrderItemRow(item, false));
         if (index < items.length - 1) {
           const divider = document.createElement('div');
-          divider.className = 'cart-item-divider';
+          divider.className = 'pringle-cart-item-divider';
           cartItemsContainer.appendChild(divider);
         }
       });
@@ -933,33 +933,33 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateMenuControls() {
-    const wrappers = document.querySelectorAll('.add-control-wrapper[data-control-id]');
+    const wrappers = document.querySelectorAll('.pringle-add-control-wrapper[data-control-id]');
     wrappers.forEach(wrapper => {
       const dishId = wrapper.getAttribute('data-control-id');
       const inCart = state.cart[dishId];
       const totalQty = inCart ? inCart.quantity : 0;
-      const menuItemRow = wrapper.closest('.menu-item-row');
+      const menuItemRow = wrapper.closest('.pringle-menu-item-row');
 
       if (totalQty > 0) {
-        if (menuItemRow) menuItemRow.classList.add('in-cart');
+        if (menuItemRow) menuItemRow.classList.add('pringle-in-cart');
 
         wrapper.innerHTML = `
-          <div class="quantity-stepper">
-            <button class="stepper-btn" data-action="decrease" data-id="${dishId}" aria-label="Decrease">
+          <div class="pringle-quantity-stepper">
+            <button class="pringle-stepper-btn" data-action="decrease" data-id="${dishId}" aria-label="Decrease">
               <img src="assets/1a3c5.svg" alt="Decrease">
             </button>
-            <div class="stepper-rule"></div>
-            <span class="stepper-qty">${totalQty}</span>
-            <div class="stepper-rule"></div>
-            <button class="stepper-btn" data-action="increase" data-id="${dishId}" aria-label="Increase">
+            <div class="pringle-stepper-rule"></div>
+            <span class="pringle-stepper-qty">${totalQty}</span>
+            <div class="pringle-stepper-rule"></div>
+            <button class="pringle-stepper-btn" data-action="increase" data-id="${dishId}" aria-label="Increase">
               <img src="assets/ceb07.svg" alt="Increase">
             </button>
           </div>
         `;
       } else {
-        if (menuItemRow) menuItemRow.classList.remove('in-cart');
+        if (menuItemRow) menuItemRow.classList.remove('pringle-in-cart');
         wrapper.innerHTML = `
-          <button class="add-btn" data-action="add" data-id="${dishId}" aria-label="Add to cart">
+          <button class="pringle-add-btn" data-action="add" data-id="${dishId}" aria-label="Add to cart">
             <img src="assets/76f53.svg" alt="">
             <span>Add</span>
           </button>
@@ -1012,13 +1012,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const itemId = btn.getAttribute('data-id');
 
     if (action === 'add') {
-      const dishRow = btn.closest('.menu-item-row') || document.querySelector(`.menu-item-row[data-id="${itemId}"]`);
+      const dishRow = btn.closest('.pringle-menu-item-row') || document.querySelector(`.pringle-menu-item-row[data-id="${itemId}"]`);
       openItemDetailModal(dishRow || itemId);
     } else if (action === 'increase') {
-      if (btn.closest('.checkout-items-container') || btn.closest('.cart-item-stepper')) {
+      if (btn.closest('.pringle-checkout-items-container') || btn.closest('.pringle-cart-item-stepper')) {
         incrementCartItem(itemId);
       } else {
-        const dishRow = btn.closest('.menu-item-row') || document.querySelector(`.menu-item-row[data-id="${itemId}"]`);
+        const dishRow = btn.closest('.pringle-menu-item-row') || document.querySelector(`.pringle-menu-item-row[data-id="${itemId}"]`);
         openItemDetailModal(dishRow || itemId);
       }
     } else if (action === 'decrease') {
@@ -1037,7 +1037,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (typeof dishElementOrId === 'string') {
       dishId = dishElementOrId;
-      dishElement = document.querySelector(`.menu-item-row[data-id="${dishId}"]`);
+      dishElement = document.querySelector(`.pringle-menu-item-row[data-id="${dishId}"]`);
     } else if (dishElementOrId && dishElementOrId.getAttribute) {
       dishElement = dishElementOrId;
       dishId = dishElement.getAttribute('data-id');
@@ -1052,7 +1052,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const name = dishElement ? dishElement.getAttribute('data-name') : (inCart ? inCart.name : '');
     const price = dishElement ? parseFloat(dishElement.getAttribute('data-price')) : (inCart ? inCart.price : 0);
     const img = dishElement ? dishElement.getAttribute('data-img') : (inCart ? inCart.img : '');
-    const desc = dishElement ? (dishElement.querySelector('.item-desc')?.textContent || '') : '';
+    const desc = dishElement ? (dishElement.querySelector('.pringle-item-desc')?.textContent || '') : '';
     const initialQty = 1;
 
     state.activeModalItem = {
@@ -1071,9 +1071,9 @@ document.addEventListener('DOMContentLoaded', () => {
     modalStepperQty.textContent = initialQty;
 
     // Update modal specs dynamically if present
-    const modalSpecsEl = $('modal-item-specs');
+    const modalSpecsEl = $('pringle-modal-item-specs');
     if (modalSpecsEl) {
-      const rowSpecs = dishElement ? dishElement.querySelector('.item-meta-specs') : null;
+      const rowSpecs = dishElement ? dishElement.querySelector('.pringle-item-meta-specs') : null;
       if (rowSpecs) {
         modalSpecsEl.innerHTML = rowSpecs.innerHTML;
         modalSpecsEl.style.display = 'flex';
@@ -1084,20 +1084,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Update modal tags dynamically
-    const modalTagsEl = $('modal-item-tags');
+    const modalTagsEl = $('pringle-modal-item-tags');
     if (modalTagsEl) {
       modalTagsEl.innerHTML = '';
       if (dishElement) {
-        const rowTags = dishElement.querySelectorAll('.dish-tag');
+        const rowTags = dishElement.querySelectorAll('.pringle-dish-tag');
         rowTags.forEach(t => modalTagsEl.appendChild(t.cloneNode(true)));
       }
       const stockTag = document.createElement('span');
-      stockTag.className = 'dish-tag neutral';
+      stockTag.className = 'pringle-dish-tag pringle-neutral';
       stockTag.textContent = 'In Stock';
       modalTagsEl.appendChild(stockTag);
     }
 
-    const modalBreakdownEl = $('modal-item-cart-breakdown');
+    const modalBreakdownEl = $('pringle-modal-item-cart-breakdown');
     if (modalBreakdownEl) modalBreakdownEl.style.display = 'none';
 
     const decImg = modalStepperDecrease ? modalStepperDecrease.querySelector('img') : null;
@@ -1167,9 +1167,9 @@ document.addEventListener('DOMContentLoaded', () => {
   bindScrimDismiss(itemDetailModalScrim, modalItemCloseBtn, closeItemDetailModal);
 
   // Image-Only Lightbox Popup on Product Detail Image Click
-  const imageLightboxScrim = $('image-lightbox-scrim');
-  const imageLightboxImg = $('image-lightbox-img');
-  const imageLightboxCloseBtn = $('image-lightbox-close-btn');
+  const imageLightboxScrim = $('pringle-image-lightbox-scrim');
+  const imageLightboxImg = $('pringle-image-lightbox-img');
+  const imageLightboxCloseBtn = $('pringle-image-lightbox-close-btn');
 
   function openImageLightbox(src, altText = '') {
     if (!imageLightboxScrim || !imageLightboxImg || !src) return;
@@ -1192,10 +1192,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Open item modal when clicking on a dish row (excluding button)
   document.addEventListener('click', (e) => {
-    const dishRow = e.target.closest('.menu-item-row');
+    const dishRow = e.target.closest('.pringle-menu-item-row');
     if (!dishRow) return;
 
-    if (e.target.closest('.add-control-wrapper') || e.target.closest('button')) {
+    if (e.target.closest('.pringle-add-control-wrapper') || e.target.closest('button')) {
       return;
     }
 
@@ -1207,7 +1207,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   function syncOrderMethodModalUI() {
     state.fulfillment = 'delivery';
-    if (methodCardDelivery) methodCardDelivery.classList.add('selected');
+    if (methodCardDelivery) methodCardDelivery.classList.add('pringle-selected');
     if (locationSectionTitle) locationSectionTitle.textContent = 'DELIVER TO';
     if (locationCardIcon) locationCardIcon.src = 'assets/407be.svg';
 
@@ -1274,15 +1274,15 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   // Modal 4: Edit Delivery Address Modal Logic (Interactive Map & Auto-Detect)
   // =========================================================================
-  const btnUseCurrentLocation = $('btn-use-current-location');
-  const useLocationBtnText = $('use-location-btn-text');
-  const mapAddressSearchInput = $('map-address-search-input');
-  const mapSearchClearBtn = $('map-search-clear-btn');
-  const mapSearchApplyBtn = $('map-search-apply-btn');
-  const mapLoadingOverlay = $('map-loading-overlay');
-  const streetAutoPill = $('street-auto-pill');
-  const mapHintText = $('map-hint-text');
-  const gmapsLocateBtn = $('gmaps-locate-btn');
+  const btnUseCurrentLocation = $('pringle-btn-use-current-location');
+  const useLocationBtnText = $('pringle-use-location-btn-text');
+  const mapAddressSearchInput = $('pringle-map-address-search-input');
+  const mapSearchClearBtn = $('pringle-map-search-clear-btn');
+  const mapSearchApplyBtn = $('pringle-map-search-apply-btn');
+  const mapLoadingOverlay = $('pringle-map-loading-overlay');
+  const streetAutoPill = $('pringle-street-auto-pill');
+  const mapHintText = $('pringle-map-hint-text');
+  const gmapsLocateBtn = $('pringle-gmaps-locate-btn');
 
   let currentCoords = { lat: 17.3281, lng: 78.6045 }; // Default Hyderabad
   let googleMap = null;
@@ -1290,6 +1290,8 @@ document.addEventListener('DOMContentLoaded', () => {
   let googleGeocoder = null;
   let placesService = null;
   let markerInfoWindow = null;
+  let isSyncingPacContainer = false;
+  let pacObserverAttached = false;
 
   // Global callback for Google Maps API script tag
   __runInitDeliveryMap = initDeliveryMap;
@@ -1516,13 +1518,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  let isSyncingPacContainer = false;
-  let pacObserverAttached = false;
-
   function syncPacContainerWidth() {
     if (isSyncingPacContainer) return;
-    if (!addressEditModalScrim || !addressEditModalScrim.classList.contains('active')) return;
-    const searchBar = document.querySelector('#address-edit-sheet .map-search-bar');
+    if (!addressEditModalScrim || !addressEditModalScrim.classList.contains('pringle-active')) return;
+    const searchBar = document.querySelector('#pringle-address-edit-sheet .pringle-map-search-bar');
     if (!searchBar) return;
     const barRect = searchBar.getBoundingClientRect();
     if (!barRect || barRect.width <= 0) return;
@@ -1564,7 +1563,7 @@ document.addEventListener('DOMContentLoaded', () => {
       mapAddressSearchInput.addEventListener('focus', () => requestAnimationFrame(syncPacContainerWidth));
       mapAddressSearchInput.addEventListener('input', () => requestAnimationFrame(syncPacContainerWidth));
     }
-    const editSheetBody = document.querySelector('.address-edit-sheet-body');
+    const editSheetBody = document.querySelector('.pringle-address-edit-sheet-body');
     if (editSheetBody) editSheetBody.addEventListener('scroll', syncPacContainerWidth, { passive: true });
     window.addEventListener('resize', syncPacContainerWidth, { passive: true });
   }
@@ -1572,7 +1571,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Initialize Google Map & Autocomplete
   function initDeliveryMap() {
     attachPacContainerSync();
-    const mapEl = $('delivery-map-container');
+    const mapEl = $('pringle-delivery-map-container');
     if (!mapEl || !window.google || !window.google.maps || !window.google.maps.Map) return;
 
     if (!googleMap) {
@@ -1834,7 +1833,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (addressCity) addressCity.value = '';
     if (addressZip) addressZip.value = '';
     if (addressInstructions) addressInstructions.value = '';
-    const deliveryNotesEl = $('checkout-delivery-notes');
+    const deliveryNotesEl = $('pringle-checkout-delivery-notes');
     if (deliveryNotesEl) deliveryNotesEl.value = '';
     if (streetAutoPill) streetAutoPill.style.display = 'none';
     if (mapHintText) mapHintText.textContent = 'Drag pin or tap map to set address';
@@ -2071,14 +2070,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const asapDeliveryDesc = 'Dispatched in 1–2 Business Days · Express Shipping';
 
     if (state.timingType === 'asap') {
-      scheduleAsapCard.classList.add('selected');
-      if (datePills) datePills.forEach(p => p.classList.remove('selected'));
-      if (timeSlotBtns) timeSlotBtns.forEach(s => s.classList.remove('selected'));
+      scheduleAsapCard.classList.add('pringle-selected');
+      if (datePills) datePills.forEach(p => p.classList.remove('pringle-selected'));
+      if (timeSlotBtns) timeSlotBtns.forEach(s => s.classList.remove('pringle-selected'));
       scheduleFooterTitle.textContent = 'Delivery · ASAP';
       scheduleFooterSub.textContent = asapDeliveryDesc;
       scheduleConfirmBtn.textContent = 'Confirm delivery (ASAP)';
     } else {
-      scheduleAsapCard.classList.remove('selected');
+      scheduleAsapCard.classList.remove('pringle-selected');
       if (scheduleActiveDateLabel) scheduleActiveDateLabel.textContent = state.selectedFullDate;
       scheduleFooterTitle.textContent = `Delivery · ${state.selectedDay} ${state.selectedDate} ${state.selectedMonth}`;
       const endSlot = getWindowEndSlot(state.selectedTimeSlot);
@@ -2100,18 +2099,18 @@ document.addEventListener('DOMContentLoaded', () => {
   // ASAP Card click
   scheduleAsapCard.addEventListener('click', () => {
     state.timingType = 'asap';
-    scheduleAsapCard.classList.add('selected');
-    if (datePills) datePills.forEach(p => p.classList.remove('selected'));
-    if (timeSlotBtns) timeSlotBtns.forEach(s => s.classList.remove('selected'));
+    scheduleAsapCard.classList.add('pringle-selected');
+    if (datePills) datePills.forEach(p => p.classList.remove('pringle-selected'));
+    if (timeSlotBtns) timeSlotBtns.forEach(s => s.classList.remove('pringle-selected'));
     updateScheduleModalLabels();
   });
 
   // Date Pills selection
   datePills.forEach(pill => {
     pill.addEventListener('click', () => {
-      datePills.forEach(p => p.classList.remove('selected'));
-      pill.classList.add('selected');
-      scheduleAsapCard.classList.remove('selected');
+      datePills.forEach(p => p.classList.remove('pringle-selected'));
+      pill.classList.add('pringle-selected');
+      scheduleAsapCard.classList.remove('pringle-selected');
 
       state.timingType = 'scheduled';
       state.selectedDay = pill.getAttribute('data-day');
@@ -2126,9 +2125,9 @@ document.addEventListener('DOMContentLoaded', () => {
   // Time Slots selection
   timeSlotBtns.forEach(slot => {
     slot.addEventListener('click', () => {
-      timeSlotBtns.forEach(s => s.classList.remove('selected'));
-      slot.classList.add('selected');
-      scheduleAsapCard.classList.remove('selected');
+      timeSlotBtns.forEach(s => s.classList.remove('pringle-selected'));
+      slot.classList.add('pringle-selected');
+      scheduleAsapCard.classList.remove('pringle-selected');
 
       state.timingType = 'scheduled';
       state.selectedTimeSlot = slot.getAttribute('data-time');
@@ -2163,8 +2162,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function setFulfillment() {
     state.fulfillment = 'delivery';
 
-    const stickyIcon = document.querySelector('.method-icon-well img');
-    const summaryIcon = document.querySelector('.summary-icon-well img');
+    const stickyIcon = document.querySelector('.pringle-method-icon-well img');
+    const summaryIcon = document.querySelector('.pringle-summary-icon-well img');
     const scheduledDateLabel = `${state.selectedDay} ${state.selectedDate} ${state.selectedMonth}`;
     const isScheduled = state.timingType === 'scheduled';
 
@@ -2181,8 +2180,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (stickyIcon) stickyIcon.src = 'assets/truck_white.svg';
     if (summaryIcon) summaryIcon.src = 'assets/truck.svg';
 
-    const step2TitleEl = $('step-2-summary-title');
-    const step2DescEl = $('step-2-summary-desc');
+    const step2TitleEl = $('pringle-step-2-summary-title');
+    const step2DescEl = $('pringle-step-2-summary-desc');
     if (step2TitleEl && step2DescEl) {
       const timingText = isScheduled
         ? `${scheduledDateLabel}, ${state.selectedTimeSlot}`
@@ -2205,13 +2204,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const cartItems = Object.values(state.cart);
       if (cartItems.length === 0) {
         checkoutItemsList.innerHTML = `
-          <div class="checkout-empty-cart">
-            <img src="assets/ce27c.svg" alt="" class="empty-cart-icon">
-            <p class="empty-cart-msg">Your bag is empty</p>
-            <button type="button" class="checkout-empty-return-btn" id="checkout-empty-return-btn">Return to Menu</button>
+          <div class="pringle-checkout-empty-cart">
+            <img src="assets/ce27c.svg" alt="" class="pringle-empty-cart-icon">
+            <p class="pringle-empty-cart-msg">Your bag is empty</p>
+            <button type="button" class="pringle-checkout-empty-return-btn" id="pringle-checkout-empty-return-btn">Return to Menu</button>
           </div>
         `;
-        const returnBtn = $('checkout-empty-return-btn');
+        const returnBtn = $('pringle-checkout-empty-return-btn');
         if (returnBtn) {
           returnBtn.addEventListener('click', closeCheckoutView);
         }
@@ -2228,28 +2227,28 @@ document.addEventListener('DOMContentLoaded', () => {
     // 3. Checkout coupon / promo code row
     if (checkoutCouponRow) {
       const checkoutOffersTriggerHtml = `
-          <div class="cart-offers-trigger-row" style="margin-top: 10px;">
-            <button type="button" class="view-offers-btn" id="checkout-view-offers-btn">
+          <div class="pringle-cart-offers-trigger-row" style="margin-top: 10px;">
+            <button type="button" class="pringle-view-offers-btn" id="pringle-checkout-view-offers-btn">
               <span>View all offers</span>
-              <img src="assets/87d82.svg" alt="" class="offers-arrow-icon">
+              <img src="assets/87d82.svg" alt="" class="pringle-offers-arrow-icon">
             </button>
           </div>
         `;
       if (state.appliedCoupon) {
         checkoutCouponRow.innerHTML = `
-          <div class="checkout-coupon-applied-box">
-            <div class="checkout-coupon-applied-left">
+          <div class="pringle-checkout-coupon-applied-box">
+            <div class="pringle-checkout-coupon-applied-left">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
                 <line x1="7" y1="7" x2="7.01" y2="7"></line>
               </svg>
               <span>${state.appliedCoupon.code} applied</span>
             </div>
-            <button type="button" class="checkout-coupon-remove-btn" id="checkout-coupon-remove-btn">Remove</button>
+            <button type="button" class="pringle-checkout-coupon-remove-btn" id="pringle-checkout-coupon-remove-btn">Remove</button>
           </div>
           ${checkoutOffersTriggerHtml}
         `;
-        const removeBtn = $('checkout-coupon-remove-btn');
+        const removeBtn = $('pringle-checkout-coupon-remove-btn');
         if (removeBtn) {
           removeBtn.addEventListener('click', () => {
             removeCoupon();
@@ -2258,14 +2257,14 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       } else {
         checkoutCouponRow.innerHTML = `
-          <div class="checkout-coupon-input-box">
-            <input type="text" id="checkout-coupon-code-input" class="checkout-coupon-input" placeholder="Enter coupon code">
-            <button type="button" class="checkout-coupon-apply-btn" id="checkout-coupon-apply-btn">Apply</button>
+          <div class="pringle-checkout-coupon-input-box">
+            <input type="text" id="pringle-checkout-coupon-code-input" class="pringle-checkout-coupon-input" placeholder="Enter coupon code">
+            <button type="button" class="pringle-checkout-coupon-apply-btn" id="pringle-checkout-coupon-apply-btn">Apply</button>
           </div>
           ${checkoutOffersTriggerHtml}
         `;
-        const applyBtn = $('checkout-coupon-apply-btn');
-        const codeInput = $('checkout-coupon-code-input');
+        const applyBtn = $('pringle-checkout-coupon-apply-btn');
+        const codeInput = $('pringle-checkout-coupon-code-input');
         const handleApply = () => {
           if (!codeInput || !codeInput.value.trim()) return;
           if (applyCoupon(codeInput.value.trim())) {
@@ -2283,7 +2282,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      const checkoutViewOffersBtn = $('checkout-view-offers-btn');
+      const checkoutViewOffersBtn = $('pringle-checkout-view-offers-btn');
       if (checkoutViewOffersBtn) {
         checkoutViewOffersBtn.addEventListener('click', openOffersModal);
       }
@@ -2300,7 +2299,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (checkoutTax) checkoutTax.textContent = `$${totals.tax.toFixed(2)}`;
 
-    const checkoutAdditionalLabel = $('checkout-additional-label');
+    const checkoutAdditionalLabel = $('pringle-checkout-additional-label');
     if (checkoutAdditionalLabel) checkoutAdditionalLabel.textContent = 'Delivery fee';
     if (checkoutAdditionalCharges) {
       if (totals.isFreeDelivery) {
@@ -2321,7 +2320,7 @@ document.addEventListener('DOMContentLoaded', () => {
       : 'Express Shipping';
 
     if (checkoutTabDelivery) {
-      checkoutTabDelivery.classList.add('active');
+      checkoutTabDelivery.classList.add('pringle-active');
       if (checkoutDeliveryNotesGroup) checkoutDeliveryNotesGroup.style.display = 'flex';
     }
 
@@ -2341,7 +2340,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (checkoutChangeModeBtn) checkoutChangeModeBtn.textContent = state.deliveryStreet ? 'Change' : 'Add';
     if (checkoutMethodIconWrap) {
       checkoutMethodIconWrap.innerHTML = `
-        <svg class="checkout-tile-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="pringle-checkout-tile-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"></path>
           <circle cx="12" cy="9" r="2.5"></circle>
         </svg>
@@ -2352,17 +2351,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const hasItems = totals.itemCount > 0;
     if (placeOrderBtn) {
       placeOrderBtn.disabled = !hasItems;
-      placeOrderBtn.classList.toggle('disabled', !hasItems);
+      placeOrderBtn.classList.toggle('pringle-disabled', !hasItems);
     }
-    const step1ContinueBtn = $('step-1-continue-btn');
-    const step2ContinueBtn = $('step-2-continue-btn');
+    const step1ContinueBtn = $('pringle-step-1-continue-btn');
+    const step2ContinueBtn = $('pringle-step-2-continue-btn');
     if (step1ContinueBtn) {
       step1ContinueBtn.disabled = !hasItems;
-      step1ContinueBtn.classList.toggle('disabled', !hasItems);
+      step1ContinueBtn.classList.toggle('pringle-disabled', !hasItems);
     }
     if (step2ContinueBtn) {
       step2ContinueBtn.disabled = !hasItems;
-      step2ContinueBtn.classList.toggle('disabled', !hasItems);
+      step2ContinueBtn.classList.toggle('pringle-disabled', !hasItems);
     }
   }
 
@@ -2372,17 +2371,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (payMethodCard) payMethodCard.checked = (activeMethod === 'card');
     if (payMethodWallet) payMethodWallet.checked = (activeMethod === 'wallet');
 
-    if (payMethodCardLabel) payMethodCardLabel.classList.toggle('active', activeMethod === 'card');
-    if (payMethodWalletLabel) payMethodWalletLabel.classList.toggle('active', activeMethod === 'wallet');
+    if (payMethodCardLabel) payMethodCardLabel.classList.toggle('pringle-active', activeMethod === 'card');
+    if (payMethodWalletLabel) payMethodWalletLabel.classList.toggle('pringle-active', activeMethod === 'wallet');
 
     if (cardInputsWrap) cardInputsWrap.style.display = (activeMethod === 'card' ? 'flex' : 'none');
     if (walletInputsWrap) walletInputsWrap.style.display = (activeMethod === 'wallet' ? 'flex' : 'none');
   }
 
-  document.querySelectorAll('.wallet-chip[data-wallet-provider]').forEach(chip => {
+  document.querySelectorAll('.pringle-wallet-chip[data-wallet-provider]').forEach(chip => {
     chip.addEventListener('click', () => {
-      document.querySelectorAll('.wallet-chip[data-wallet-provider]').forEach(c => {
-        c.classList.toggle('active', c === chip);
+      document.querySelectorAll('.pringle-wallet-chip[data-wallet-provider]').forEach(c => {
+        c.classList.toggle('pringle-active', c === chip);
       });
     });
   });
@@ -2399,11 +2398,11 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
 
-  const CHECKOUT_STORAGE_KEY = 'saffron_checkout_form';
+  const CHECKOUT_STORAGE_KEY = 'ecommerc_checkout_form';
   const CHECKOUT_PERSISTED_FIELDS = [
-    'cust-fullname', 'cust-phone', 'cust-email',
-    'checkout-delivery-notes', 'checkout-order-notes',
-    'card-num', 'card-exp', 'card-cvv', 'card-name'
+    'pringle-cust-fullname', 'pringle-cust-phone', 'pringle-cust-email',
+    'pringle-checkout-delivery-notes', 'pringle-checkout-order-notes',
+    'pringle-card-num', 'pringle-card-exp', 'pringle-card-cvv', 'pringle-card-name'
   ];
 
   function saveCheckoutInputs() {
@@ -2450,13 +2449,13 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Global Preloader Controls
-  const appPreloader = $('app-preloader');
+  const appPreloader = $('pringle-app-preloader');
   let preloaderHideTimer = null;
 
   function hidePreloader() {
     if (!appPreloader) return;
     clearTimeout(preloaderHideTimer);
-    appPreloader.classList.add('fade-out');
+    appPreloader.classList.add('pringle-fade-out');
     preloaderHideTimer = setTimeout(() => {
       appPreloader.style.display = 'none';
     }, 400);
@@ -2467,7 +2466,7 @@ document.addEventListener('DOMContentLoaded', () => {
     clearTimeout(preloaderHideTimer);
     appPreloader.style.display = 'flex';
     void appPreloader.offsetWidth;
-    appPreloader.classList.remove('fade-out');
+    appPreloader.classList.remove('pringle-fade-out');
 
     return new Promise(resolve => {
       preloaderHideTimer = setTimeout(() => {
@@ -2480,11 +2479,11 @@ document.addEventListener('DOMContentLoaded', () => {
   function closeCheckoutView() {
     showPreloader('Returning to menu...', 280);
     setTimeout(() => {
-      checkoutView.classList.remove('active');
+      checkoutView.classList.remove('pringle-active');
       checkoutView.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
-      writeSafeStorage('session', 'saffron_active_view', 'menu');
-      removeSafeStorage('session', 'saffron_checkout_step');
+      writeSafeStorage('session', 'ecommerc_active_view', 'menu');
+      removeSafeStorage('session', 'ecommerc_checkout_step');
       if (window.location.hash.startsWith('#checkout')) {
         safeHistoryNav('pushState', window.location.pathname);
       }
@@ -2504,11 +2503,11 @@ document.addEventListener('DOMContentLoaded', () => {
   function proceedToCheckout() {
     setCheckoutAddressError(false);
     updateCheckoutSummary();
-    writeSafeStorage('session', 'saffron_active_view', 'checkout');
-    writeSafeStorage('session', 'saffron_checkout_step', '1');
+    writeSafeStorage('session', 'ecommerc_active_view', 'checkout');
+    writeSafeStorage('session', 'ecommerc_checkout_step', '1');
     safeHistoryNav('pushState', '#checkout?step=1');
 
-    checkoutView.classList.add('active');
+    checkoutView.classList.add('pringle-active');
     checkoutView.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     goToCheckoutStep(1, false);
@@ -2541,28 +2540,28 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   let currentCheckoutStep = 1;
 
-  const stepNav1 = $('step-nav-1');
-  const stepNav2 = $('step-nav-2');
-  const stepNav3 = $('step-nav-3');
+  const stepNav1 = $('pringle-step-nav-1');
+  const stepNav2 = $('pringle-step-nav-2');
+  const stepNav3 = $('pringle-step-nav-3');
 
-  const cardDetails = $('checkout-details-card');
-  const cardMethod = $('checkout-method-card');
-  const cardPayment = $('checkout-payment-card');
+  const cardDetails = $('pringle-checkout-details-card');
+  const cardMethod = $('pringle-checkout-method-card');
+  const cardPayment = $('pringle-checkout-payment-card');
 
-  const step1Summary = $('step-1-summary-card');
-  const step1Desc = $('step-1-summary-desc');
-  const step2Summary = $('step-2-summary-card');
-  const step2Desc = $('step-2-summary-desc');
-  const step2Title = $('step-2-summary-title');
+  const step1Summary = $('pringle-step-1-summary-card');
+  const step1Desc = $('pringle-step-1-summary-desc');
+  const step2Summary = $('pringle-step-2-summary-card');
+  const step2Desc = $('pringle-step-2-summary-desc');
+  const step2Title = $('pringle-step-2-summary-title');
 
   function updateStepperState(activeNum) {
     [1, 2, 3].forEach(num => {
-      const el = $(`step-nav-${num}`);
+      const el = $(`pringle-step-nav-${num}`);
       if (!el) return;
-      el.classList.toggle('active', num === activeNum);
-      el.classList.toggle('completed', num < activeNum);
+      el.classList.toggle('pringle-active', num === activeNum);
+      el.classList.toggle('pringle-completed', num < activeNum);
       el.setAttribute('aria-selected', num === activeNum ? 'true' : 'false');
-      setText(el.querySelector('.step-num-circle'), String(num));
+      setText(el.querySelector('.pringle-step-num-circle'), String(num));
     });
   }
 
@@ -2576,8 +2575,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // If advancing from step 1 to step 2 or 3, validate contact info (skip during page reload/restore)
     if (validate && currentCheckoutStep === 1 && stepNumber > 1) {
-      const nameInput = $('cust-fullname');
-      const phoneInput = $('cust-phone');
+      const nameInput = $('pringle-cust-fullname');
+      const phoneInput = $('pringle-cust-phone');
       if (!nameInput || !nameInput.value.trim()) {
         if (nameInput) nameInput.focus();
         return;
@@ -2608,16 +2607,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     currentCheckoutStep = stepNumber;
-    writeSafeStorage('session', 'saffron_active_view', 'checkout');
-    writeSafeStorage('session', 'saffron_checkout_step', String(stepNumber));
+    writeSafeStorage('session', 'ecommerc_active_view', 'checkout');
+    writeSafeStorage('session', 'ecommerc_checkout_step', String(stepNumber));
     if (window.location.hash !== `#checkout?step=${stepNumber}`) {
       safeHistoryNav('pushState', `#checkout?step=${stepNumber}`);
     }
 
     // 1. Update Step 1 Summary card details
-    const fullName = ($('cust-fullname') && $('cust-fullname').value.trim()) || 'Priya Sharma';
-    const phone = ($('cust-phone') && $('cust-phone').value.trim()) || '(630) 555-0199';
-    const email = ($('cust-email') && $('cust-email').value.trim()) || 'priya.sharma@example.com';
+    const fullName = ($('pringle-cust-fullname') && $('pringle-cust-fullname').value.trim()) || 'Priya Sharma';
+    const phone = ($('pringle-cust-phone') && $('pringle-cust-phone').value.trim()) || '(630) 555-0199';
+    const email = ($('pringle-cust-email') && $('pringle-cust-email').value.trim()) || 'priya.sharma@example.com';
     if (step1Desc) {
       step1Desc.textContent = `${fullName} · ${phone} · ${email}`;
     }
@@ -2648,10 +2647,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 6. Autofocus relevant field
     if (stepNumber === 1) {
-      const nameInput = $('cust-fullname');
+      const nameInput = $('pringle-cust-fullname');
       if (nameInput) setTimeout(() => nameInput.focus(), 250);
     } else if (stepNumber === 3) {
-      const cardInput = $('card-num');
+      const cardInput = $('pringle-card-num');
       if (cardInput && payMethodCard && payMethodCard.checked) {
         setTimeout(() => cardInput.focus(), 250);
       }
@@ -2664,15 +2663,15 @@ document.addEventListener('DOMContentLoaded', () => {
   if (stepNav3) stepNav3.addEventListener('click', () => goToCheckoutStep(3));
 
   // Step 1: Continue Button & Enter Key
-  const step1ContinueBtn = $('step-1-continue-btn');
+  const step1ContinueBtn = $('pringle-step-1-continue-btn');
   if (step1ContinueBtn) {
     step1ContinueBtn.addEventListener('click', () => goToCheckoutStep(2));
   }
   const step1Inputs = [
-    $('cust-fullname'),
-    $('cust-phone'),
-    $('cust-email'),
-    $('cust-company')
+    $('pringle-cust-fullname'),
+    $('pringle-cust-phone'),
+    $('pringle-cust-email'),
+    $('pringle-cust-company')
   ];
   step1Inputs.forEach(input => {
     if (input) {
@@ -2686,8 +2685,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Step 2: Back & Continue Buttons
-  const step2BackBtn = $('step-2-back-btn');
-  const step2ContinueBtn = $('step-2-continue-btn');
+  const step2BackBtn = $('pringle-step-2-back-btn');
+  const step2ContinueBtn = $('pringle-step-2-continue-btn');
   if (step2BackBtn) {
     step2BackBtn.addEventListener('click', () => goToCheckoutStep(1));
   }
@@ -2696,14 +2695,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Step 3: Back Button
-  const step3BackBtn = $('step-3-back-btn');
+  const step3BackBtn = $('pringle-step-3-back-btn');
   if (step3BackBtn) {
     step3BackBtn.addEventListener('click', () => goToCheckoutStep(2));
   }
 
   // Summary Edit Buttons
-  const step1EditBtn = $('step-1-edit-btn');
-  const step2EditBtn = $('step-2-edit-btn');
+  const step1EditBtn = $('pringle-step-1-edit-btn');
+  const step2EditBtn = $('pringle-step-2-edit-btn');
   if (step1EditBtn) {
     step1EditBtn.addEventListener('click', () => goToCheckoutStep(1));
   }
@@ -2725,12 +2724,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     showPreloader('Confirming order...', 550);
     setTimeout(() => {
-      checkoutView.classList.remove('active');
+      checkoutView.classList.remove('pringle-active');
       checkoutView.setAttribute('aria-hidden', 'true');
 
       const randomOrderNum = Math.floor(10000 + Math.random() * 90000);
       const orderCode = `#SS-${randomOrderNum}`;
-      const codeEl = document.querySelector('.confirmed-order-code');
+      const codeEl = document.querySelector('.pringle-confirmed-order-code');
       if (codeEl) codeEl.textContent = orderCode;
 
       const readyString = state.timingType === 'scheduled'
@@ -2740,20 +2739,20 @@ document.addEventListener('DOMContentLoaded', () => {
       confirmedEstimatedReady.innerHTML = readyHtml;
 
       let destText = '';
-      const destDiv = $('confirmed-dest-text');
+      const destDiv = $('pringle-confirmed-dest-text');
       if (destDiv) {
         const stateSuffix = (state.deliveryCity === 'Naperville' || state.deliveryState === 'IL') ? ', IL' : (state.deliveryState ? `, ${state.deliveryState}` : '');
         destText = `Delivering to ${state.deliveryStreet}, ${state.deliveryApt}, ${state.deliveryCity}${stateSuffix} ${state.deliveryZip}`;
         destDiv.textContent = destText;
       }
 
-      orderConfirmedView.classList.add('active');
+      orderConfirmedView.classList.add('pringle-active');
       orderConfirmedView.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
 
       // Persist order confirmed view & order details for refresh
-      writeSafeStorage('session', 'saffron_active_view', 'order-confirmed');
-      writeSafeStorage('session', 'saffron_last_order', JSON.stringify({
+      writeSafeStorage('session', 'ecommerc_active_view', 'order-confirmed');
+      writeSafeStorage('session', 'ecommerc_last_order', JSON.stringify({
         code: orderCode,
         readyHtml: readyHtml,
         dest: destText
@@ -2774,12 +2773,12 @@ document.addEventListener('DOMContentLoaded', () => {
   confirmedBackMenuBtn.addEventListener('click', () => {
     showPreloader('Returning to menu...', 300);
     setTimeout(() => {
-      orderConfirmedView.classList.remove('active');
+      orderConfirmedView.classList.remove('pringle-active');
       orderConfirmedView.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
       window.scrollTo({ top: 0, behavior: 'smooth' });
-      writeSafeStorage('session', 'saffron_active_view', 'menu');
-      removeSafeStorage('session', 'saffron_last_order');
+      writeSafeStorage('session', 'ecommerc_active_view', 'menu');
+      removeSafeStorage('session', 'ecommerc_last_order');
       safeHistoryNav('pushState', window.location.pathname);
     }, 120);
   });
@@ -2794,17 +2793,17 @@ document.addEventListener('DOMContentLoaded', () => {
     isSyncingRoute = true;
     try {
       const hash = window.location.hash || '';
-      const savedView = readSafeStorage('session', 'saffron_active_view');
-      const savedStep = parseInt(readSafeStorage('session', 'saffron_checkout_step') || '1', 10);
+      const savedView = readSafeStorage('session', 'ecommerc_active_view');
+      const savedStep = parseInt(readSafeStorage('session', 'ecommerc_checkout_step') || '1', 10);
 
       if (hash.startsWith('#checkout') || savedView === 'checkout') {
         if (!state.user || !state.user.isLoggedIn) {
-          orderConfirmedView.classList.remove('active');
+          orderConfirmedView.classList.remove('pringle-active');
           orderConfirmedView.setAttribute('aria-hidden', 'true');
-          checkoutView.classList.remove('active');
+          checkoutView.classList.remove('pringle-active');
           checkoutView.setAttribute('aria-hidden', 'true');
           document.body.style.overflow = '';
-          writeSafeStorage('session', 'saffron_active_view', 'menu');
+          writeSafeStorage('session', 'ecommerc_active_view', 'menu');
           if (window.location.hash.startsWith('#checkout')) {
             safeHistoryNav('replaceState', window.location.pathname + window.location.search);
           }
@@ -2830,10 +2829,10 @@ document.addEventListener('DOMContentLoaded', () => {
         restoreCheckoutInputs();
         updateCheckoutSummary();
 
-        orderConfirmedView.classList.remove('active');
+        orderConfirmedView.classList.remove('pringle-active');
         orderConfirmedView.setAttribute('aria-hidden', 'true');
 
-        checkoutView.classList.add('active');
+        checkoutView.classList.add('pringle-active');
         checkoutView.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
 
@@ -2843,52 +2842,52 @@ document.addEventListener('DOMContentLoaded', () => {
         if (window.location.hash !== `#checkout?step=${step}`) {
           safeHistoryNav('replaceState', `#checkout?step=${step}`);
         }
-        writeSafeStorage('session', 'saffron_active_view', 'checkout');
-        writeSafeStorage('session', 'saffron_checkout_step', String(step));
+        writeSafeStorage('session', 'ecommerc_active_view', 'checkout');
+        writeSafeStorage('session', 'ecommerc_checkout_step', String(step));
 
       } else if (hash.startsWith('#order-confirmed') || savedView === 'order-confirmed') {
-        checkoutView.classList.remove('active');
+        checkoutView.classList.remove('pringle-active');
         checkoutView.setAttribute('aria-hidden', 'true');
 
-        const lastOrderRaw = readSafeStorage('session', 'saffron_last_order');
+        const lastOrderRaw = readSafeStorage('session', 'ecommerc_last_order');
         if (lastOrderRaw) {
           try {
             const lastOrder = JSON.parse(lastOrderRaw);
-            const codeEl = document.querySelector('.confirmed-order-code');
+            const codeEl = document.querySelector('.pringle-confirmed-order-code');
             if (codeEl && lastOrder.code) codeEl.textContent = lastOrder.code;
             if (confirmedEstimatedReady && lastOrder.readyHtml) confirmedEstimatedReady.innerHTML = lastOrder.readyHtml;
-            const destDiv = $('confirmed-dest-text');
+            const destDiv = $('pringle-confirmed-dest-text');
             if (destDiv && lastOrder.dest) destDiv.textContent = lastOrder.dest;
           } catch (e) { }
         }
 
-        orderConfirmedView.classList.add('active');
+        orderConfirmedView.classList.add('pringle-active');
         orderConfirmedView.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
 
         if (window.location.hash !== '#order-confirmed') {
           safeHistoryNav('replaceState', '#order-confirmed');
         }
-        writeSafeStorage('session', 'saffron_active_view', 'order-confirmed');
+        writeSafeStorage('session', 'ecommerc_active_view', 'order-confirmed');
 
       } else {
-        checkoutView.classList.remove('active');
+        checkoutView.classList.remove('pringle-active');
         checkoutView.setAttribute('aria-hidden', 'true');
-        orderConfirmedView.classList.remove('active');
+        orderConfirmedView.classList.remove('pringle-active');
         orderConfirmedView.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
-        writeSafeStorage('session', 'saffron_active_view', 'menu');
+        writeSafeStorage('session', 'ecommerc_active_view', 'menu');
 
         // If category hash present, scroll to it, then clean URL
         if (hash && hash !== '#' && hash !== '#menu') {
           const targetId = hash.replace('#', '');
-          const targetElement = $(targetId);
+          const targetElement = $(targetId) || (targetId && !targetId.startsWith('pringle-') ? $('pringle-' + targetId) : null);
           if (targetElement) {
             setTimeout(() => {
               targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
             }, 100);
           }
-          if (window.location.hash.startsWith('#section-') || window.location.hash === '#menu') {
+          if (window.location.hash.startsWith('#pringle-section-') || window.location.hash.startsWith('#section-') || window.location.hash === '#menu') {
             safeHistoryNav('replaceState', window.location.pathname + window.location.search);
           }
         }
@@ -2918,8 +2917,8 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Sticky Cart Button Scroll
-  $('sticky-cart-btn').addEventListener('click', () => {
-    $('cart-panel').scrollIntoView({ behavior: 'smooth' });
+  $('pringle-sticky-cart-btn').addEventListener('click', () => {
+    $('pringle-cart-panel').scrollIntoView({ behavior: 'smooth' });
   });
 
   // =========================================================================
@@ -2945,7 +2944,7 @@ document.addEventListener('DOMContentLoaded', () => {
       searchInputClearBtn.style.display = isSearching ? 'flex' : 'none';
     }
 
-    const standardSections = document.querySelectorAll('.menu-content > .menu-section:not(#search-results-section)');
+    const standardSections = document.querySelectorAll('.pringle-menu-content > .pringle-menu-section:not(#pringle-search-results-section)');
 
     if (!isSearching) {
       if (searchResultsSection) searchResultsSection.style.display = 'none';
@@ -2963,15 +2962,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     standardSections.forEach(section => { section.style.display = 'none'; });
 
-    const originalDishes = document.querySelectorAll('.menu-content > .menu-section:not(#search-results-section) .menu-item-row');
+    const originalDishes = document.querySelectorAll('.pringle-menu-content > .pringle-menu-section:not(#pringle-search-results-section) .pringle-menu-item-row');
     const matchedDishes = [];
     const normalizedQuery = query.replace(/\s+/g, ' ').trim();
     const queryTokens = normalizedQuery.split(' ').filter(Boolean);
 
     originalDishes.forEach(row => {
-      const parentSec = row.closest('.menu-section');
-      const sectionTitle = parentSec ? (parentSec.querySelector('.section-title')?.textContent || '') : '';
-      const itemContentText = row.querySelector('.item-content')?.textContent || '';
+      const parentSec = row.closest('.pringle-menu-section');
+      const sectionTitle = parentSec ? (parentSec.querySelector('.pringle-section-title')?.textContent || '') : '';
+      const itemContentText = row.querySelector('.pringle-item-content')?.textContent || '';
       const rawCompat = row.getAttribute('data-compatible') || '';
       const rawName = row.getAttribute('data-name') || '';
       const rawPrice = row.getAttribute('data-price') || '';
@@ -3023,7 +3022,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (emptyVegResetBtn) emptyVegResetBtn.addEventListener('click', applyFilters);
 
   // Suggestion chips click handler
-  document.querySelectorAll('.suggestion-chip').forEach(chip => {
+  document.querySelectorAll('.pringle-suggestion-chip').forEach(chip => {
     chip.addEventListener('click', () => {
       const q = chip.getAttribute('data-query');
       menuSearchInput.value = q;
@@ -3059,8 +3058,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (offersModalList) {
     offersModalList.addEventListener('click', (e) => {
-      const btn = e.target.closest('.offer-apply-btn');
-      const card = e.target.closest('.offer-modal-card');
+      const btn = e.target.closest('.pringle-offer-apply-btn');
+      const card = e.target.closest('.pringle-offer-modal-card');
       const targetElement = btn || card;
       if (!targetElement) return;
 
@@ -3077,18 +3076,18 @@ document.addEventListener('DOMContentLoaded', () => {
   let reapplyCatalogFilters = null;
 
   function initCatalogFilters() {
-    const filterSort = $('filter-sort');
-    const filterCategory = $('filter-category');
-    const filterCompatible = $('filter-compatible');
-    const filterStock = $('filter-stock');
-    const filterResetBtn = $('filter-reset-btn');
-    const filterResultsCount = $('filter-results-count');
-    const mobileFiltersModalScrim = $('mobile-filters-modal-scrim');
-    const mobileFilterTriggerBtn = $('mobile-filter-trigger-btn');
-    const mobileFilterCloseBtn = $('mobile-filter-close-btn');
-    const mobileFilterDoneBtn = $('mobile-filter-done-btn');
-    const mobileFilterActiveBadge = $('mobile-filter-active-badge');
-    const railFiltersContainer = $('rail-filters-container');
+    const filterSort = $('pringle-filter-sort');
+    const filterCategory = $('pringle-filter-category');
+    const filterCompatible = $('pringle-filter-compatible');
+    const filterStock = $('pringle-filter-stock');
+    const filterResetBtn = $('pringle-filter-reset-btn');
+    const filterResultsCount = $('pringle-filter-results-count');
+    const mobileFiltersModalScrim = $('pringle-mobile-filters-modal-scrim');
+    const mobileFilterTriggerBtn = $('pringle-mobile-filter-trigger-btn');
+    const mobileFilterCloseBtn = $('pringle-mobile-filter-close-btn');
+    const mobileFilterDoneBtn = $('pringle-mobile-filter-done-btn');
+    const mobileFilterActiveBadge = $('pringle-mobile-filter-active-badge');
+    const railFiltersContainer = $('pringle-rail-filters-container');
 
     if (!filterSort || !filterCategory || !filterCompatible || !filterStock) {
       return;
@@ -3096,11 +3095,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const activeSectionSubcats = {};
 
-    const dishRows = document.querySelectorAll('.menu-content > .menu-section:not(#search-results-section) .menu-item-row');
-    const sections = document.querySelectorAll('.menu-content > .menu-section:not(#search-results-section)');
+    const dishRows = document.querySelectorAll('.pringle-menu-content > .pringle-menu-section:not(#pringle-search-results-section) .pringle-menu-item-row');
+    const sections = document.querySelectorAll('.pringle-menu-content > .pringle-menu-section:not(#pringle-search-results-section)');
     let pendingCategoryTarget = null;
 
-    const isMobileFilterModalOpen = () => Boolean(mobileFiltersModalScrim && mobileFiltersModalScrim.classList.contains('active'));
+    const isMobileFilterModalOpen = () => Boolean(mobileFiltersModalScrim && mobileFiltersModalScrim.classList.contains('pringle-active'));
 
     function updateMobileFilterBadge() {
       const activeFiltersCount = [
@@ -3110,7 +3109,7 @@ document.addEventListener('DOMContentLoaded', () => {
         filterStock.value !== 'all'
       ].filter(Boolean).length;
       if (mobileFilterTriggerBtn) {
-        mobileFilterTriggerBtn.classList.toggle('has-active-filters', activeFiltersCount > 0);
+        mobileFilterTriggerBtn.classList.toggle('pringle-has-active-filters', activeFiltersCount > 0);
       }
       if (mobileFilterActiveBadge) {
         mobileFilterActiveBadge.textContent = activeFiltersCount > 0 ? String(activeFiltersCount) : '';
@@ -3122,7 +3121,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (open) {
           railFiltersContainer.setAttribute('role', 'dialog');
           railFiltersContainer.setAttribute('aria-modal', 'true');
-          railFiltersContainer.setAttribute('aria-labelledby', 'rail-filters-heading');
+          railFiltersContainer.setAttribute('aria-labelledby', 'pringle-rail-filters-heading');
         } else {
           railFiltersContainer.removeAttribute('role');
           railFiltersContainer.removeAttribute('aria-modal');
@@ -3174,16 +3173,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Dynamically sync total category & product counts from actual DOM elements
-    const summaryCountEl = document.querySelector('.menu-summary-count');
+    const summaryCountEl = document.querySelector('.pringle-menu-summary-count');
     if (summaryCountEl) {
       const catCount = sections.length;
       const prodCount = dishRows.length;
       summaryCountEl.textContent = `${catCount} ${catCount === 1 ? 'category' : 'categories'} · ${prodCount} ${prodCount === 1 ? 'product' : 'products'}`;
     }
     sections.forEach(sec => {
-      const metaEl = sec.querySelector('.section-header .rail-meta');
+      const metaEl = sec.querySelector('.pringle-section-header .pringle-rail-meta');
       if (metaEl) {
-        const count = sec.querySelectorAll('.menu-item-row').length;
+        const count = sec.querySelectorAll('.pringle-menu-item-row').length;
         metaEl.textContent = `${count} ${count === 1 ? 'product' : 'products'}`;
       }
     });
@@ -3201,10 +3200,10 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      const targetSec = $(targetId);
+      const targetSec = $(targetId) || (targetId && !targetId.startsWith('pringle-') ? $('pringle-' + targetId) : null);
       if (!targetSec || targetSec.style.display === 'none') return;
 
-      const stickyBar = document.querySelector('.sticky-bar');
+      const stickyBar = document.querySelector('.pringle-sticky-bar');
       const stickyHeight = stickyBar ? stickyBar.offsetHeight : 64;
       const targetY = targetSec.getBoundingClientRect().top + window.pageYOffset - stickyHeight - 20;
 
@@ -3213,9 +3212,9 @@ document.addEventListener('DOMContentLoaded', () => {
         behavior: 'smooth'
       });
 
-      targetSec.classList.add('section-targeted');
+      targetSec.classList.add('pringle-section-targeted');
       setTimeout(() => {
-        targetSec.classList.remove('section-targeted');
+        targetSec.classList.remove('pringle-section-targeted');
       }, 1200);
     }
 
@@ -3229,7 +3228,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Filter each item across sections
       sections.forEach(section => {
         const secId = section.getAttribute('id');
-        const rowsInSection = section.querySelectorAll('.menu-item-row');
+        const rowsInSection = section.querySelectorAll('.pringle-menu-item-row');
         let secVisibleCount = 0;
 
         rowsInSection.forEach(row => {
@@ -3256,14 +3255,14 @@ document.addEventListener('DOMContentLoaded', () => {
         section.style.display = (secVisibleCount === 0) ? 'none' : '';
 
         // Sort items in this section's dish-list
-        const dishList = section.querySelector('.dish-list');
+        const dishList = section.querySelector('.pringle-dish-list');
         if (dishList) {
-          const itemsArr = Array.from(dishList.querySelectorAll('.menu-item-row'));
+          const itemsArr = Array.from(dishList.querySelectorAll('.pringle-menu-item-row'));
           itemsArr.sort((a, b) => {
             const priceA = parseFloat(a.dataset.price || '0');
             const priceB = parseFloat(b.dataset.price || '0');
-            const nameA = (a.dataset.name || a.querySelector('.item-title')?.textContent || '').trim().toLowerCase();
-            const nameB = (b.dataset.name || b.querySelector('.item-title')?.textContent || '').trim().toLowerCase();
+            const nameA = (a.dataset.name || a.querySelector('.pringle-item-title')?.textContent || '').trim().toLowerCase();
+            const nameB = (b.dataset.name || b.querySelector('.pringle-item-title')?.textContent || '').trim().toLowerCase();
             const orderA = parseInt(a.dataset.defaultOrder || '0', 10);
             const orderB = parseInt(b.dataset.defaultOrder || '0', 10);
 
@@ -3289,17 +3288,17 @@ document.addEventListener('DOMContentLoaded', () => {
       updateMobileFilterBadge();
 
       // Empty alert message if totalVisible is 0
-      let emptyAlert = $('catalog-empty-filter-alert');
+      let emptyAlert = $('pringle-catalog-empty-filter-alert');
       if (totalVisible === 0) {
         if (!emptyAlert) {
           emptyAlert = document.createElement('div');
-          emptyAlert.id = 'catalog-empty-filter-alert';
-          emptyAlert.className = 'filter-empty-alert';
+          emptyAlert.id = 'pringle-catalog-empty-filter-alert';
+          emptyAlert.className = 'pringle-filter-empty-alert';
           emptyAlert.innerHTML = `
             <h4>No matching products found</h4>
             <p>Try selecting "All Compatibility" or changing stock status.</p>
           `;
-          const menuContent = document.querySelector('.menu-content');
+          const menuContent = document.querySelector('.pringle-menu-content');
           if (menuContent) {
             menuContent.insertBefore(emptyAlert, menuContent.firstChild.nextSibling);
           }
@@ -3322,18 +3321,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Subcategory pills click handler (scoped per section)
-    const subcatContainers = document.querySelectorAll('.subcategory-pills');
+    const subcatContainers = document.querySelectorAll('.pringle-subcategory-pills');
     subcatContainers.forEach(container => {
-      const section = container.closest('.menu-section');
+      const section = container.closest('.pringle-menu-section');
       const secId = section ? section.getAttribute('id') : null;
-      const pills = container.querySelectorAll('.subcat-pill');
+      const pills = container.querySelectorAll('.pringle-subcat-pill');
       pills.forEach(pill => {
         pill.addEventListener('click', () => {
           const subcatVal = pill.getAttribute('data-subcat') || 'all';
           if (secId) {
             activeSectionSubcats[secId] = subcatVal;
           }
-          pills.forEach(p => p.classList.toggle('active', p === pill));
+          pills.forEach(p => p.classList.toggle('pringle-active', p === pill));
           applyCatalogFilters();
         });
       });
@@ -3350,7 +3349,7 @@ document.addEventListener('DOMContentLoaded', () => {
         filterCompatible.value = 'all';
         filterStock.value = 'all';
         Object.keys(activeSectionSubcats).forEach(k => delete activeSectionSubcats[k]);
-        document.querySelectorAll('.subcat-pill').forEach(p => p.classList.toggle('active', p.getAttribute('data-subcat') === 'all'));
+        document.querySelectorAll('.pringle-subcat-pill').forEach(p => p.classList.toggle('pringle-active', p.getAttribute('data-subcat') === 'all'));
         applyCatalogFilters();
         if (isMobileFilterModalOpen()) {
           pendingCategoryTarget = null;
@@ -3368,45 +3367,45 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   // Authentication Module (Google, Apple, Email, Mobile Number + Auto-Pick OTP)
   // =========================================================================
-  const authModalScrim = $('auth-modal-scrim');
-  const authModalCloseBtn = $('auth-modal-close-btn');
-  const authModalBackBtn = $('auth-modal-back-btn');
+  const authModalScrim = $('pringle-auth-modal-scrim');
+  const authModalCloseBtn = $('pringle-auth-modal-close-btn');
+  const authModalBackBtn = $('pringle-auth-modal-back-btn');
 
-  const authViewMain = $('auth-view-main');
-  const authViewOtp = $('auth-view-otp');
-  const authViewEmail = $('auth-view-email');
-  const authViewProfile = $('auth-view-profile');
-  const authViewSignup = $('auth-view-signup');
+  const authViewMain = $('pringle-auth-view-main');
+  const authViewOtp = $('pringle-auth-view-otp');
+  const authViewEmail = $('pringle-auth-view-email');
+  const authViewProfile = $('pringle-auth-view-profile');
+  const authViewSignup = $('pringle-auth-view-signup');
 
   // Mode Tabs (Sign In vs Sign Up)
-  const authModeTabs = $('auth-mode-tabs');
-  const authTabSignin = $('auth-tab-signin');
-  const authTabSignup = $('auth-tab-signup');
-  const authShowSignupBtn = $('auth-show-signup-btn');
-  const authSignupShowSigninBtn = $('auth-signup-show-signin-btn');
+  const authModeTabs = $('pringle-auth-mode-tabs');
+  const authTabSignin = $('pringle-auth-tab-signin');
+  const authTabSignup = $('pringle-auth-tab-signup');
+  const authShowSignupBtn = $('pringle-auth-show-signup-btn');
+  const authSignupShowSigninBtn = $('pringle-auth-signup-show-signin-btn');
 
   // Sign Up Form Controls
-  const authSignupForm = $('auth-signup-form');
-  const authSignupName = $('auth-signup-name');
-  const authSignupEmail = $('auth-signup-email');
-  const authSignupPhone = $('auth-signup-phone');
-  const authSignupCountrySelect = $('auth-signup-country-select');
-  const authSignupSelectedCode = $('auth-signup-selected-code');
-  const authSignupSelectedDial = $('auth-signup-selected-dial');
+  const authSignupForm = $('pringle-auth-signup-form');
+  const authSignupName = $('pringle-auth-signup-name');
+  const authSignupEmail = $('pringle-auth-signup-email');
+  const authSignupPhone = $('pringle-auth-signup-phone');
+  const authSignupCountrySelect = $('pringle-auth-signup-country-select');
+  const authSignupSelectedCode = $('pringle-auth-signup-selected-code');
+  const authSignupSelectedDial = $('pringle-auth-signup-selected-dial');
 
   let signupCountryDial = '+1';
   let pendingSignupUser = null;
 
   // Main View Controls
-  const authGoogleBtn = $('auth-google-btn');
-  const authAppleBtn = $('auth-apple-btn');
-  const authPhoneForm = $('auth-phone-form');
-  const authPhoneInput = $('auth-phone-input');
-  const authSendOtpBtn = $('auth-send-otp-btn');
-  const authShowEmailBtn = $('auth-show-email-btn');
-  const authCountrySelect = $('auth-country-select');
-  const authSelectedCode = $('auth-selected-code');
-  const authSelectedDial = $('auth-selected-dial');
+  const authGoogleBtn = $('pringle-auth-google-btn');
+  const authAppleBtn = $('pringle-auth-apple-btn');
+  const authPhoneForm = $('pringle-auth-phone-form');
+  const authPhoneInput = $('pringle-auth-phone-input');
+  const authSendOtpBtn = $('pringle-auth-send-otp-btn');
+  const authShowEmailBtn = $('pringle-auth-show-email-btn');
+  const authCountrySelect = $('pringle-auth-country-select');
+  const authSelectedCode = $('pringle-auth-selected-code');
+  const authSelectedDial = $('pringle-auth-selected-dial');
 
   let currentCountryDial = '+1';
 
@@ -3431,68 +3430,68 @@ document.addEventListener('DOMContentLoaded', () => {
   bindCountryPicker(authCountrySelect, authSelectedCode, authSelectedDial, authPhoneInput);
 
   // OTP View Controls
-  const authOtpPhoneDisplay = $('auth-otp-phone-display');
-  const authOtpEditPhone = $('auth-otp-edit-phone');
-  const otpDigitBoxes = document.querySelectorAll('.otp-digit-box');
-  const authVerifyOtpBtn = $('auth-verify-otp-btn');
-  const otpResendBtn = $('otp-resend-btn');
-  const otpValidityBanner = $('otp-validity-banner');
-  const otpExpiryClock = $('otp-expiry-clock');
+  const authOtpPhoneDisplay = $('pringle-auth-otp-phone-display');
+  const authOtpEditPhone = $('pringle-auth-otp-edit-phone');
+  const otpDigitBoxes = document.querySelectorAll('.pringle-otp-digit-box');
+  const authVerifyOtpBtn = $('pringle-auth-verify-otp-btn');
+  const otpResendBtn = $('pringle-otp-resend-btn');
+  const otpValidityBanner = $('pringle-otp-validity-banner');
+  const otpExpiryClock = $('pringle-otp-expiry-clock');
 
   // Email View Controls
-  const authEmailForm = $('auth-email-form');
-  const authEmailNameInput = $('auth-email-name-input');
-  const authEmailAddressInput = $('auth-email-address-input');
-  const authShowPhoneBtn = $('auth-show-phone-btn');
+  const authEmailForm = $('pringle-auth-email-form');
+  const authEmailNameInput = $('pringle-auth-email-name-input');
+  const authEmailAddressInput = $('pringle-auth-email-address-input');
+  const authShowPhoneBtn = $('pringle-auth-show-phone-btn');
 
   // Profile View Controls
-  const authSheet = $('auth-sheet');
-  const authProfileAvatar = $('auth-profile-avatar');
-  const authProfileName = $('auth-profile-name');
-  const authProfileContact = $('auth-profile-contact');
-  const authProfileProvider = $('auth-profile-provider');
-  const authProfileOrderBtn = $('auth-profile-order-btn');
-  const authSignoutBtn = $('auth-signout-btn');
+  const authSheet = $('pringle-auth-sheet');
+  const authProfileAvatar = $('pringle-auth-profile-avatar');
+  const authProfileName = $('pringle-auth-profile-name');
+  const authProfileContact = $('pringle-auth-profile-contact');
+  const authProfileProvider = $('pringle-auth-profile-provider');
+  const authProfileOrderBtn = $('pringle-auth-profile-order-btn');
+  const authSignoutBtn = $('pringle-auth-signout-btn');
 
-  const profileDashboardMain = $('profile-dashboard-main');
+  const profileDashboardMain = $('pringle-profile-dashboard-main');
   const profileSubViews = {
-    orders: $('profile-subview-orders'),
-    manage: $('profile-subview-manage'),
-    password: $('profile-subview-password'),
-    delete: $('profile-subview-delete')
+    orders: $('pringle-profile-subview-orders'),
+    manage: $('pringle-profile-subview-manage'),
+    password: $('pringle-profile-subview-password'),
+    delete: $('pringle-profile-subview-delete')
   };
-  const profileOrdersPreview = $('profile-orders-preview');
-  const profileOrdersFullList = $('profile-orders-full-list');
-  const profileOrdersTotal = $('profile-orders-total');
-  const profileOrdersMoreBtn = $('profile-orders-more-btn');
-  const profileRewardsTier = $('profile-rewards-tier');
-  const profileRewardsTierFooter = $('profile-rewards-tier-footer');
-  const profileRewardsPoints = $('profile-rewards-points');
-  const profileRewardsSub = $('profile-rewards-sub');
-  const profileCertsList = $('profile-certs-list');
-  const profileRewardsShopBtn = $('profile-rewards-shop-btn');
-  const profileAccountStatus = $('profile-account-status');
+  const profileOrdersPreview = $('pringle-profile-orders-preview');
+  const profileOrdersFullList = $('pringle-profile-orders-full-list');
+  const profileOrdersTotal = $('pringle-profile-orders-total');
+  const profileOrdersMoreBtn = $('pringle-profile-orders-more-btn');
+  const profileRewardsTier = $('pringle-profile-rewards-tier');
+  const profileRewardsTierFooter = $('pringle-profile-rewards-tier-footer');
+  const profileRewardsPoints = $('pringle-profile-rewards-points');
+  const profileRewardsSub = $('pringle-profile-rewards-sub');
+  const profileCertsList = $('pringle-profile-certs-list');
+  const profileRewardsShopBtn = $('pringle-profile-rewards-shop-btn');
+  const profileAccountStatus = $('pringle-profile-account-status');
 
-  const profileActManage = $('profile-act-manage');
-  const profileActPassword = $('profile-act-password');
-  const profileActDelete = $('profile-act-delete');
+  const profileActManage = $('pringle-profile-act-manage');
+  const profileActPassword = $('pringle-profile-act-password');
+  const profileActDelete = $('pringle-profile-act-delete');
 
-  const profileManageForm = $('profile-manage-form');
-  const manageProfileName = $('manage-profile-name');
-  const manageProfilePhone = $('manage-profile-phone');
-  const manageProfileEmail = $('manage-profile-email');
-  const manageProfileFeedback = $('manage-profile-feedback');
+  const profileManageForm = $('pringle-profile-manage-form');
+  const manageProfileName = $('pringle-manage-profile-name');
+  const manageProfilePhone = $('pringle-manage-profile-phone');
+  const manageProfileEmail = $('pringle-manage-profile-email');
+  const manageProfileFeedback = $('pringle-manage-profile-feedback');
 
-  const profilePasswordForm = $('profile-password-form');
-  const pwdCurrentInput = $('pwd-current');
-  const pwdNewInput = $('pwd-new');
-  const pwdConfirmInput = $('pwd-confirm');
-  const managePasswordFeedback = $('manage-password-feedback');
+  const profilePasswordForm = $('pringle-profile-password-form');
+  const pwdCurrentInput = $('pringle-pwd-current');
+  const pwdNewInput = $('pringle-pwd-new');
+  const pwdConfirmInput = $('pringle-pwd-confirm');
+  const managePasswordFeedback = $('pringle-manage-password-feedback');
 
-  const profileDeleteForm = $('profile-delete-form');
-  const deleteAccountReason = $('delete-account-reason');
-  const deleteAccountConfirmCheck = $('delete-account-confirm-check');
-  const manageDeleteFeedback = $('manage-delete-feedback');
+  const profileDeleteForm = $('pringle-profile-delete-form');
+  const deleteAccountReason = $('pringle-delete-account-reason');
+  const deleteAccountConfirmCheck = $('pringle-delete-account-confirm-check');
+  const manageDeleteFeedback = $('pringle-manage-delete-feedback');
 
   let currentGeneratedOtp = '';
   let activePhoneForOtp = '(630) 555-0199';
@@ -3506,27 +3505,27 @@ document.addEventListener('DOMContentLoaded', () => {
   function setProfileFeedback(el, msg, type = 'success') {
     if (!el) return;
     if (!msg) {
-      el.className = 'profile-inline-feedback';
+      el.className = 'pringle-profile-inline-feedback';
       el.textContent = '';
       return;
     }
-    el.className = `profile-inline-feedback ${type === 'error' ? 'is-error' : 'is-success'}`;
+    el.className = `pringle-profile-inline-feedback ${type === 'error' ? 'pringle-is-error' : 'pringle-is-success'}`;
     el.textContent = msg;
   }
 
   function updateAuthSheetClasses(viewName, subView = activeProfileSubView) {
     if (!authSheet) return;
     const isProfile = viewName === 'profile';
-    authSheet.classList.toggle('profile-dashboard-modal', isProfile);
-    authSheet.classList.toggle('is-subview', isProfile && subView !== 'dashboard' && subView !== 'orders');
-    authSheet.classList.toggle('is-orders-subview', isProfile && subView === 'orders');
+    authSheet.classList.toggle('pringle-profile-dashboard-modal', isProfile);
+    authSheet.classList.toggle('pringle-is-subview', isProfile && subView !== 'dashboard' && subView !== 'orders');
+    authSheet.classList.toggle('pringle-is-orders-subview', isProfile && subView === 'orders');
   }
 
   function switchProfileSubView(subName = 'dashboard') {
     activeProfileSubView = subName;
     setDisplay(profileDashboardMain, subName === 'dashboard' ? 'block' : 'none');
     Object.entries(profileSubViews).forEach(([key, el]) => {
-      if (el) el.classList.toggle('active', key === subName);
+      if (el) el.classList.toggle('pringle-active', key === subName);
     });
     updateAuthSheetClasses('profile', subName);
     setProfileFeedback(manageProfileFeedback, '');
@@ -3547,8 +3546,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  function syncBrandLogosFromHeader() {
+    const headerLogoImg = document.querySelector('.pringle-restaurant-header .pringle-restaurant-logo-img');
+    if (!headerLogoImg) return;
+    const headerSrc = headerLogoImg.getAttribute('src');
+    const headerAlt = headerLogoImg.getAttribute('alt') || 'Pringle Logo';
+    if (!headerSrc) return;
+    document.querySelectorAll('.pringle-auth-brand-badge-img, .pringle-checkout-header-logo .pringle-restaurant-logo-img, .pringle-preloader-logo .pringle-restaurant-logo-img').forEach(img => {
+      if (img.getAttribute('src') !== headerSrc) img.setAttribute('src', headerSrc);
+      if (img.getAttribute('alt') !== headerAlt) img.setAttribute('alt', headerAlt);
+    });
+  }
+
   function openAuthModal({ view = 'main', onSuccess = null } = {}) {
     if (!authModalScrim) return;
+    syncBrandLogosFromHeader();
     pendingAuthSuccess = onSuccess;
 
     if (view === 'profile' || (state.user && state.user.isLoggedIn && view !== 'main' && view !== 'signup')) {
@@ -3583,11 +3595,11 @@ document.addEventListener('DOMContentLoaded', () => {
     setDisplay(authModeTabs, (viewName === 'main' || viewName === 'signup') ? 'flex' : 'none');
     const isSignin = viewName === 'main' || viewName === 'email';
     if (authTabSignin) {
-      authTabSignin.classList.toggle('active', isSignin);
+      authTabSignin.classList.toggle('pringle-active', isSignin);
       authTabSignin.setAttribute('aria-selected', String(isSignin));
     }
     if (authTabSignup) {
-      authTabSignup.classList.toggle('active', viewName === 'signup');
+      authTabSignup.classList.toggle('pringle-active', viewName === 'signup');
       authTabSignup.setAttribute('aria-selected', String(viewName === 'signup'));
     }
     setDisplay(authModalBackBtn, (viewName === 'otp' || viewName === 'email') ? 'flex' : 'none');
@@ -3599,16 +3611,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const summaryText = items.map(it => `${it.quantity || 1}× ${it.name}`).join(', ');
     const shownSummary = compact && summaryText.length > 64 ? `${summaryText.slice(0, 61)}...` : summaryText;
     return `
-      <div class="profile-order-card">
-        <div class="profile-order-top">
-          <span class="profile-order-id">${escapeHtml(order.id)}</span>
-          <span class="profile-order-status">${escapeHtml(order.status || 'Completed')}</span>
+      <div class="pringle-profile-order-card">
+        <div class="pringle-profile-order-top">
+          <span class="pringle-profile-order-id">${escapeHtml(order.id)}</span>
+          <span class="pringle-profile-order-status">${escapeHtml(order.status || 'Completed')}</span>
         </div>
-        <div class="profile-order-meta">${escapeHtml(order.date)} · ${escapeHtml(order.fulfillment || 'Order')}</div>
-        <div class="profile-order-items">${escapeHtml(shownSummary || 'Recent items')}</div>
-        <div class="profile-order-bottom">
-          <span class="profile-order-total">$${Number(order.total || 0).toFixed(2)}</span>
-          <button type="button" class="profile-reorder-btn" data-reorder-id="${escapeHtml(order.id)}">Reorder</button>
+        <div class="pringle-profile-order-meta">${escapeHtml(order.date)} · ${escapeHtml(order.fulfillment || 'Order')}</div>
+        <div class="pringle-profile-order-items">${escapeHtml(shownSummary || 'Recent items')}</div>
+        <div class="pringle-profile-order-bottom">
+          <span class="pringle-profile-order-total">$${Number(order.total || 0).toFixed(2)}</span>
+          <button type="button" class="pringle-profile-reorder-btn" data-reorder-id="${escapeHtml(order.id)}">Reorder</button>
         </div>
       </div>
     `;
@@ -3636,10 +3648,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const previewHtml = orders.length
       ? orders.slice(0, 2).map(o => createOrderHistoryCardHtml(o, true)).join('')
-      : '<p class="profile-empty-note">No past orders yet. Place your first order to see it here.</p>';
+      : '<p class="pringle-profile-empty-note">No past orders yet. Place your first order to see it here.</p>';
     const fullHtml = orders.length
       ? orders.map(o => createOrderHistoryCardHtml(o, false)).join('')
-      : '<p class="profile-empty-note">No past orders yet. Place your first order to see it here.</p>';
+      : '<p class="pringle-profile-empty-note">No past orders yet. Place your first order to see it here.</p>';
 
     if (profileOrdersPreview) profileOrdersPreview.innerHTML = previewHtml;
     if (profileOrdersFullList) profileOrdersFullList.innerHTML = fullHtml;
@@ -3655,12 +3667,12 @@ document.addEventListener('DOMContentLoaded', () => {
         const certCode = points >= 300 ? 'FESTIVE20' : 'WELCOME10';
         const certDesc = points >= 300 ? '20% Off Unlocked (Gold Reward)' : '10% Off Unlocked Reward';
         profileCertsList.innerHTML = `
-          <div class="profile-cert-pill">
+          <div class="pringle-profile-cert-pill">
             <div>
-              <span class="profile-cert-code">${certCode}</span>
-              <span class="profile-cert-desc">${certDesc}</span>
+              <span class="pringle-profile-cert-code">${certCode}</span>
+              <span class="pringle-profile-cert-desc">${certDesc}</span>
             </div>
-            <button type="button" class="profile-reorder-btn profile-cert-apply-btn" data-cert-code="${certCode}">Apply</button>
+            <button type="button" class="pringle-profile-reorder-btn pringle-profile-cert-apply-btn" data-cert-code="${certCode}">Apply</button>
           </div>
         `;
       } else {
@@ -3670,15 +3682,15 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateHeaderAccountUI() {
-    const accountBtnEl = document.querySelector('.account-btn');
+    const accountBtnEl = document.querySelector('.pringle-account-btn');
     if (!accountBtnEl) return;
 
     if (state.user && state.user.isLoggedIn) {
       const initials = state.user.avatar || (state.user.name ? state.user.name.split(' ').map(n => n[0]).join('') : 'PS');
       accountBtnEl.innerHTML = `
-        <div class="account-logged-badge" title="Signed in as ${escapeHtml(state.user.name)}">
+        <div class="pringle-account-logged-badge" title="Signed in as ${escapeHtml(state.user.name)}">
           <span>${escapeHtml(initials.slice(0, 2).toUpperCase())}</span>
-          <span class="account-status-dot"></span>
+          <span class="pringle-account-status-dot"></span>
         </div>
       `;
       accountBtnEl.setAttribute('aria-label', `Signed in as ${state.user.name}`);
@@ -3691,9 +3703,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function prefillCheckoutUserDetails() {
     if (!state.user || !state.user.isLoggedIn) return;
 
-    const nameInput = $('cust-fullname');
-    const phoneInput = $('cust-phone');
-    const emailInput = $('cust-email');
+    const nameInput = $('pringle-cust-fullname');
+    const phoneInput = $('pringle-cust-phone');
+    const emailInput = $('pringle-cust-email');
 
     if (nameInput && state.user.name) nameInput.value = state.user.name;
     if (phoneInput && state.user.phone) phoneInput.value = state.user.phone;
@@ -3738,7 +3750,7 @@ document.addEventListener('DOMContentLoaded', () => {
     otpDigitBoxes.forEach(box => {
       box.value = '';
       box.disabled = false;
-      box.classList.remove('filled');
+      box.classList.remove('pringle-filled');
       box.style.borderColor = '';
     });
     if (authVerifyOtpBtn) authVerifyOtpBtn.disabled = true;
@@ -3750,8 +3762,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let remaining = seconds;
     otpResendBtn.disabled = true;
-    otpResendBtn.classList.remove('active-resend');
-    otpResendBtn.innerHTML = `Resend in <span id="otp-countdown">${remaining}</span>s`;
+    otpResendBtn.classList.remove('pringle-active-resend');
+    otpResendBtn.innerHTML = `Resend in <span id="pringle-otp-countdown">${remaining}</span>s`;
 
     otpCountdownTimer = setInterval(() => {
       remaining--;
@@ -3760,7 +3772,7 @@ document.addEventListener('DOMContentLoaded', () => {
         otpResendBtn.disabled = false;
         otpResendBtn.innerHTML = 'Resend code';
       } else {
-        const cdSpan = $('otp-countdown');
+        const cdSpan = $('pringle-otp-countdown');
         if (cdSpan) cdSpan.textContent = remaining;
       }
     }, 1000);
@@ -3787,12 +3799,12 @@ document.addEventListener('DOMContentLoaded', () => {
   function onOtpExpired() {
     currentGeneratedOtp = '';
     if (otpExpiryClock) otpExpiryClock.textContent = '00:00 (EXPIRED)';
-    if (otpValidityBanner) otpValidityBanner.classList.add('expired');
+    if (otpValidityBanner) otpValidityBanner.classList.add('pringle-expired');
     if (otpResendBtn) {
       clearInterval(otpCountdownTimer);
       otpResendBtn.disabled = false;
       otpResendBtn.innerHTML = 'Resend New OTP';
-      otpResendBtn.classList.add('active-resend');
+      otpResendBtn.classList.add('pringle-active-resend');
     }
     otpDigitBoxes.forEach(b => {
       b.value = '';
@@ -3811,7 +3823,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     clearOtpInputs();
 
-    if (otpValidityBanner) otpValidityBanner.classList.remove('expired');
+    if (otpValidityBanner) otpValidityBanner.classList.remove('pringle-expired');
     if (otpExpiryClock) otpExpiryClock.textContent = '10:00';
 
     startOtpCountdown(30);
@@ -3904,12 +3916,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const val = box.value.replace(/[^0-9]/g, '');
       box.value = val ? val[0] : '';
       if (val) {
-        box.classList.add('filled');
+        box.classList.add('pringle-filled');
         if (index < otpDigitBoxes.length - 1) {
           otpDigitBoxes[index + 1].focus();
         }
       } else {
-        box.classList.remove('filled');
+        box.classList.remove('pringle-filled');
       }
 
       const fullCode = getEnteredOtp();
@@ -3936,7 +3948,7 @@ document.addEventListener('DOMContentLoaded', () => {
         digits.forEach((d, i) => {
           if (otpDigitBoxes[i]) {
             otpDigitBoxes[i].value = d;
-            otpDigitBoxes[i].classList.add('filled');
+            otpDigitBoxes[i].classList.add('pringle-filled');
           }
         });
         const lastIndex = Math.min(digits.length - 1, 5);
@@ -4007,7 +4019,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (otpResendBtn) {
     otpResendBtn.addEventListener('click', () => {
       if (otpResendBtn.disabled) return;
-      otpResendBtn.classList.remove('active-resend');
+      otpResendBtn.classList.remove('pringle-active-resend');
       sendOtp(activePhoneForOtp);
     });
   }
@@ -4118,7 +4130,7 @@ document.addEventListener('DOMContentLoaded', () => {
     order.items.forEach(it => {
       const id = it.id;
       const qty = Math.max(1, Number(it.quantity) || 1);
-      const rowEl = document.querySelector(`.menu-item-row[data-id="${id}"]`);
+      const rowEl = document.querySelector(`.pringle-menu-item-row[data-id="${id}"]`);
       const img = it.img || (rowEl && rowEl.getAttribute('data-img')) || '';
 
       if (!state.cart[id]) {
@@ -4160,12 +4172,12 @@ document.addEventListener('DOMContentLoaded', () => {
         switchProfileSubView('dashboard');
         return;
       }
-      const reorderBtn = e.target.closest('.profile-reorder-btn[data-reorder-id]');
+      const reorderBtn = e.target.closest('.pringle-profile-reorder-btn[data-reorder-id]');
       if (reorderBtn) {
         reorderPastOrder(reorderBtn.getAttribute('data-reorder-id'));
         return;
       }
-      const certBtn = e.target.closest('.profile-cert-apply-btn[data-cert-code]');
+      const certBtn = e.target.closest('.pringle-profile-cert-apply-btn[data-cert-code]');
       if (certBtn) {
         applyCoupon(certBtn.getAttribute('data-cert-code'), { closeModal: false });
         closeAuthModal();
@@ -4262,7 +4274,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Profile / Account Button in Header
-  const accountBtn = document.querySelector('.account-btn');
+  const accountBtn = document.querySelector('.pringle-account-btn');
   if (accountBtn) {
     accountBtn.addEventListener('click', () => {
       if (state.user && state.user.isLoggedIn) {
@@ -4278,7 +4290,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // =========================================================================
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (imageLightboxScrim && imageLightboxScrim.classList.contains('active')) {
+      if (imageLightboxScrim && imageLightboxScrim.classList.contains('pringle-active')) {
         closeImageLightbox();
         return;
       }
@@ -4292,18 +4304,26 @@ document.addEventListener('DOMContentLoaded', () => {
       closeAddressEditModal();
       closeOffersModal();
       closeAuthModal();
-      const mfScrim = $('mobile-filters-modal-scrim');
-      if (mfScrim && mfScrim.classList.contains('active')) {
-        const closeBtn = $('mobile-filter-close-btn');
+      const mfScrim = $('pringle-mobile-filters-modal-scrim');
+      if (mfScrim && mfScrim.classList.contains('pringle-active')) {
+        const closeBtn = $('pringle-mobile-filter-close-btn');
         if (closeBtn) closeBtn.click();
       }
-      if (checkoutView.classList.contains('active')) {
+      if (checkoutView.classList.contains('pringle-active')) {
         closeCheckoutView();
       }
     }
   });
 
   // Initial UI Sync
+  syncBrandLogosFromHeader();
+  const homeHeaderLogoImg = document.querySelector('.pringle-restaurant-header .pringle-restaurant-logo-img');
+  if (homeHeaderLogoImg && typeof MutationObserver === 'function') {
+    new MutationObserver(() => syncBrandLogosFromHeader()).observe(homeHeaderLogoImg, {
+      attributes: true,
+      attributeFilter: ['src', 'alt']
+    });
+  }
   setFulfillment(state.fulfillment);
   updateCartUI();
   updateCheckoutSummary();
